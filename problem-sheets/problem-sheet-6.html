@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Problem Sheet 6</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        window.MathJax = {
+            options: { enableMenu: false }
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+    <link rel="stylesheet" href="../style.css"/>
+</head>
+<body>
+    <div id="navigation">
+        <nav class="concept-nav" aria-label="Concept navigation">
+            <a class="nav-btn home" href="../index.html">Contents</a>
+        </nav>
+    </div>
+    <div id="title">
+        <h2>Problem Sheet 6</h2>
+        <hr>
+    </div>
+    <div id="chapter">
+
+        <div class="problem">
+    <p class="problem-tag">Problem 1</p>
+    <p><strong>(a)</strong> Define a photonic crystal. Explain, with one example, how photonic crystals produce structural colour in nature. Give one example each of a one-dimensional, a two-dimensional and a three-dimensional photonic crystal. <em>(5 marks)</em></p>
+    <p><strong>(b)</strong> A researcher wants to design a device for each of the following purposes: (i) reflecting light of a certain wavelength range with high efficiency, (ii) localizing light around a nanoscale defect, (iii) guiding light with unusual dispersion properties, (iv) detecting a small change in the refractive index of a liquid. Choose a suitable photonic-crystal application for each case and justify your choices. <em>(5 marks)</em></p>
+
+    <details class="solution">
+        <summary>Solution</summary>
+        <div class="solution-body">
+
+            <h3>Part (a)</h3>
+
+            <h4>1. Definition</h4>
+            <p>A <strong>photonic crystal</strong> is a material in which the refractive index (dielectric constant \(\varepsilon(\mathbf{r})\)) varies <strong>periodically</strong> in one, two or three dimensions, with a period \(\Lambda\) comparable to the wavelength of light inside the material (typically \(\Lambda \sim \lambda/2n_{\text{eff}}\), i.e. a few hundred nm for visible light).</p>
+            <p>Just as the periodic potential of atoms in a semiconductor opens an electronic band gap, the periodic \(\varepsilon(\mathbf{r})\) opens a <strong>photonic band gap (PBG)</strong>: a range of frequencies for which no propagating light mode exists in the crystal. Light in that range is reflected, and light can be trapped or guided by deliberately breaking the periodicity (defects).</p>
+            <p>For the simplest case, a multilayer at normal incidence, the gap is centred where the reflections from all interfaces add in phase (Bragg condition):</p>
+            \[
+            m\lambda_B = 2\,(n_1 d_1 + n_2 d_2), \qquad m = 1, 2, 3, \dots
+            \]
+
+            <h4>2. Dimensionality: one example each</h4>
+            <svg viewBox="0 0 560 215" role="img" aria-label="One-, two- and three-dimensional photonic crystals" style="display:block;width:100%;max-width:560px;margin:1.2rem auto">
+                <style>
+                    .f1t{font:12px sans-serif;fill:var(--text);text-anchor:middle}
+                    .f1s{font:11px sans-serif;fill:var(--muted);text-anchor:middle}
+                </style>
+                <defs>
+                    <pattern id="f1-lam" width="32" height="120" patternUnits="userSpaceOnUse">
+                        <rect width="16" height="120" style="fill:var(--rule)"/>
+                        <rect x="16" width="16" height="120" style="fill:var(--accent);opacity:.7"/>
+                    </pattern>
+                    <pattern id="f1-dots" width="24" height="24" patternUnits="userSpaceOnUse">
+                        <circle cx="12" cy="12" r="7" style="fill:var(--link)"/>
+                    </pattern>
+                    <g id="f1-layer" style="fill:var(--link);stroke:var(--bg);stroke-width:1.5">
+                        <circle cx="0" cy="0" r="7"/><circle cx="24" cy="0" r="7"/><circle cx="48" cy="0" r="7"/>
+                        <circle cx="0" cy="24" r="7"/><circle cx="24" cy="24" r="7"/><circle cx="48" cy="24" r="7"/>
+                        <circle cx="0" cy="48" r="7"/><circle cx="24" cy="48" r="7"/><circle cx="48" cy="48" r="7"/>
+                    </g>
+                </defs>
+
+                <!-- 1D -->
+                <rect x="32" y="48" width="128" height="120" style="fill:url(#f1-lam);stroke:var(--muted)"/>
+                <text class="f1s" x="40" y="42">n₁</text>
+                <text class="f1s" x="56" y="42">n₂</text>
+                <text class="f1t" x="96" y="190">1D: Bragg multilayer</text>
+                <text class="f1s" x="96" y="206">periodic along x only</text>
+
+                <!-- 2D -->
+                <rect x="216" y="48" width="120" height="120" style="fill:url(#f1-dots);stroke:var(--muted)"/>
+                <text class="f1t" x="276" y="190">2D: rod / hole array</text>
+                <text class="f1s" x="276" y="206">periodic along x and y</text>
+
+                <!-- 3D -->
+                <use href="#f1-layer" transform="translate(460,84)" style="opacity:.4"/>
+                <use href="#f1-layer" transform="translate(448,96)" style="opacity:.7"/>
+                <use href="#f1-layer" transform="translate(436,108)"/>
+                <text class="f1t" x="476" y="190">3D: opal / woodpile</text>
+                <text class="f1s" x="476" y="206">periodic along x, y and z</text>
+            </svg>
+            <ul>
+                <li><strong>1D:</strong> a dielectric Bragg mirror, i.e. alternating quarter-wave layers of high and low index (e.g. TiO<sub>2</sub>/SiO<sub>2</sub>). The index varies only along the stacking direction.</li>
+                <li><strong>2D:</strong> a square or triangular lattice of silicon rods (or air holes in a silicon slab). The index varies in the plane and is uniform along the rod axis. A photonic-crystal fibre is the same idea, running along the fibre.</li>
+                <li><strong>3D:</strong> a synthetic opal (close-packed silica spheres) or its inverse opal. Yablonovite and the woodpile structure are also 3D crystals. Only 3D crystals can have a <em>complete</em> band gap for all directions and polarizations.</li>
+            </ul>
+
+            <h4>3. Structural colour</h4>
+            <p><strong>Structural colour</strong> is colour produced by the physical nano-architecture of a surface (interference, diffraction or scattering) rather than by pigments that absorb light. A photonic crystal reflects the wavelengths inside its (partial) band gap, and that reflected band is the colour we see.</p>
+            <p><strong>Example: the <em>Morpho</em> butterfly wing.</strong> Each wing scale carries ridges, and the ridges are built from stacked chitin lamellae (\(n \approx 1.56\)) separated by air gaps (\(n = 1\)). This is a natural 1D photonic crystal, and the blue colour comes from the following steps:</p>
+            <svg viewBox="0 0 420 240" role="img" aria-label="Multilayer interference in a Morpho wing scale" style="display:block;width:100%;max-width:420px;margin:1.2rem auto">
+                <style>
+                    .f2t{font:12px sans-serif;fill:var(--text)}
+                    .f2s{font:11px sans-serif;fill:var(--muted)}
+                </style>
+                <defs>
+                    <marker id="f2-m1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker>
+                    <marker id="f2-m2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--link)"/></marker>
+                </defs>
+
+                <!-- lamellae -->
+                <g style="fill:var(--accent);opacity:.75">
+                    <rect x="100" y="80" width="200" height="12"/>
+                    <rect x="100" y="110" width="200" height="12"/>
+                    <rect x="100" y="140" width="200" height="12"/>
+                    <rect x="100" y="170" width="200" height="12"/>
+                </g>
+                <rect x="100" y="200" width="200" height="14" style="fill:var(--text);opacity:.6"/>
+
+                <!-- rays -->
+                <line x1="40" y1="5" x2="138" y2="78" style="stroke:var(--muted);stroke-width:2" marker-end="url(#f2-m1)"/>
+                <line x1="140" y1="80" x2="207" y2="30" style="stroke:var(--link);stroke-width:2" marker-end="url(#f2-m2)"/>
+                <line x1="180" y1="110" x2="287" y2="30" style="stroke:var(--link);stroke-width:2" marker-end="url(#f2-m2)"/>
+                <line x1="140" y1="80" x2="300" y2="200" style="stroke:var(--muted);stroke-width:1.5;stroke-dasharray:5 4"/>
+
+                <!-- period -->
+                <line x1="312" y1="86" x2="312" y2="116" style="stroke:var(--muted)"/>
+                <text class="f2s" x="320" y="105">Λ</text>
+
+                <!-- labels -->
+                <text class="f2t" x="4" y="22">white light</text>
+                <text class="f2t" x="215" y="22" style="fill:var(--link)">blue (in phase)</text>
+                <text class="f2s" x="96" y="176" text-anchor="end">chitin lamella</text>
+                <text class="f2s" x="96" y="190" text-anchor="end">(n ≈ 1.56)</text>
+                <text class="f2s" x="96" y="132" text-anchor="end">air gap (n = 1)</text>
+                <text class="f2s" x="96" y="212" text-anchor="end">melanin base</text>
+                <text class="f2s" x="310" y="150">transmitted, absorbed</text>
+            </svg>
+            <ul>
+                <li>Light is partly reflected at every chitin/air interface.</li>
+                <li>For blue light (\(\lambda \approx 450\) nm) the reflected waves from all interfaces add in phase, so the stack acts as a Bragg reflector. For typical lamella thickness \(d_c \approx 65\) nm and air gap \(d_a \approx 125\) nm, the condition \(\lambda = 2(n_c d_c + n_a d_a)\) gives \(\lambda \approx 450\) nm.</li>
+                <li>Other wavelengths are not reflected. They pass through and are absorbed by the dark melanin layer underneath, which makes the blue purer.</li>
+                <li>The colour is <strong>iridescent</strong>, because the Bragg wavelength shifts with the viewing angle (\(\lambda_B \propto \cos\theta\)). It also <strong>does not fade</strong>, because no pigment is involved.</li>
+            </ul>
+            <p>Other natural examples are peacock feathers (2D arrays of melanin rods) and opal (3D arrays of silica spheres).</p>
+
+            <h3>Part (b)</h3>
+
+            <h4>(i) Reflecting a given wavelength range with high efficiency</h4>
+            <p><strong>Choice: 1D photonic crystal as a distributed Bragg reflector (dielectric mirror).</strong></p>
+            <ul>
+                <li>Use quarter-wave layers, \(n_H d_H = n_L d_L = \lambda_B/4\), so the reflections from all interfaces add constructively at \(\lambda_B\).</li>
+                <li>Reflectance approaches 100 % as the number of pairs \(N\) increases. About 10 to 20 pairs of a high-contrast pair such as TiO<sub>2</sub>/SiO<sub>2</sub> give \(R > 99.9\,\%\).</li>
+                <li>The width of the stop band is set by the index contrast:
+                    \[
+                    \frac{\Delta\omega}{\omega_0} \approx \frac{4}{\pi}\arcsin\!\left(\frac{n_H - n_L}{n_H + n_L}\right)
+                    \]
+                    So a larger \(n_H/n_L\) gives a wider band. Changing \(d\) moves the band to the wavelength required.</li>
+                <li>Dielectrics have almost no absorption, unlike a metal mirror, so the efficiency is higher. Uses include laser cavity mirrors, VCSELs, filters and anti-glare coatings.</li>
+            </ul>
+
+            <h4>(ii) Localizing light around a nanoscale defect</h4>
+            <p><strong>Choice: 2D (or 3D) photonic crystal with a point defect, i.e. a photonic-crystal nanocavity.</strong></p>
+            <svg viewBox="0 0 420 215" role="img" aria-label="Point defect cavity and line defect waveguide in a 2D photonic crystal slab" style="display:block;width:100%;max-width:420px;margin:1.2rem auto">
+                <style>
+                    .f3t{font:12px sans-serif;fill:var(--text);text-anchor:middle}
+                </style>
+                <defs>
+                    <pattern id="f3-holes" width="22" height="22" patternUnits="userSpaceOnUse">
+                        <circle cx="11" cy="11" r="7" style="fill:var(--bg);stroke:var(--muted)"/>
+                    </pattern>
+                    <marker id="f3-ma" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker>
+                </defs>
+
+                <!-- point defect -->
+                <rect x="22" y="22" width="154" height="154" style="fill:var(--code-bg);stroke:var(--rule)"/>
+                <rect x="22" y="22" width="154" height="154" style="fill:url(#f3-holes)"/>
+                <rect x="88" y="88" width="22" height="22" style="fill:var(--code-bg)"/>
+                <circle cx="99" cy="99" r="6" style="fill:var(--accent);opacity:.85"/>
+                <circle cx="99" cy="99" r="12" style="fill:none;stroke:var(--accent);stroke-dasharray:3 3"/>
+                <text class="f3t" x="99" y="198">point defect → cavity</text>
+
+                <!-- line defect -->
+                <rect x="242" y="22" width="154" height="154" style="fill:var(--code-bg);stroke:var(--rule)"/>
+                <rect x="242" y="22" width="154" height="154" style="fill:url(#f3-holes)"/>
+                <rect x="242" y="88" width="154" height="22" style="fill:var(--code-bg)"/>
+                <line x1="248" y1="99" x2="392" y2="99" style="stroke:var(--accent);stroke-width:3;opacity:.85" marker-end="url(#f3-ma)"/>
+                <text class="f3t" x="319" y="198">line defect → waveguide</text>
+            </svg>
+            <ul>
+                <li>Removing (or changing) one hole breaks the periodicity. A localized mode appears <em>inside</em> the band gap, with a frequency allowed only at the defect.</li>
+                <li>Light cannot escape sideways, because the surrounding crystal has no propagating states at that frequency. In a slab it is confined vertically by total internal reflection.</li>
+                <li>The result is a very small mode volume \(V \sim (\lambda/n)^3\) and a very high quality factor \(Q = \omega/\Delta\omega\). The spontaneous-emission (Purcell) enhancement
+                    \[
+                    F_P = \frac{3}{4\pi^2}\left(\frac{\lambda}{n}\right)^3 \frac{Q}{V}
+                    \]
+                    is therefore large, which suits nanolasers, single-photon sources and cavity QED.</li>
+            </ul>
+
+            <h4>(iii) Guiding light with unusual dispersion</h4>
+            <p><strong>Choice: line-defect waveguide in a 2D photonic-crystal slab</strong> (its fibre form is the photonic-crystal fibre, PCF).</p>
+            <ul>
+                <li>Removing a whole row of holes creates guided modes inside the band gap, and light travels along the defect without leaking into the crystal.</li>
+                <li>Near the band edge the dispersion curve flattens, so the group velocity \(v_g = d\omega/dk\) becomes very small. This is <strong>slow light</strong>, with group index \(n_g = c/v_g\) up to \(\sim 10^2\).</li>
+                <li>The dispersion \(\beta_2 = d^2k/d\omega^2\) is large and can be tuned through the hole size and lattice period. Other unusual effects such as the superprism effect and negative refraction also occur.</li>
+                <li>Sharp bends (~λ radius) have low loss because the band gap still confines the light. In a PCF, tuning the hole size \(d/\Lambda\) shifts the zero-dispersion wavelength, which is used for supercontinuum generation and endlessly single-mode guidance.</li>
+            </ul>
+
+            <h4>(iv) Detecting a small change in the refractive index of a liquid</h4>
+            <p><strong>Choice: photonic-crystal nanocavity (resonator) sensor.</strong> The liquid infiltrates the air holes of a 2D slab, or the cavity of a 1D crystal.</p>
+            <ul>
+                <li>The resonance wavelength depends on the index of the surroundings. The fractional shift is approximately
+                    \[
+                    \frac{\Delta\lambda_0}{\lambda_0} \approx \Gamma\,\frac{\Delta n}{n_{\text{eff}}}
+                    \]
+                    where \(\Gamma\) is the fraction of the mode energy located in the liquid. A defect cavity concentrates the field in the holes, so \(\Gamma\) is large.</li>
+                <li>The sensitivity is \(S = \Delta\lambda_0/\Delta n\) (nm per RIU). Because \(Q = \lambda_0/\Delta\lambda_{1/2}\) is very high, the resonance line is very narrow, so a tiny shift is still resolvable. The figure of merit is \(\text{FOM} = S/\Delta\lambda_{1/2}\).</li>
+                <li>The device is small and needs only a tiny liquid volume. It is label-free, can be integrated on a chip, and works for biosensing and lab-on-chip analysis.</li>
+            </ul>
+
+            <p class="answer"><strong>Answer:</strong> (a) A photonic crystal is a periodic dielectric structure (period \(\sim\lambda/2n\)) with a photonic band gap. <em>Morpho</em> butterfly colour is multilayer Bragg interference. Examples: 1D Bragg mirror, 2D rod/hole array, 3D opal. (b) (i) 1D Bragg reflector; (ii) point-defect nanocavity; (iii) line-defect waveguide or PCF (slow light and tunable dispersion); (iv) photonic-crystal cavity sensor, where the resonance shift with \(n\) is read out through a high \(Q\).</p>
+
+        </div>
+    </details>
+</div>
+
+<div class="problem">
+    <p class="problem-tag">Problem 2</p>
+    <p><strong>(a)</strong> Explain the quarter-wave condition in a dielectric mirror. A dielectric mirror is designed to reflect light strongly around \(\lambda_0 = 600\) nm. The refractive indices are \(n_H = 3.0\) and \(n_L = 1.5\). Calculate the physical thicknesses \(d_H\) and \(d_L\) required for quarter-wave layers. <em>(5 marks)</em></p>
+    <p><strong>(b)</strong> What is a volume plasma oscillation? Explain how a small displacement of conduction electrons relative to the positive ion background produces plasma oscillations. <em>(5 marks)</em></p>
+
+    <details class="solution">
+        <summary>Solution</summary>
+        <div class="solution-body">
+
+            <h3>Part (a)</h3>
+
+            <h4>1. The quarter-wave condition</h4>
+            <p>A dielectric mirror (distributed Bragg reflector) is a stack of alternating high-index (\(n_H\)) and low-index (\(n_L\)) layers. A small fraction of light is reflected at every interface, and the layer thicknesses are chosen so that all these reflected waves interfere <strong>constructively</strong>.</p>
+            <p>Two phase effects decide this:</p>
+            <ul>
+                <li><strong>Reflection phase:</strong> reflection from a low-to-high index interface gives a phase change of \(\pi\). Reflection from a high-to-low interface gives none. So reflections from successive interfaces differ by \(\pi\).</li>
+                <li><strong>Propagation phase:</strong> light that goes through a layer of thickness \(d\) and index \(n\) and comes back picks up a phase
+                    \[
+                    \Delta\phi = \frac{2\pi}{\lambda_0}\cdot 2nd
+                    \]
+                    If the optical thickness is a quarter wavelength, \(nd = \lambda_0/4\), this round-trip phase is exactly \(\pi\).</li>
+            </ul>
+            <p>The round-trip phase of \(\pi\) cancels the \(\pi\) from the alternating reflection phase, so every reflected beam leaves the stack in phase with the others. This gives the <strong>quarter-wave condition</strong> for each layer:</p>
+            \[
+            n_H d_H = n_L d_L = \frac{\lambda_0}{4} \quad\Longrightarrow\quad d = \frac{\lambda_0}{4n}
+            \]
+            <p>With more layer pairs \(N\), the reflectance approaches 100 % over a stop band centred at \(\lambda_0\). The band gets wider as \(n_H/n_L\) increases.</p>
+
+            <h4>2. Calculation</h4>
+            <p><strong>High-index layer</strong> (\(n_H = 3.0\)):</p>
+            \[
+            d_H = \frac{\lambda_0}{4n_H} = \frac{600\ \text{nm}}{4 \times 3.0} = 50\ \text{nm}
+            \]
+            <p><strong>Low-index layer</strong> (\(n_L = 1.5\)):</p>
+            \[
+            d_L = \frac{\lambda_0}{4n_L} = \frac{600\ \text{nm}}{4 \times 1.5} = 100\ \text{nm}
+            \]
+            <p>Check: \(n_H d_H = 3.0 \times 50 = 150\) nm and \(n_L d_L = 1.5 \times 100 = 150\) nm, and both equal \(\lambda_0/4 = 150\) nm. The physical period is \(d_H + d_L = 150\) nm, and the optical period is \(300\) nm \(= \lambda_0/2\).</p>
+
+            <svg viewBox="0 0 480 215" role="img" aria-label="Quarter-wave dielectric mirror with dH = 50 nm and dL = 100 nm" style="display:block;width:100%;max-width:480px;margin:1.2rem auto">
+                <style>
+                    .g1t{font:12px sans-serif;fill:var(--text);text-anchor:middle}
+                    .g1s{font:11px sans-serif;fill:var(--muted);text-anchor:middle}
+                </style>
+                <defs>
+                    <marker id="g1-mi" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker>
+                    <marker id="g1-mr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker>
+                </defs>
+
+                <!-- layers: H(40) L(80) H(40) L(80) H(40) at x=120..400 -->
+                <g style="stroke:var(--muted)">
+                    <rect x="120" y="50" width="40" height="100" style="fill:var(--accent);opacity:.75"/>
+                    <rect x="160" y="50" width="80" height="100" style="fill:var(--link);opacity:.3"/>
+                    <rect x="240" y="50" width="40" height="100" style="fill:var(--accent);opacity:.75"/>
+                    <rect x="280" y="50" width="80" height="100" style="fill:var(--link);opacity:.3"/>
+                    <rect x="360" y="50" width="40" height="100" style="fill:var(--accent);opacity:.75"/>
+                </g>
+                <text class="g1t" x="140" y="44">n<tspan dy="3" font-size="9">H</tspan><tspan dy="-3"> = 3.0</tspan></text>
+                <text class="g1t" x="200" y="44">n<tspan dy="3" font-size="9">L</tspan><tspan dy="-3"> = 1.5</tspan></text>
+
+                <!-- thickness brackets -->
+                <g style="stroke:var(--muted);fill:none">
+                    <path d="M120 162v6h40v-6"/>
+                    <path d="M160 162v6h80v-6"/>
+                </g>
+                <text class="g1t" x="140" y="184">d<tspan dy="3" font-size="9">H</tspan><tspan dy="-3"> = 50 nm</tspan></text>
+                <text class="g1t" x="200" y="184">d<tspan dy="3" font-size="9">L</tspan><tspan dy="-3"> = 100 nm</tspan></text>
+                <text class="g1s" x="260" y="204">each layer: n·d = λ₀/4 = 150 nm</text>
+
+                <!-- rays -->
+                <line x1="10" y1="85" x2="116" y2="85" style="stroke:var(--muted);stroke-width:2" marker-end="url(#g1-mi)"/>
+                <line x1="116" y1="115" x2="10" y2="115" style="stroke:var(--accent);stroke-width:2" marker-end="url(#g1-mr)"/>
+                <text class="g1s" x="62" y="78">incident λ₀</text>
+                <text class="g1s" x="62" y="132">reflected,</text>
+                <text class="g1s" x="62" y="145">in phase</text>
+            </svg>
+
+            <h3>Part (b)</h3>
+
+            <h4>1. What is a volume (bulk) plasma oscillation?</h4>
+            <p>A conductor contains a gas of free (conduction) electrons moving against a background of fixed positive ions. A <strong>volume plasma oscillation</strong> is a <strong>collective, longitudinal oscillation of the whole electron gas</strong> relative to the positive ion background, at a characteristic frequency, the <strong>plasma frequency</strong> \(\omega_p\). Its quantum is the <strong>(bulk) plasmon</strong>, with energy \(\hbar\omega_p\).</p>
+
+            <h4>2. How a small displacement causes the oscillation</h4>
+            <svg viewBox="0 0 460 225" role="img" aria-label="Electron cloud displaced by x relative to fixed positive ions, producing surface charges and a restoring field" style="display:block;width:100%;max-width:460px;margin:1.2rem auto">
+                <style>
+                    .g2t{font:12px sans-serif;fill:var(--text);text-anchor:middle}
+                    .g2s{font:11px sans-serif;fill:var(--muted);text-anchor:middle}
+                    .g2q{font:bold 18px sans-serif;text-anchor:middle}
+                </style>
+                <defs>
+                    <pattern id="g2-ions" width="24" height="24" patternUnits="userSpaceOnUse">
+                        <path d="M8 12h8M12 8v8" style="stroke:var(--accent);stroke-width:1.5;fill:none;opacity:.55"/>
+                    </pattern>
+                    <marker id="g2-ma" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker>
+                    <marker id="g2-ml" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--link)"/></marker>
+                    <marker id="g2-mt" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--text)"/></marker>
+                </defs>
+
+                <!-- ion background -->
+                <rect x="110" y="50" width="200" height="100" style="fill:var(--code-bg);stroke:var(--muted)"/>
+                <rect x="110" y="50" width="200" height="100" style="fill:url(#g2-ions)"/>
+
+                <!-- displaced electron cloud -->
+                <rect x="134" y="50" width="200" height="100" style="fill:var(--link);fill-opacity:.15;stroke:var(--link);stroke-dasharray:5 4"/>
+
+                <!-- uncovered surface charges -->
+                <text class="g2q" x="122" y="106" style="fill:var(--accent)">+</text>
+                <text class="g2q" x="322" y="106" style="fill:var(--link)">−</text>
+                <text class="g2s" x="122" y="168">+σ</text>
+                <text class="g2s" x="322" y="168">−σ</text>
+
+                <!-- field -->
+                <line x1="150" y1="78" x2="296" y2="78" style="stroke:var(--accent);stroke-width:2" marker-end="url(#g2-ma)"/>
+                <text class="g2t" x="223" y="70" style="fill:var(--accent)">E (from +σ to −σ)</text>
+
+                <!-- force on electrons -->
+                <line x1="296" y1="122" x2="150" y2="122" style="stroke:var(--link);stroke-width:2" marker-end="url(#g2-ml)"/>
+                <text class="g2t" x="223" y="140" style="fill:var(--link)">F = −eE (restoring)</text>
+
+                <!-- displacement x -->
+                <line x1="310" y1="190" x2="333" y2="190" style="stroke:var(--text);stroke-width:2" marker-end="url(#g2-mt)"/>
+                <path d="M310 184v12M334 184v12" style="stroke:var(--muted);fill:none"/>
+                <text class="g2t" x="322" y="212">x</text>
+
+                <!-- labels -->
+                <text class="g2s" x="110" y="42" style="text-anchor:start">fixed + ion background (solid)</text>
+                <text class="g2s" x="334" y="42" style="text-anchor:end;fill:var(--link)">electron cloud (dashed)</text>
+            </svg>
+            <p>Take a slab of metal with free-electron density \(n\), electron charge \(-e\) and mass \(m\). Displace the whole electron cloud by a small distance \(x\) along \(+x\) (for example by a pulse of field or a fast electron passing through).</p>
+            <ul>
+                <li><strong>Charge separation:</strong> a layer of thickness \(x\) at the left face is left with only the positive ions, and a layer of excess electrons builds up at the right face. The surface charge densities are
+                    \[
+                    \sigma = \pm\, n e x
+                    \]
+                </li>
+                <li><strong>Electric field:</strong> the two charged layers behave like a parallel-plate capacitor, so the field inside the slab points from \(+\sigma\) to \(-\sigma\) and has magnitude
+                    \[
+                    E = \frac{\sigma}{\varepsilon_0} = \frac{n e x}{\varepsilon_0}
+                    \]
+                </li>
+                <li><strong>Restoring force:</strong> this field pulls the electrons back toward their original positions. Each electron obeys
+                    \[
+                    m\,\ddot{x} = -eE = -\frac{n e^2}{\varepsilon_0}\,x
+                    \qquad\Longrightarrow\qquad
+                    \ddot{x} + \omega_p^2\, x = 0
+                    \]
+                </li>
+                <li><strong>Oscillation:</strong> this is the equation of simple harmonic motion. The electrons overshoot the equilibrium position because of their inertia, reverse the charge separation, and oscillate indefinitely (in the absence of damping) at
+                    \[
+                    \omega_p = \sqrt{\frac{n e^2}{\varepsilon_0 m}}
+                    \]
+                </li>
+            </ul>
+
+            <h4>3. Consequences and points to note</h4>
+            <ul>
+                <li><strong>Energy:</strong> the plasmon energy is \(\hbar\omega_p\). For aluminium (\(n \approx 1.8\times10^{29}\ \text{m}^{-3}\)), \(\omega_p \approx 2.4\times10^{16}\ \text{rad s}^{-1}\) and \(\hbar\omega_p \approx 16\) eV (measured \(\approx 15\) eV). For most metals \(\hbar\omega_p\) lies in the UV.</li>
+                <li><strong>Optical response:</strong> in the Drude model \(\varepsilon(\omega) = 1 - \omega_p^2/\omega^2\). For \(\omega < \omega_p\), \(\varepsilon < 0\) and the metal reflects light. For \(\omega > \omega_p\) it becomes transparent. The bulk plasma oscillation is the mode with \(\varepsilon(\omega) = 0\).</li>
+                <li><strong>Longitudinal:</strong> the electron motion is along the direction of the field, so it does not couple directly to transverse light. It is excited by fast electrons (e.g. electron energy-loss spectroscopy).</li>
+                <li><strong>Related modes:</strong> at a metal/dielectric surface the collective oscillation is the surface plasmon, with \(\omega_{sp} = \omega_p/\sqrt{2}\) for a flat metal/vacuum interface. In a small metal sphere it is the localized surface plasmon, with \(\omega_p/\sqrt{3}\). These are the basis of the colour of Au and Ag nanoparticles.</li>
+            </ul>
+
+            <p class="answer"><strong>Answer:</strong> (a) Quarter-wave condition: \(n_H d_H = n_L d_L = \lambda_0/4\), so reflected waves from all interfaces add in phase. \(d_H = 50\) nm and \(d_L = 100\) nm. (b) A volume plasma oscillation is a collective longitudinal oscillation of the conduction-electron gas against the fixed positive ions. A displacement \(x\) creates surface charges \(\pm n e x\), a field \(E = n e x/\varepsilon_0\), and a restoring force that gives \(\ddot{x} + \omega_p^2 x = 0\) with \(\omega_p = \sqrt{n e^2/\varepsilon_0 m}\).</p>
+
+        </div>
+    </details>
+</div>
+
+<div class="problem">
+    <p class="problem-tag">Problem 3</p>
+    <p><strong>(a)</strong> What is meant by positive and negative permittivity? Explain their significance for a metal. <em>(4 marks)</em></p>
+    <p><strong>(b)</strong> Derive the frequency-dependent Drude permittivity for a lossless metal: \(\varepsilon_m(\omega) = 1 - \omega_p^2/\omega^2\). Here \(\varepsilon_m\) is the relative permittivity of the metal. <em>(4 marks)</em></p>
+    <p><strong>(c)</strong> At a particular frequency, the relative permittivity of a metal is \(\varepsilon_m = -5\). Determine whether a conventional bound SPP (surface plasmon polariton) can exist for (i) \(\varepsilon_d = 1\), (ii) \(\varepsilon_d = 3\) and (iii) \(\varepsilon_d = 6\). Assume lossless media. Here \(\varepsilon_d\) is the relative permittivity of a dielectric medium. <em>(2 marks)</em></p>
+
+    <details class="solution">
+        <summary>Solution</summary>
+        <div class="solution-body">
+
+            <h3>Part (a)</h3>
+
+            <h4>1. Meaning of the sign of the permittivity</h4>
+            <p>The relative permittivity \(\varepsilon\) links the electric displacement to the field, \(\mathbf{D} = \varepsilon_0\varepsilon\,\mathbf{E}\), and sets the refractive index, \(n = \sqrt{\varepsilon}\). It measures how strongly the material's charges respond to the applied field, and the sign tells us whether that response is in phase with the field or against it.</p>
+            <ul>
+                <li><strong>Positive permittivity (\(\varepsilon > 0\)):</strong> the induced polarization \(\mathbf{P}\) points along \(\mathbf{E}\). \(n\) is real, so a wave \(e^{i(kz-\omega t)}\) has a real wavevector and <strong>propagates</strong> (e.g. glass, \(\varepsilon \approx 2.25\)).</li>
+                <li><strong>Negative permittivity (\(\varepsilon < 0\)):</strong> the induced polarization is so strong and so opposed to \(\mathbf{E}\) that the total \(\mathbf{D}\) points against \(\mathbf{E}\). \(n = i\sqrt{|\varepsilon|}\) is purely imaginary, so the wavevector is imaginary and the field decays as \(e^{-\kappa z}\), which is an <strong>evanescent</strong> wave. The wave does not propagate. At normal incidence from vacuum, \(r = \dfrac{1-n}{1+n}\) has \(|r| = 1\), so a lossless medium with \(\varepsilon<0\) reflects all the light.</li>
+            </ul>
+
+            <h4>2. Significance for a metal</h4>
+            <p>The free electrons of a metal respond to a driving field with \(\varepsilon_m(\omega) = 1 - \omega_p^2/\omega^2\) (derived in part (b)). So the sign of \(\varepsilon_m\) depends on frequency:</p>
+            <svg viewBox="0 0 470 235" role="img" aria-label="Drude permittivity versus frequency, negative below the plasma frequency and positive above" style="display:block;width:100%;max-width:470px;margin:1.2rem auto">
+                <style>
+                    .h1t{font:12px sans-serif;fill:var(--text)}
+                    .h1s{font:11px sans-serif;fill:var(--muted)}
+                </style>
+                <!-- regions -->
+                <rect x="60" y="20" width="150" height="180" style="fill:var(--accent);opacity:.08"/>
+                <rect x="210" y="20" width="210" height="180" style="fill:var(--link);opacity:.08"/>
+                <text class="h1t" x="135" y="34" text-anchor="middle">ε &lt; 0: reflects</text>
+                <text class="h1t" x="315" y="150" text-anchor="middle">ε &gt; 0: transparent</text>
+
+                <!-- axes -->
+                <line x1="60" y1="20" x2="60" y2="200" style="stroke:var(--muted)"/>
+                <line x1="60" y1="65" x2="425" y2="65" style="stroke:var(--muted)"/>
+                <line x1="60" y1="42.5" x2="420" y2="42.5" style="stroke:var(--muted);stroke-dasharray:4 4"/>
+
+                <!-- tick labels -->
+                <text class="h1s" x="52" y="46" text-anchor="end">1</text>
+                <text class="h1s" x="52" y="69" text-anchor="end">0</text>
+                <text class="h1s" x="52" y="181" text-anchor="end">−5</text>
+                <text class="h1s" x="60" y="215" text-anchor="middle">0</text>
+                <text class="h1s" x="210" y="215" text-anchor="middle">1 (ω<tspan dy="3" font-size="9">p</tspan><tspan dy="-3">)</tspan></text>
+                <text class="h1s" x="360" y="215" text-anchor="middle">2</text>
+                <text class="h1t" x="420" y="230" text-anchor="end">ω / ω<tspan dy="3" font-size="9">p</tspan></text>
+                <text class="h1t" x="14" y="14">ε<tspan dy="3" font-size="9">m</tspan></text>
+
+                <!-- curve -->
+                <path d="M117 198 L120 183 L127 158 L135 132.5 L142 116 L150 105 L165 88.4 L180 77.7 L195 70.3 L210 65 L225 60.8 L240 58.1 L285 52.5 L360 48.1 L420 46.4" style="fill:none;stroke:var(--accent);stroke-width:2.5"/>
+
+                <!-- marked points -->
+                <circle cx="210" cy="65" r="4" style="fill:var(--text)"/>
+                <line x1="60" y1="177.5" x2="121" y2="177.5" style="stroke:var(--link);stroke-dasharray:3 3"/>
+                <circle cx="121" cy="177.5" r="4" style="fill:var(--link)"/>
+                <text class="h1s" x="132" y="182" style="fill:var(--link)">ε<tspan dy="3" font-size="9">m</tspan><tspan dy="-3"> = −5 at ω = ω</tspan><tspan dy="3" font-size="9">p</tspan><tspan dy="-3">/√6</tspan></text>
+            </svg>
+            <ul>
+                <li><strong>\(\omega < \omega_p\) (\(\varepsilon_m < 0\)):</strong> the electrons screen the field. Light is reflected (\(R \to 1\)) and penetrates only a short skin depth, which is why metals are shiny in the visible.</li>
+                <li><strong>\(\omega > \omega_p\) (\(\varepsilon_m > 0\)):</strong> the electrons cannot follow the field fast enough, so the metal becomes transparent (e.g. alkali metals in the UV).</li>
+                <li><strong>\(\varepsilon_m(\omega_p) = 0\):</strong> this is the bulk (volume) plasma oscillation.</li>
+                <li><strong>Plasmonics:</strong> surface plasmon polaritons need a negative \(\varepsilon_m\) at the interface with a dielectric (\(\varepsilon_d>0\)). Localized surface plasmon resonance in nanoparticles needs the same negative \(\varepsilon_m\), with \(\varepsilon_m = -2\varepsilon_d\) for a small sphere. The negative permittivity allows light to be confined below the diffraction limit.</li>
+            </ul>
+
+            <h3>Part (b)</h3>
+
+            <h4>1. Model</h4>
+            <p>In the Drude model the conduction electrons (density \(n\), charge \(-e\), mass \(m\)) move freely against a fixed positive ion background. In a lossless metal there is no damping (\(\gamma = 0\)) and no restoring force. Light of angular frequency \(\omega\) drives each electron with \(\mathbf{E}(t) = \mathbf{E}_0 e^{-i\omega t}\).</p>
+
+            <h4>2. Equation of motion</h4>
+            \[
+            m\,\ddot{x} = -eE
+            \]
+            <p>Take \(x(t) = x_0 e^{-i\omega t}\), so \(\ddot{x} = -\omega^2 x\):</p>
+            \[
+            -m\omega^2 x = -eE \quad\Longrightarrow\quad x = \frac{eE}{m\omega^2}
+            \]
+            <p>The displacement points along \(+\mathbf{E}\), while the force on the electron points along \(-\mathbf{E}\). So the electron moves <strong>out of phase</strong> with the force by \(\pi\), as expected for a free particle driven by an oscillating force.</p>
+
+            <h4>3. Polarization</h4>
+            <p>Each displaced electron makes a dipole \(p = -ex\), so the polarization is
+            \[
+            P = -n e x = -\frac{n e^2}{m\omega^2}\,E
+            \]
+            </p>
+
+            <h4>4. Permittivity</h4>
+            <p>The displacement field is \(D = \varepsilon_0 E + P = \varepsilon_0\varepsilon_m E\), so
+            \[
+            \varepsilon_m = 1 + \frac{P}{\varepsilon_0 E} = 1 - \frac{n e^2}{\varepsilon_0 m\,\omega^2}
+            \]
+            </p>
+            <p>Defining the plasma frequency \(\omega_p^2 = \dfrac{n e^2}{\varepsilon_0 m}\):</p>
+            \[
+            \boxed{\;\varepsilon_m(\omega) = 1 - \frac{\omega_p^2}{\omega^2}\;}
+            \]
+            <p>\(\varepsilon_m<0\) for \(\omega<\omega_p\), \(\varepsilon_m = 0\) at \(\omega = \omega_p\), and \(0<\varepsilon_m<1\) for \(\omega>\omega_p\), approaching 1 at high frequency, as in the plot above. (With damping, \(\varepsilon_m = 1 - \omega_p^2/(\omega^2 + i\gamma\omega)\).)</p>
+
+            <h3>Part (c)</h3>
+
+            <h4>1. Condition for a bound SPP</h4>
+            <p>An SPP is a TM-polarized wave bound to the interface. For \(\varepsilon_m\) (metal) and \(\varepsilon_d\) (dielectric), the dispersion relation is
+            \[
+            k_{x} = k_0\sqrt{\frac{\varepsilon_m\varepsilon_d}{\varepsilon_m + \varepsilon_d}}
+            \]
+            </p>
+            <p>The field must decay away from the interface on both sides, with decay constants (\(k_z = i\kappa\)):
+            \[
+            \kappa_d = k_0\,\frac{\varepsilon_d}{\sqrt{-(\varepsilon_m+\varepsilon_d)}},
+            \qquad
+            \kappa_m = k_0\,\frac{|\varepsilon_m|}{\sqrt{-(\varepsilon_m+\varepsilon_d)}}
+            \]
+            </p>
+            <p>Both are real and positive (a bound mode) only if:</p>
+            <ul>
+                <li>\(\varepsilon_m\varepsilon_d < 0\), so the two permittivities have opposite signs (metal negative, dielectric positive), and</li>
+                <li>\(\varepsilon_m + \varepsilon_d < 0\), i.e. \(\;|\varepsilon_m| > \varepsilon_d\).</li>
+            </ul>
+
+            <h4>2. Test for \(\varepsilon_m = -5\)</h4>
+            <svg viewBox="0 0 470 140" role="img" aria-label="Range of metal permittivities that support an SPP for each dielectric, with the value minus five marked" style="display:block;width:100%;max-width:470px;margin:1.2rem auto">
+                <style>
+                    .h2t{font:12px sans-serif;fill:var(--text)}
+                    .h2s{font:11px sans-serif;fill:var(--muted)}
+                </style>
+                <!-- bars: SPP exists for ε_m < -ε_d -->
+                <rect x="110" y="28" width="280" height="14" style="fill:var(--accent);opacity:.65"/>
+                <rect x="110" y="50" width="200" height="14" style="fill:var(--accent);opacity:.65"/>
+                <rect x="110" y="72" width="80" height="14" style="fill:var(--accent);opacity:.65"/>
+                <text class="h2t" x="102" y="40" text-anchor="end">ε<tspan dy="3" font-size="9">d</tspan><tspan dy="-3"> = 1  ✓</tspan></text>
+                <text class="h2t" x="102" y="62" text-anchor="end">ε<tspan dy="3" font-size="9">d</tspan><tspan dy="-3"> = 3  ✓</tspan></text>
+                <text class="h2t" x="102" y="84" text-anchor="end">ε<tspan dy="3" font-size="9">d</tspan><tspan dy="-3"> = 6  ✗</tspan></text>
+
+                <!-- axis -->
+                <line x1="110" y1="100" x2="440" y2="100" style="stroke:var(--muted)"/>
+                <g style="stroke:var(--muted)">
+                    <line x1="110" y1="96" x2="110" y2="104"/>
+                    <line x1="190" y1="96" x2="190" y2="104"/>
+                    <line x1="310" y1="96" x2="310" y2="104"/>
+                    <line x1="390" y1="96" x2="390" y2="104"/>
+                    <line x1="430" y1="96" x2="430" y2="104"/>
+                </g>
+                <text class="h2s" x="110" y="118" text-anchor="middle">−8</text>
+                <text class="h2s" x="190" y="118" text-anchor="middle">−6</text>
+                <text class="h2s" x="310" y="118" text-anchor="middle">−3</text>
+                <text class="h2s" x="390" y="118" text-anchor="middle">−1</text>
+                <text class="h2s" x="430" y="118" text-anchor="middle">0</text>
+                <text class="h2t" x="452" y="104">ε<tspan dy="3" font-size="9">m</tspan></text>
+
+                <!-- marker at -5 -->
+                <line x1="230" y1="20" x2="230" y2="100" style="stroke:var(--link);stroke-width:2"/>
+                <circle cx="230" cy="100" r="4" style="fill:var(--link)"/>
+                <text class="h2t" x="230" y="14" text-anchor="middle" style="fill:var(--link)">ε<tspan dy="3" font-size="9">m</tspan><tspan dy="-3"> = −5</tspan></text>
+                <text class="h2s" x="270" y="136" text-anchor="middle">shaded bar: values of ε<tspan dy="3" font-size="9">m</tspan><tspan dy="-3"> that satisfy ε</tspan><tspan dy="3" font-size="9">m</tspan><tspan dy="-3"> &lt; −ε</tspan><tspan dy="3" font-size="9">d</tspan></text>
+            </svg>
+
+            <p><strong>(i) \(\varepsilon_d = 1\):</strong> \(\varepsilon_m + \varepsilon_d = -5 + 1 = -4 < 0\), so \(|\varepsilon_m| > \varepsilon_d\) and an SPP exists.
+            \[
+            k_x = k_0\sqrt{\frac{(-5)(1)}{-4}} = k_0\sqrt{1.25} \approx 1.12\,k_0
+            \]
+            </p>
+            <p><strong>(ii) \(\varepsilon_d = 3\):</strong> \(\varepsilon_m + \varepsilon_d = -2 < 0\), so \(|\varepsilon_m| = 5 > 3\) and an SPP exists.
+            \[
+            k_x = k_0\sqrt{\frac{(-5)(3)}{-2}} = k_0\sqrt{7.5} \approx 2.74\,k_0
+            \]
+            </p>
+            <p><strong>(iii) \(\varepsilon_d = 6\):</strong> \(\varepsilon_m + \varepsilon_d = +1 > 0\), so \(|\varepsilon_m| = 5 < 6\) and the condition fails.
+            \[
+            k_x = k_0\sqrt{\frac{(-5)(6)}{+1}} = k_0\sqrt{-30}
+            \]
+            \(k_x\) is imaginary, and the decay constants \(\kappa\) would be imaginary too (the \(k_z\) values are real). So the field is not confined to the interface and no bound SPP exists.</p>
+
+            <h4>3. Cross-check with the plasma frequency</h4>
+            <p>\(\varepsilon_m = -5\) corresponds to \(\omega = \omega_p/\sqrt{6} \approx 0.408\,\omega_p\). The SPP exists only below the surface-plasmon frequency \(\omega_{sp} = \omega_p/\sqrt{1+\varepsilon_d}\):</p>
+            <ul>
+                <li>\(\varepsilon_d = 1\): \(\omega_{sp} = 0.707\,\omega_p > 0.408\,\omega_p\), so the SPP exists.</li>
+                <li>\(\varepsilon_d = 3\): \(\omega_{sp} = 0.5\,\omega_p > 0.408\,\omega_p\), so the SPP exists.</li>
+                <li>\(\varepsilon_d = 6\): \(\omega_{sp} = 0.378\,\omega_p < 0.408\,\omega_p\), so the operating frequency is above \(\omega_{sp}\) and there is no SPP.</li>
+            </ul>
+
+            <p class="answer"><strong>Answer:</strong> (a) \(\varepsilon>0\) gives a real index and a propagating wave, and \(\varepsilon<0\) gives an imaginary index and an evanescent, totally reflected wave. A metal has \(\varepsilon_m<0\) below \(\omega_p\) (reflective, supports plasmons) and \(\varepsilon_m>0\) above it (transparent). (b) \(m\ddot{x} = -eE \Rightarrow P = -ne^2E/m\omega^2 \Rightarrow \varepsilon_m = 1 - \omega_p^2/\omega^2\), with \(\omega_p^2 = ne^2/\varepsilon_0 m\). (c) An SPP needs \(\varepsilon_m<0\) and \(\varepsilon_m+\varepsilon_d<0\). It <strong>exists</strong> for (i) \(\varepsilon_d=1\) and (ii) \(\varepsilon_d=3\), and <strong>does not exist</strong> for (iii) \(\varepsilon_d=6\).</p>
+
+        </div>
+    </details>
+</div>
+
+        <hr>  
+    </div>
+</body>
+</html>

@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Photonic Crystal Sensing</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        window.MathJax = {
+            options: { enableMenu: false }
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+    <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+    <div id="navigation">
+        <nav class="concept-nav" aria-label="Concept navigation">
+            <a class="nav-btn prev" href="5.html" rel="prev">\(\leftarrow\) Photonic Crystal Lasers & Photonic Crystal Fibers (PCFs)</a>
+
+            <a class="nav-btn home" href="../index.html">Contents</a>
+
+            <a class="nav-btn next" href="7.html" rel="next">Plasmonics \(\rightarrow\)</a>
+        </nav>
+    </div>
+    <div id="title">
+        <h2>Photonic Crystal Sensing</h2>
+        <hr>
+    </div>
+    <div id="chapter">
+        <h3>PHOTONIC CRYSTAL SENSING</h3>
+
+<p><strong>Photonic crystal (PhC) sensors</strong> are label-free optical transducers that detect physical, chemical, or biological changes in their surrounding environment by tracking spectral shifts in their photonic band gap or localized defect resonances. Because periodic dielectric nanostructures confine light strongly inside air pores, fluidic channels, or point/line defects, even tiny variations in local refractive index (\(\Delta n\)) or lattice spacing (\(\Delta a\)) produce measurable shifts in reflected or transmitted wavelength (\(\Delta \lambda\)).</p>
+
+<hr/>
+
+<h4>Transduction Mechanisms: How Photonic Crystals Sense Changes</h4>
+
+<p>From Bragg's law at normal incidence (\(\lambda_0 = 2 n_{\text{eff}} a\)) and the defect cavity standing-wave condition (\(\lambda_{\text{res}} = \dfrac{2 n_{\text{eff}} d}{m}\)), any perturbation that alters either the <strong>effective refractive index</strong> \(n_{\text{eff}}\) or the <strong>lattice period</strong> \(a\) shifts the optical spectrum:</p>
+
+\[
+\frac{\Delta \lambda}{\lambda_0} = \frac{\Delta n_{\text{eff}}}{n_{\text{eff}}} + \frac{\Delta a}{a}
+\]
+
+<ul>
+<li><strong>1. Refractive Index Sensing (\(\Delta n_{\text{eff}}\) Perturbation):</strong> When a gas, liquid analyte, or biomolecular layer infiltrates the air voids or binds to the functionalized walls of a defect nanocavity, the background index increases (\(n_{\text{analyte}} &gt; n_{\text{air}}\)). This raises \(n_{\text{eff}}\) and red-shifts both the photonic band gap and the sharp defect transmission/reflection peak (\(\Delta \lambda &gt; 0\)).</li>
+<li><strong>2. Mechanochromic &amp; Stimuli-Responsive Sensing (\(\Delta a\) Perturbation):</strong> In soft polymer or hydrogel photonic crystals (such as inverse opals), external stimuli—mechanical strain, temperature, humidity, pH, or target ions—cause the matrix to swell or shrink, directly changing the lattice constant \(a\) and shifting the reflected Bragg color across the visible spectrum.</li>
+</ul>
+
+<svg viewBox="0 0 640 255" width="640" height="255" xmlns="http://www.w3.org/2000/svg" style="background:#ffffff; border:1px solid var(--rule, #d6d6d6); border-radius:6px; display:block; max-width:100%; height:auto; margin:1rem 0;">
+  <rect width="640" height="255" fill="#ffffff"/>
+  <defs>
+    <marker id="pcs-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#8a1c1c"/>
+    </marker>
+  </defs>
+
+  <!-- LEFT PANEL: 2D Photonic Crystal Defect Cavity with Target Analytes -->
+  <foreignObject x="20" y="10" width="265" height="24" style="overflow:visible;">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="color:#1b1b1b; font-size:12px; text-align:center;">
+      <strong>Functionalized PhC Defect Cavity</strong>
+    </div>
+  </foreignObject>
+
+  <!-- Dielectric Slab -->
+  <rect x="38" y="42" width="230" height="150" rx="6" fill="#f5f4f0" stroke="#1b1b1b" stroke-width="1.6"/>
+
+  <!-- Periodic Air Holes (5 rows, central defect at x=153, y=117) -->
+  <!-- Row 0 (y=67) -->
+  <circle cx="69" cy="67" r="9" fill="#ffffff" stroke="#1b1b1b" stroke-width="1.2"/>
+  <circle cx="97" cy="67" r="9" fill="#ffffff" stroke="#1b1b1b" stroke-width="1.2"/>
+  <circle cx="125" cy="67" r="9" fill="#ffffff" stroke="#1b1b1b" stroke-width="1.2"/>
+  <circle cx="153" cy="67" r="9" fill="#ffffff" stroke="#1b1b1b" stroke-width="1.2"/>
+  <circle cx="181" cy="67" r="9" fill="#ffffff" stroke="#1b1b1b" stroke-width="1.2"/>
+  <circle cx="209" cy="67" r="9" fill="#ffffff" stroke="#1b1b1b" stroke-width="1.2"/>
+  <circle cx="237" cy="67" r="9" fill="#ffffff" stroke="#1b1b1b" stroke-width="1.2"/>
+
+  <!-- Row 1 (y=92) -->
+  <circle cx="83" cy="92" r="9" fill="#ffffff" stroke="#1b1b1b" stroke-width="1.2"/>
+  <circle cx="111" cy="92" r="9" fill="#ffffff" stroke="#1b1b1b" stroke-width="1.2"/>
+  <circle cx="139" cy="92" r="9" fill="#ffffff" stroke="#1b1b1b" stroke-width="1.2"/>
+  <circle cx="167" cy="92" r="9" fill="#ffffff" stroke="#1b1b1b" stroke-width="1.2"/>
+  <circle cx="195" cy="92" r="9" fill="#ffffff" stroke="#1b1b1b" stroke-width="1.2"/>
+  <circle cx="223" cy="92" r="9" fill="#ffffff" stroke="#1b1b1b" stroke-width="1.2"/>
+
+  <!-- Row 2 (y=117) - Central Defect Mode + Bound Analyte Molecules -->
+  <circle cx="69" cy="117" r="9" fill="#ffffff" stroke="#1b1b1b" stroke-width="1.2"/>
+  <circle cx="97" cy="117" r="9" fill="#ffffff" stroke="#1b1b1b" stroke-width="1.2"/>
+  <circle cx="125" cy="117" r="9" fill="#ffffff" stroke="#1b1b1b" stroke-width="1.2"/>
+  <!-- Confined Optical Field in Defect -->
+  <circle cx="153" cy="117" r="16" fill="#8a1c1c" fill-opacity="0.18" stroke="#8a1c1c" stroke-width="1.4" stroke-dasharray="3,2"/>
+  <!-- Analyte Molecules inside Hotspot -->
+  <circle cx="148" cy="113" r="3.2" fill="#544eca"/>
+  <circle cx="158" cy="115" r="3.2" fill="#544eca"/>
+  <circle cx="152" cy="123" r="3.2" fill="#544eca"/>
+  <circle cx="181" cy="117" r="9" fill="#ffffff" stroke="#1b1b1b" stroke-width="1.2"/>
+  <circle cx="209" cy="117" r="9" fill="#ffffff" stroke="#1b1b1b" stroke-width="1.2"/>
+  <circle cx="237" cy="117" r="9" fill="#ffffff" stroke="#1b1b1b" stroke-width="1.2"/>
+
+  <!-- Row 3 (y=142) -->
+  <circle cx="83" cy="142" r="9" fill="#ffffff" stroke="#1b1b1b" stroke-width="1.2"/>
+  <circle cx="111" cy="142" r="9" fill="#ffffff" stroke="#1b1b1b" stroke-width="1.2"/>
+  <circle cx="139" cy="142" r="9" fill="#ffffff" stroke="#1b1b1b" stroke-width="1.2"/>
+  <circle cx="167" cy="142" r="9" fill="#ffffff" stroke="#1b1b1b" stroke-width="1.2"/>
+  <circle cx="195" cy="142" r="9" fill="#ffffff" stroke="#1b1b1b" stroke-width="1.2"/>
+  <circle cx="223" cy="142" r="9" fill="#ffffff" stroke="#1b1b1b" stroke-width="1.2"/>
+
+  <!-- Row 4 (y=167) -->
+  <circle cx="69" cy="167" r="9" fill="#ffffff" stroke="#1b1b1b" stroke-width="1.2"/>
+  <circle cx="97" cy="167" r="9" fill="#ffffff" stroke="#1b1b1b" stroke-width="1.2"/>
+  <circle cx="125" cy="167" r="9" fill="#ffffff" stroke="#1b1b1b" stroke-width="1.2"/>
+  <circle cx="153" cy="167" r="9" fill="#ffffff" stroke="#1b1b1b" stroke-width="1.2"/>
+  <circle cx="181" cy="167" r="9" fill="#ffffff" stroke="#1b1b1b" stroke-width="1.2"/>
+  <circle cx="209" cy="167" r="9" fill="#ffffff" stroke="#1b1b1b" stroke-width="1.2"/>
+  <circle cx="237" cy="167" r="9" fill="#ffffff" stroke="#1b1b1b" stroke-width="1.2"/>
+
+  <foreignObject x="28" y="198" width="250" height="44" style="overflow:visible;">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="color:#1b1b1b; font-size:11.5px; text-align:center; line-height:1.3;">
+      <span style="color:#544eca;"><strong>● Target analyte</strong></span> increases local index<br/>(\(n_0 \to n_0 + \Delta n\)) inside optical hotspot
+    </div>
+  </foreignObject>
+
+  <!-- Vertical Divider -->
+  <line x1="292" y1="22" x2="292" y2="236" stroke="#d6d6d6" stroke-width="1.2"/>
+
+  <!-- RIGHT PANEL: Resonance Peak Red-Shift (T vs lambda) -->
+  <foreignObject x="325" y="10" width="285" height="24" style="overflow:visible;">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="color:#1b1b1b; font-size:12px; text-align:center;">
+      <strong>Resonant Wavelength Red-Shift (\(\Delta \lambda\))</strong>
+    </div>
+  </foreignObject>
+
+  <!-- Stop Band Shading (x: 345 to 595) -->
+  <rect x="345" y="42" width="250" height="153" fill="#6a6a6a" fill-opacity="0.06"/>
+
+  <!-- Axes -->
+  <line x1="340" y1="195" x2="612" y2="195" stroke="#1b1b1b" stroke-width="1.5"/>
+  <line x1="345" y1="200" x2="345" y2="34" stroke="#1b1b1b" stroke-width="1.5"/>
+
+  <!-- Baseline Peak at lambda_0 (x = 425) -->
+  <path d="M 350 194 L 410 194 C 419 194, 422 54, 425 54 C 428 54, 431 194, 440 194" fill="none" stroke="#544eca" stroke-width="2.2"/>
+  <line x1="425" y1="54" x2="425" y2="195" stroke="#544eca" stroke-width="1.1" stroke-dasharray="3,3"/>
+
+  <!-- Shifted Peak at lambda_0 + Delta_lambda (x = 515) -->
+  <path d="M 440 194 L 500 194 C 509 194, 512 54, 515 54 C 518 54, 521 194, 530 194 L 595 194" fill="none" stroke="#8a1c1c" stroke-width="2.3"/>
+  <line x1="515" y1="54" x2="515" y2="195" stroke="#8a1c1c" stroke-width="1.1" stroke-dasharray="3,3"/>
+
+  <!-- Delta Lambda Shift Arrow -->
+  <line x1="428" y1="92" x2="511" y2="92" stroke="#8a1c1c" stroke-width="1.8" marker-end="url(#pcs-arr)"/>
+  <foreignObject x="444" y="68" width="52" height="22" style="overflow:visible;">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="color:#8a1c1c; font-size:12px; text-align:center;">
+      <strong>\(\Delta \lambda\)</strong>
+    </div>
+  </foreignObject>
+
+  <!-- Labels Right Panel -->
+  <foreignObject x="315" y="24" width="24" height="22" style="overflow:visible;">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="color:#1b1b1b; font-size:12px; text-align:right;">
+      <strong>\(T\)</strong>
+    </div>
+  </foreignObject>
+  <foreignObject x="612" y="186" width="22" height="20" style="overflow:visible;">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="color:#1b1b1b; font-size:12px;">
+      \(\lambda\)
+    </div>
+  </foreignObject>
+  <foreignObject x="405" y="199" width="40" height="22" style="overflow:visible;">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="color:#544eca; font-size:11.5px; text-align:center;">
+      \(\lambda_0\)
+    </div>
+  </foreignObject>
+  <foreignObject x="485" y="199" width="60" height="22" style="overflow:visible;">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="color:#8a1c1c; font-size:11.5px; text-align:center;">
+      \(\lambda_0 + \Delta\lambda\)
+    </div>
+  </foreignObject>
+  <foreignObject x="355" y="114" width="66" height="36" style="overflow:visible;">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="color:#544eca; font-size:11px; text-align:right; line-height:1.25;">
+      Initial<br/>(\(n_0\))
+    </div>
+  </foreignObject>
+  <foreignObject x="524" y="114" width="75" height="36" style="overflow:visible;">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="color:#8a1c1c; font-size:11px; line-height:1.25;">
+      With analyte<br/>(\(n_0 + \Delta n\))
+    </div>
+  </foreignObject>
+</svg>
+
+<hr/>
+
+<h4>Key Performance Figures of Merit</h4>
+
+<p>To evaluate and compare photonic crystal sensors across different architectures, three quantitative metrics are standard:</p>
+
+<ol>
+<li><strong>Bulk Refractive Index Sensitivity (\(S\)):</strong> The wavelength shift per unit refractive index change, measured in nanometers per refractive index unit (\(\text{nm/RIU}\)):
+\[
+S = \frac{\Delta \lambda}{\Delta n} \qquad \left[\text{nm}\cdot\text{RIU}^{-1}\right]
+\]
+Maximizing \(S\) requires maximizing the fraction \(f\) of modal optical energy overlapping with the analyte region (\(\Delta \lambda / \lambda_0 \approx f \cdot \Delta n / n\)).</li>
+<li><strong>Quality Factor (\(Q\)):</strong> A dimensionless measure of photon storage time and spectral sharpness of the defect resonance peak of linewidth \(\Delta \lambda_{\text{FWHM}}\):
+\[
+Q = \frac{\lambda_0}{\Delta \lambda_{\text{FWHM}}}
+\]
+A high \(Q\)-factor (\(10^4\text{–}10^6\) in 2D PhC nanocavities) produces an ultra-narrow spectral peak, making tiny wavelength shifts easy to resolve.</li>
+<li><strong>Figure of Merit (\(\text{FOM}\)) &amp; Detection Limit (\(\text{DL}\)):</strong> Combining sensitivity and peak sharpness gives the \(\text{FOM}\), while the smallest detectable index change \(\text{DL}\) depends on the spectrometer's minimum resolvable wavelength shift \(\delta\lambda_{\min}\):
+\[
+\text{FOM} = \frac{S}{\Delta \lambda_{\text{FWHM}}}, \qquad \text{DL} = \frac{\delta\lambda_{\min}}{S}
+\]
+</li>
+</ol>
+
+<hr/>
+
+<h4>Major Photonic Crystal Sensor Architectures</h4>
+
+<table>
+<thead>
+<tr>
+<th>Sensor Architecture</th>
+<th>Light–Analyte Interaction Region</th>
+<th>Typical Sensitivity (\(S\)) &amp; \(Q\)</th>
+<th>Primary Applications</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>2D PhC Slab Nanocavity</strong><br/>(L3 / H1 point defect)</td>
+<td>Sub-wavelength mode volume (\(V \sim (\lambda/n)^3\)) inside defect air holes</td>
+<td>\(S \approx 100\text{–}400\text{ nm/RIU}\)<br/>Very high \(Q \sim 10^4\text{–}10^6\)</td>
+<td>Single-molecule &amp; protein biosensing, lab-on-a-chip microfluidics</td>
+</tr>
+<tr>
+<td><strong>Hollow-Core PhC Fiber (HC-PCF)</strong></td>
+<td>Long optical path length (\(L \sim \text{cm–m}\)) inside gas/liquid-filled core</td>
+<td>\(S \approx 1000\text{–}5000\text{ nm/RIU}\)<br/>Ultra-low sample volume (\(\text{nL}\))</td>
+<td>Trace gas spectroscopy, chemical reaction monitoring</td>
+</tr>
+<tr>
+<td><strong>1D Bragg Stack / Porous Si</strong></td>
+<td>Mesoporous layers infiltrated by vapor or liquid</td>
+<td>\(S \approx 150\text{–}500\text{ nm/RIU}\)<br/>Moderate \(Q \sim 10^2\text{–}10^3\)</td>
+<td>Volatile organic compound (VOC) vapor &amp; DNA hybridization</td>
+</tr>
+<tr>
+<td><strong>3D Inverse Opal Hydrogel</strong></td>
+<td>Swellable polymer matrix changing lattice constant \(a\)</td>
+<td>Visual colorimetric shift<br/>(\(\Delta\lambda \sim 50\text{–}200\text{ nm}\))</td>
+<td>Instrument-free pH, glucose, strain, and humidity strips</td>
+</tr>
+</tbody>
+</table>
+
+<div class="problem">
+<p class="problem-tag">Example 11</p>
+<p>A 2D silicon photonic crystal nanocavity sensor operates at a baseline resonant wavelength \(\lambda_0 = 1550.00\text{ nm}\) in pure water (\(n_0 = 1.3330\)) with a resonance linewidth \(\Delta \lambda_{\text{FWHM}} = 0.050\text{ nm}\). When a dilute biomolecular solution of refractive index \(n = 1.3345\) flows over the cavity, the resonance shifts to \(\lambda = 1550.36\text{ nm}\).<br/>
+(a) Calculate the refractive index sensitivity \(S\) (in \(\text{nm/RIU}\)).<br/>
+(b) Compute the cavity quality factor \(Q\) and the sensor figure of merit \(\text{FOM}\).<br/>
+(c) If the optical readout system can resolve a minimum wavelength shift \(\delta\lambda_{\min} = 2.0\text{ pm}\), determine the detection limit \(\text{DL}\) in \(\text{RIU}\).</p>
+
+<details class="solution">
+<summary>Solution</summary>
+<div class="solution-body">
+<p><strong>Idea:</strong> Evaluate \(\Delta\lambda = \lambda - \lambda_0\) and \(\Delta n = n - n_0\) to find \(S = \dfrac{\Delta\lambda}{\Delta n}\), then apply \(Q = \dfrac{\lambda_0}{\Delta\lambda_{\text{FWHM}}}\), \(\text{FOM} = \dfrac{S}{\Delta\lambda_{\text{FWHM}}}\), and \(\text{DL} = \dfrac{\delta\lambda_{\min}}{S}\).</p>
+
+<p><strong>(a) Refractive index sensitivity \(S\):</strong></p>
+\[
+\Delta \lambda = 1550.36\text{ nm} - 1550.00\text{ nm} = 0.36\text{ nm}, \qquad \Delta n = 1.3345 - 1.3330 = 0.0015\text{ RIU}
+\]
+\[
+S = \frac{\Delta \lambda}{\Delta n} = \frac{0.36\text{ nm}}{0.0015\text{ RIU}} = 240\text{ nm/RIU}
+\]
+
+<p><strong>(b) Quality factor \(Q\) and Figure of Merit \(\text{FOM}\):</strong></p>
+\[
+Q = \frac{\lambda_0}{\Delta \lambda_{\text{FWHM}}} = \frac{1550.00\text{ nm}}{0.050\text{ nm}} = 31{,}000
+\]
+\[
+\text{FOM} = \frac{S}{\Delta \lambda_{\text{FWHM}}} = \frac{240\text{ nm/RIU}}{0.050\text{ nm}} = 4800\text{ RIU}^{-1}
+\]
+
+<p><strong>(c) Detection Limit \(\text{DL}\) for \(\delta\lambda_{\min} = 2.0\text{ pm} = 0.0020\text{ nm}\):</strong></p>
+\[
+\text{DL} = \frac{\delta\lambda_{\min}}{S} = \frac{0.0020\text{ nm}}{240\text{ nm/RIU}} \approx 8.33 \times 10^{-6}\text{ RIU}
+\]
+
+<p class="answer"><strong>Answer:</strong> (a) Sensitivity \(S = 240\text{ nm/RIU}\); (b) Quality factor \(Q = 3.1 \times 10^4\) and \(\text{FOM} = 4800\text{ RIU}^{-1}\); (c) Detection limit \(\text{DL} \approx 8.33 \times 10^{-6}\text{ RIU}\).</p>
+</div>
+</details>
+</div>
+
+        <hr>
+    </div>
+</body>

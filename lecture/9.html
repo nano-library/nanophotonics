@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>SPR Dependencies & Plasmonic Nanomaterials</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        window.MathJax = {
+            options: { enableMenu: false }
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+    <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+    <div id="navigation">
+        <nav class="concept-nav" aria-label="Concept navigation">
+            <a class="nav-btn prev" href="8.html" rel="prev">\(\leftarrow\) Grating SPR Coupling & Optical Waveguide SPR Coupling</a>
+
+            <a class="nav-btn home" href="../index.html">Contents</a>
+
+            <a class="nav-btn next" href="10.html" rel="next">Near Field Scanning Optical Microscopy (NSOM or SNOM) \(\rightarrow\)</a>
+        </nav>
+    </div>
+    <div id="title">
+        <h2>SPR Dependencies & Plasmonic Nanomaterials</h2>
+        <hr>
+    </div>
+    <div id="chapter">
+       
+        <h3>SURFACE PLASMON RESONANCE (SPR) BIOSENSORS</h3>
+
+<p>An <strong>SPR biosensor</strong> uses total internal reflection (TIR) inside a high-refractive-index prism coated with a thin noble-metal film (typically gold or silver) to launch an evanescent field into an adjacent dielectric sensing medium. When biomolecules such as proteins bind to the metal surface, the local dielectric permittivity \(\varepsilon_d = n_2^2\) increases, shifting the sharp resonance angle \(\theta_{\text{SPR}}\) at which incident light couples into a Surface Plasmon Polariton (SPP).</p>
+
+<hr/>
+
+<h4>Snell's Law, Critical Angle &amp; Evanescent Field Generation</h4>
+
+<p>When a light ray travels from a denser medium of refractive index \(n_1\) (e.g., a glass prism) into a less dense medium of refractive index \(n_2 &lt; n_1\) (e.g., water), refraction at the interface obeys <strong>Snell's law</strong>:</p>
+
+\[
+n_1 \sin\theta_1 = n_2 \sin\theta_2
+\]
+
+<p>As the incident angle \(\theta_1\) increases, the refracted angle \(\theta_2\) reaches \(90^\circ\) (\(\sin\theta_2 = 1\)) at the <strong>critical angle</strong> \(\theta_c\):</p>
+
+\[
+\sin\theta_c = \frac{n_2}{n_1} \implies \theta_c = \sin^{-1}\!\left(\frac{n_2}{n_1}\right)
+\]
+
+<ul>
+<li><strong>Total Internal Reflection (\(\theta_i &gt; \theta_c\)):</strong> For any incidence angle strictly greater than \(\theta_c\), all incident optical power is reflected back into the prism, and a non-propagating <strong>evanescent field</strong> penetrates into the lower-index medium.</li>
+<li><strong>No TIR, No SPR:</strong> If \(\theta_i &lt; \theta_c\), light refracts directly out of the prism without generating the confined evanescent wave needed to tunnel through the metal film, so surface plasmon resonance cannot occur.</li>
+</ul>
+
+<hr/>
+
+<h4>Phase-Matching Condition for Surface Plasmon Excitation</h4>
+
+<p>In a Drude metal below its plasma frequency (\(\omega &lt; \omega_p\)), the relative permittivity \(\varepsilon_m(\omega) = 1 - \dfrac{\omega_p^2}{\omega^2}\) is negative (and complex when collision damping is included, giving an imaginary component responsible for optical absorption). To excite a bound SPP at the metal–dielectric interface, the in-plane wavevector of the prism's evanescent wave (\(k_x = n_1 k_0 \sin\theta\)) must equal the SPP propagation constant (\(k_{\text{sp}} = k_0 \sqrt{\dfrac{\varepsilon_m \varepsilon_d}{\varepsilon_m + \varepsilon_d}}\)):</p>
+
+\[
+n_1 \sin\theta = \sqrt{\frac{\varepsilon_m \varepsilon_d}{\varepsilon_m + \varepsilon_d}} \implies \sin\theta = \frac{1}{n_1}\sqrt{\frac{\varepsilon_m \varepsilon_d}{\varepsilon_m + \varepsilon_d}}
+\]
+
+<svg viewBox="0 0 640 250" width="640" height="250" xmlns="http://www.w3.org/2000/svg" style="background:#ffffff; border:1px solid var(--rule, #d6d6d6); border-radius:6px; display:block; max-width:100%; height:auto; margin:1rem 0;">
+  <rect width="640" height="250" fill="#ffffff"/>
+  <defs>
+    <marker id="sprb-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#544eca"/>
+    </marker>
+    <marker id="sprb-ref" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#8a1c1c"/>
+    </marker>
+  </defs>
+
+  <!-- LEFT PANEL: Snell's Law & Critical Angle Refraction -->
+  <foreignObject x="20" y="10" width="250" height="24" style="overflow:visible;">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="color:#1b1b1b; font-size:12px; text-align:center;">
+      <strong>Snell's Law (\(n_1 &gt; n_2\))</strong>
+    </div>
+  </foreignObject>
+
+  <!-- Medium 1 (Prism n1, top) & Medium 2 (Water n2, bottom) -->
+  <rect x="30" y="38" width="230" height="84" fill="#544eca" fill-opacity="0.06"/>
+  <rect x="30" y="122" width="230" height="84" fill="#f5f4f0" fill-opacity="0.6"/>
+  <!-- Interface Line -->
+  <line x1="30" y1="122" x2="260" y2="122" stroke="#1b1b1b" stroke-width="1.6"/>
+  <!-- Normal Line -->
+  <line x1="145" y1="44" x2="145" y2="200" stroke="#6a6a6a" stroke-width="1.2" stroke-dasharray="4,3"/>
+
+  <!-- Incident Ray (theta_1 = 32 deg) -->
+  <line x1="94" y1="42" x2="145" y2="122" stroke="#544eca" stroke-width="2" marker-end="url(#sprb-arr)"/>
+  <!-- Refracted Ray (theta_2 = 52 deg > theta_1) -->
+  <line x1="145" y1="122" x2="232" y2="190" stroke="#8a1c1c" stroke-width="2" marker-end="url(#sprb-ref)"/>
+
+  <!-- Labels Left Panel -->
+  <foreignObject x="115" y="68" width="32" height="20" style="overflow:visible;">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="color:#544eca; font-size:11.5px;">
+      \(\theta_1\)
+    </div>
+  </foreignObject>
+  <foreignObject x="150" y="148" width="32" height="20" style="overflow:visible;">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="color:#8a1c1c; font-size:11.5px;">
+      \(\theta_2\)
+    </div>
+  </foreignObject>
+  <foreignObject x="195" y="46" width="58" height="22" style="overflow:visible;">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="color:#1b1b1b; font-size:11.5px; text-align:right;">
+      \(n_1\) (BK7)
+    </div>
+  </foreignObject>
+  <foreignObject x="190" y="182" width="64" height="22" style="overflow:visible;">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="color:#1b1b1b; font-size:11.5px; text-align:right;">
+      \(n_2\) (Water)
+    </div>
+  </foreignObject>
+  <foreignObject x="30" y="212" width="230" height="26" style="overflow:visible;">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="color:#1b1b1b; font-size:11.5px; text-align:center;">
+      \(n_1\sin\theta_1 = n_2\sin\theta_2\), &nbsp;\(\theta_c = \sin^{-1}(n_2/n_1)\)
+    </div>
+  </foreignObject>
+
+  <!-- Vertical Divider -->
+  <line x1="282" y1="20" x2="282" y2="232" stroke="#d6d6d6" stroke-width="1.2"/>
+
+  <!-- RIGHT PANEL: Kretschmann SPR Biosensor Setup (TIR theta_i > theta_c) -->
+  <foreignObject x="305" y="10" width="315" height="24" style="overflow:visible;">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="color:#1b1b1b; font-size:12px; text-align:center;">
+      <strong>Kretschmann SPR Biosensor (\(\theta_i &gt; \theta_c\))</strong>
+    </div>
+  </foreignObject>
+
+  <!-- Glass Prism (BK7, n1 = 1.515) -->
+  <polygon points="345,126 460,42 575,126" fill="#544eca" fill-opacity="0.10" stroke="#1b1b1b" stroke-width="1.6"/>
+  <!-- Thin Metal Film (epsilon_m) -->
+  <rect x="345" y="126" width="230" height="11" fill="#8a1c1c" fill-opacity="0.32" stroke="#8a1c1c" stroke-width="1.3"/>
+  <!-- Aqueous Sample Medium (n2 = 1.333, epsilon_d = 1.77) -->
+  <rect x="345" y="137" width="230" height="68" fill="#f5f4f0" stroke="#1b1b1b" stroke-width="1.3"/>
+
+  <!-- Normal Line at Incidence Point (460, 126) -->
+  <line x1="460" y1="62" x2="460" y2="178" stroke="#6a6a6a" stroke-width="1.1" stroke-dasharray="3,3"/>
+
+  <!-- Incident & Totally Reflected Beams at theta = 71.98 deg -->
+  <line x1="335" y1="86" x2="458" y2="125" stroke="#544eca" stroke-width="2.1" marker-end="url(#sprb-arr)"/>
+  <line x1="460" y1="126" x2="585" y2="86" stroke="#8a1c1c" stroke-width="2.1" marker-end="url(#sprb-ref)"/>
+
+  <!-- Evanescent Field Wavy Penetration into Water / Protein Layer -->
+  <path d="M 460 137 Q 466 144, 460 151 T 460 165 T 460 179" fill="none" stroke="#8a1c1c" stroke-width="1.8"/>
+
+  <!-- Bound Protein Molecules on Metal Film -->
+  <circle cx="428" cy="142" r="4" fill="#544eca"/>
+  <circle cx="445" cy="142" r="4" fill="#544eca"/>
+  <circle cx="476" cy="142" r="4" fill="#544eca"/>
+  <circle cx="494" cy="142" r="4" fill="#544eca"/>
+
+  <!-- Labels Right Panel -->
+  <foreignObject x="415" y="54" width="90" height="22" style="overflow:visible;">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="color:#1b1b1b; font-size:11px; text-align:center;">
+      Prism (\(n_1\))
+    </div>
+  </foreignObject>
+  <foreignObject x="412" y="92" width="38" height="20" style="overflow:visible;">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="color:#544eca; font-size:11px; text-align:right;">
+      \(\theta_{\text{SPR}}\)
+    </div>
+  </foreignObject>
+  <foreignObject x="580" y="121" width="52" height="22" style="overflow:visible;">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="color:#8a1c1c; font-size:11px;">
+      Metal (\(\varepsilon_m\))
+    </div>
+  </foreignObject>
+  <foreignObject x="350" y="176" width="115" height="26" style="overflow:visible;">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="color:#8a1c1c; font-size:11px; line-height:1.2;">
+      Evanescent field
+    </div>
+  </foreignObject>
+  <foreignObject x="472" y="152" width="102" height="44" style="overflow:visible;">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="color:#544eca; font-size:11px; line-height:1.25;">
+      <strong>Bound Proteins</strong><br/><span style="color:#1b1b1b;">Water (\(\varepsilon_d = n_2^2\))</span>
+    </div>
+  </foreignObject>
+  <foreignObject x="310" y="212" width="305" height="26" style="overflow:visible;">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="color:#1b1b1b; font-size:11.5px; text-align:center;">
+      \(\sin\theta = \dfrac{1}{n_1}\sqrt{\dfrac{\varepsilon_m \varepsilon_d}{\varepsilon_m + \varepsilon_d}}\)
+    </div>
+  </foreignObject>
+</svg>
+
+<div class="problem">
+<p class="problem-tag">Problem 3</p>
+<p>An SPR biosensor designed for protein detection uses a BK7 glass prism (\(n_1 = 1.515\)) coated with a thin metal film having \(\varepsilon_m = -12\) at a laser wavelength \(\lambda = 633\text{ nm}\), immersed in an aqueous buffer (\(n_2 = 1.333\)).<br/>
+<strong>1.</strong> Calculate the critical angle \(\theta_c\) at the prism–water interface and state the minimum incidence angle condition required for SPR.<br/>
+<strong>2.</strong> Calculate the exact SPR excitation angle \(\theta\) in the prism at \(\lambda = 633\text{ nm}\).</p>
+
+<details class="solution">
+<summary>Solution</summary>
+<div class="solution-body">
+<p><strong>Idea:</strong> First verify the total internal reflection threshold \(\theta_c = \sin^{-1}(n_2 / n_1)\), then compute the aqueous dielectric permittivity \(\varepsilon_d = n_2^2\) and solve \(\sin\theta = \dfrac{1}{n_1}\sqrt{\dfrac{\varepsilon_m \varepsilon_d}{\varepsilon_m + \varepsilon_d}}\).</p>
+
+<p><strong>1. Critical Angle (\(\theta_c\)) for Total Internal Reflection:</strong></p>
+\[
+\theta_c = \sin^{-1}\!\left(\frac{n_2}{n_1}\right) = \sin^{-1}\!\left(\frac{1.333}{1.515}\right) = \sin^{-1}(0.87987) \approx 61.62^\circ
+\]
+<p>To achieve total internal reflection and generate an evanescent field, the incident light angle must satisfy \(\theta_i &gt; 61.62^\circ\) (if \(\theta_i \le 61.62^\circ\), there is no TIR and therefore no SPR).</p>
+
+<p><strong>2. SPR Resonance Angle (\(\theta\)) at \(\lambda = 633\text{ nm}\):</strong></p>
+<p>The relative permittivity of the aqueous sensing medium is \(\varepsilon_d = n_2^2 = (1.333)^2 \approx 1.77\). Substituting \(n_1 = 1.515\), \(\varepsilon_m = -12\), and \(\varepsilon_d = 1.77\):</p>
+\[
+\sin\theta = \frac{1}{1.515}\sqrt{\frac{(-12)(1.77)}{-12 + 1.77}} = \frac{1}{1.515}\sqrt{\frac{-21.24}{-10.23}} = \frac{1}{1.515}\sqrt{2.0762}
+\]
+\[
+\sin\theta = \frac{1.4409}{1.515} \approx 0.9511 \implies \theta = \sin^{-1}(0.9511) \approx 71.98^\circ
+\]
+<p>Notice that \(\theta = 71.98^\circ &gt; \theta_c = 61.62^\circ\), confirming operation well inside the total internal reflection regime.</p>
+
+<p class="answer"><strong>Answer:</strong> (1) The critical angle is \(\theta_c \approx 61.62^\circ\), so incident light must strike at \(\theta_i &gt; 61.62^\circ\). (2) Surface plasmon resonance occurs at \(\theta \approx 71.98^\circ\).</p>
+</div>
+</details>
+</div>
+
+<h3>SURFACE PLASMON RESONANCE (SPR) COUPLING &amp; LOCALIZED SPR</h3>
+
+<p>Because a propagating Surface Plasmon Polariton (SPP) along a planar metal–dielectric interface has a wavevector \(k_{\text{sp}} = \dfrac{\omega}{c}\sqrt{\dfrac{\varepsilon_m \varepsilon_d}{\varepsilon_m + \varepsilon_d}}\) strictly greater than the in-plane photon wavevector in air (\(k_x = k_0 \sin\theta \le \dfrac{\omega}{c} &lt; k_{\text{sp}}\)), free-space light in air cannot excite SPPs directly[cite: 40]. Three coupling architectures bridge this momentum mismatch so that \(k_x = k_{\text{sp}}\):</p>
+
+<ol>
+<li><strong>Prism Coupling (TIR / Kretschmann):</strong> High-index prism boosts in-plane wavevector via total internal reflection (\(k_x = n_p k_0 \sin\theta\))[cite: 40].</li>
+<li><strong>Grating SPR Coupling:</strong> Periodic grating of period \(\Lambda\) adds reciprocal lattice momentum \(\dfrac{2\pi n}{\Lambda}\) (where \(n = 0, \pm 1, \pm 2, \dots\) denotes diffraction order)[cite: 40].</li>
+<li><strong>Optical Waveguide Coupling:</strong> Guided light propagating by TIR inside a dielectric waveguide tunnels through a thin metal film to excite an SPP[cite: 40].</li>
+</ol>
+
+<hr/>
+
+<h4>Grating SPR Coupling &amp; Optical Waveguide Surface Plasmon Wave Coupling</h4>
+
+<p>When light of wavevector \(k_0 = \dfrac{\omega}{c}\) strikes a periodic grating structure of period \(\Lambda\) (providing reciprocal vector \(\dfrac{2\pi}{\Lambda}\)), diffracted orders acquire longitudinal wavevectors[cite: 40]:</p>
+
+\[
+k = k_0 \sin\theta + \frac{n \cdot 2\pi}{\Lambda} \qquad (n = 0, \pm 1, \pm 2, \dots)
+\]
+
+<p>Resonant SPP excitation occurs when a diffracted order matches \(k_{\text{sp}}\) (\(k_x = k_{\text{sp}}\)), producing distinct diffracted beams (zeroth, first, second orders) while channeling resonant energy into the surface plasmon[cite: 40].</p>
+
+<p>In <strong>optical waveguide surface plasmon wave coupling</strong>, light travels along a dielectric waveguide by total internal reflection (TIR) at a <strong>fixed internal angle</strong> (\(\sin\theta\) is fixed)[cite: 40]. When broadband <strong>white light</strong> is launched into the waveguide, the phase-matching condition \(k_x = k_{\text{sp}}\) is satisfied at a specific resonant wavelength because the metal's permittivity \(\varepsilon_m\) depends on wavelength (\(\lambda\)), resulting in a wavelength-selective resonance dip in the transmitted white light[cite: 40].</p>
+
+<svg viewBox="0 0 640 245" width="640" height="245" xmlns="http://www.w3.org/2000/svg" style="background:#ffffff; border:1px solid var(--rule, #d6d6d6); border-radius:6px; display:block; max-width:100%; height:auto; margin:1rem 0;">
+  <rect width="640" height="245" fill="#ffffff"/>
+  <defs>
+    <marker id="wg-inc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#544eca"/>
+    </marker>
+    <marker id="wg-spp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#8a1c1c"/>
+    </marker>
+    <marker id="wg-out" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1b1b1b"/>
+    </marker>
+  </defs>
+
+  <!-- LEFT PANEL: Grating Diffraction Orders & Period Lambda -->
+  <foreignObject x="18" y="10" width="265" height="24" style="overflow:visible;">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="color:#1b1b1b; font-size:12px; text-align:center;">
+      <strong>Grating SPR Coupling (Period \(\Lambda\))</strong>
+    </div>
+  </foreignObject>
+
+  <!-- Incident Beam -->
+  <line x1="25" y1="122" x2="112" y2="122" stroke="#544eca" stroke-width="2.2" marker-end="url(#wg-inc)"/>
+  <foreignObject x="20" y="92" width="88" height="24" style="overflow:visible;">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="color:#544eca; font-size:11.5px; text-align:center;">
+      Light \(k_0\)
+    </div>
+  </foreignObject>
+
+  <!-- Grating Slits -->
+  <rect x="118" y="68" width="12" height="108" fill="#f5f4f0" stroke="#1b1b1b" stroke-width="1.5"/>
+  <line x1="121" y1="74" x2="121" y2="170" stroke="#1b1b1b" stroke-width="1.3"/>
+  <line x1="127" y1="74" x2="127" y2="170" stroke="#1b1b1b" stroke-width="1.3"/>
+
+  <!-- Period Lambda bracket above grating -->
+  <line x1="118" y1="54" x2="130" y2="54" stroke="#8a1c1c" stroke-width="1.5"/>
+  <foreignObject x="98" y="32" width="52" height="20" style="overflow:visible;">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="color:#8a1c1c; font-size:11.5px; text-align:center;">
+      \(\Lambda\)
+    </div>
+  </foreignObject>
+
+  <!-- Diffracted Orders -->
+  <!-- 2nd order (top & bottom) -->
+  <line x1="132" y1="122" x2="195" y2="56" stroke="#8a1c1c" stroke-width="1.5"/>
+  <line x1="132" y1="122" x2="195" y2="188" stroke="#8a1c1c" stroke-width="1.5"/>
+  <!-- 1st order -->
+  <line x1="132" y1="122" x2="212" y2="88" stroke="#544eca" stroke-width="1.6"/>
+  <line x1="132" y1="122" x2="212" y2="156" stroke="#544eca" stroke-width="1.6"/>
+  <!-- Zeroth order -->
+  <line x1="132" y1="122" x2="220" y2="122" stroke="#6a6a6a" stroke-width="1.5"/>
+
+  <foreignObject x="198" y="42" width="85" height="22" style="overflow:visible;">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="color:#8a1c1c; font-size:11px;">
+      2nd order (\(n=2\))
+    </div>
+  </foreignObject>
+  <foreignObject x="215" y="78" width="75" height="22" style="overflow:visible;">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="color:#544eca; font-size:11px;">
+      1st order (\(n=1\))
+    </div>
+  </foreignObject>
+  <foreignObject x="223" y="112" width="70" height="22" style="overflow:visible;">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="color:#6a6a6a; font-size:11px;">
+      Zeroth (\(n=0\))
+    </div>
+  </foreignObject>
+
+  <foreignObject x="20" y="196" width="265" height="36" style="overflow:visible;">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="color:#1b1b1b; font-size:11.5px; text-align:center; line-height:1.3;">
+      \(k = k_0\sin\theta + \dfrac{n\cdot 2\pi}{\Lambda} = k_{\text{sp}}\)
+    </div>
+  </foreignObject>
+
+  <!-- Vertical Divider -->
+  <line x1="305" y1="20" x2="305" y2="228" stroke="#d6d6d6" stroke-width="1.2"/>
+
+  <!-- RIGHT PANEL: Optical Waveguide SPW Coupling (Fixed sin theta, White Light) -->
+  <foreignObject x="322" y="10" width="300" height="24" style="overflow:visible;">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="color:#1b1b1b; font-size:12px; text-align:center;">
+      <strong>Waveguide SPW Coupling (Fixed \(\sin\theta\))</strong>
+    </div>
+  </foreignObject>
+
+  <!-- Top Sensing Medium (eps_d) -->
+  <rect x="425" y="48" width="125" height="34" fill="#544eca" fill-opacity="0.07"/>
+  <!-- Thin Metal Film (eps_m(lambda)) -->
+  <rect x="425" y="82" width="125" height="14" fill="#8a1c1c" fill-opacity="0.32" stroke="#8a1c1c" stroke-width="1.3"/>
+  <!-- Waveguide Slab Core -->
+  <rect x="355" y="96" width="235" height="62" fill="#f5f4f0" stroke="#1b1b1b" stroke-width="1.6"/>
+
+  <!-- Guided Ray Zig-Zag inside Waveguide (Fixed angle theta) -->
+  <polyline points="348,136 382,96 428,158 474,96 520,158 566,96 602,138" fill="none" stroke="#544eca" stroke-width="1.9"/>
+
+  <!-- Excited SPW along Metal/Dielectric Boundary -->
+  <line x1="428" y1="82" x2="544" y2="82" stroke="#8a1c1c" stroke-width="2.2" marker-end="url(#wg-spp)"/>
+  <!-- Output Guided Beam with Resonance Dip -->
+  <line x1="590" y1="127" x2="622" y2="127" stroke="#1b1b1b" stroke-width="1.8" marker-end="url(#wg-out)"/>
+
+  <!-- Labels Right Panel -->
+  <foreignObject x="315" y="114" width="42" height="36" style="overflow:visible;">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="color:#544eca; font-size:11px; text-align:right; line-height:1.2;">
+      White<br/>light
+    </div>
+  </foreignObject>
+  <foreignObject x="425" y="28" width="125" height="20" style="overflow:visible;">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="color:#8a1c1c; font-size:11px; text-align:center;">
+      SPW (\(\varepsilon_m(\lambda)\) &amp; \(\varepsilon_d\))
+    </div>
+  </foreignObject>
+  <foreignObject x="445" y="162" width="115" height="22" style="overflow:visible;">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="color:#1b1b1b; font-size:11px; text-align:center;">
+      TIR (\(\sin\theta\) fixed)
+    </div>
+  </foreignObject>
+  <foreignObject x="322" y="194" width="300" height="38" style="overflow:visible;">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="color:#1b1b1b; font-size:11px; text-align:center; line-height:1.3;">
+      \(\varepsilon_m\) depends on \(\lambda \implies\) resonant wavelength dip in white light[cite: 40]
+    </div>
+  </foreignObject>
+</svg>
+
+<hr/>
+
+<h4>Localized Surface Plasmon Resonance (LSPR)</h4>
+
+<p>Unlike propagating SPPs—which travel along a planar metal–dielectric boundary and require phase-matching (\(k_x = k_{\text{sp}}\))—<strong>Localized Surface Plasmon Resonance (LSPR)</strong> occurs when conduction electrons inside a sub-wavelength metallic nanoparticle (such as a gold or silver nanosphere, nanorod, or nanoantenna) are driven into coherent collective oscillation by incident light[cite: 40]. Because the nanoparticle is much smaller than the wavelength of light (\(R \ll \lambda\)), the electric field across the particle is nearly uniform (quasi-static dipole approximation), and incident light can excite LSPR directly without a prism, grating, or waveguide[cite: 40].</p>
+
+<ul>
+<li><strong>No Phase-Matching Requirement:</strong> Direct free-space illumination excites LSPR at a characteristic resonant frequency/wavelength determined by the nanoparticle geometry, size, material (\(\varepsilon_m\)), and surrounding dielectric medium (\(\varepsilon_d\)).</li>
+<li><strong>Strong Near-Field Enhancement &amp; Local Sensing:</strong> LSPR concentrates electromagnetic energy into a tightly localized near field right at the nanoparticle surface, making LSPR highly sensitive to local refractive index changes and surface-adsorbed molecules.</li>
+</ul>
+
+<svg viewBox="0 0 640 215" width="640" height="215" xmlns="http://www.w3.org/2000/svg" style="background:#ffffff; border:1px solid var(--rule, #d6d6d6); border-radius:6px; display:block; max-width:100%; height:auto; margin:1rem 0;">
+  <rect width="640" height="215" fill="#ffffff"/>
+  <defs>
+    <marker id="lspr-inc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#544eca"/>
+    </marker>
+    <marker id="lspr-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#8a1c1c"/>
+    </marker>
+  </defs>
+
+  <!-- Surrounding Medium Box (eps_d) -->
+  <rect x="130" y="28" width="380" height="156" rx="10" fill="#544eca" fill-opacity="0.05" stroke="#d6d6d6" stroke-width="1.2"/>
+  <foreignObject x="142" y="34" width="135" height="22" style="overflow:visible;">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="color:#6a6a6a; font-size:11px;">
+      Medium permittivity \(\varepsilon_d\)
+    </div>
+  </foreignObject>
+
+  <!-- Direct Incident Light (No Prism / Grating Needed) -->
+  <line x1="35" y1="106" x2="188" y2="106" stroke="#544eca" stroke-width="2.2" marker-end="url(#lspr-inc)"/>
+  <foreignObject x="20" y="66" width="105" height="36" style="overflow:visible;">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="color:#544eca; font-size:11.5px; text-align:center; line-height:1.25;">
+      <strong>Direct Light</strong><br/>No prism needed
+    </div>
+  </foreignObject>
+
+  <!-- Localized Near-Field Dipole Halo around Nanoparticle -->
+  <ellipse cx="265" cy="106" rx="68" ry="52" fill="#8a1c1c" fill-opacity="0.10" stroke="#8a1c1c" stroke-width="1.3" stroke-dasharray="3,2"/>
+
+  <!-- Metallic Nanoparticle (Radius R << lambda) -->
+  <circle cx="265" cy="106" r="34" fill="#8a1c1c" fill-opacity="0.28" stroke="#1b1b1b" stroke-width="1.8"/>
+
+  <!-- Shifted Electron Cloud (-) and Positive Core (+) -->
+  <circle cx="274" cy="106" r="24" fill="#544eca" fill-opacity="0.22" stroke="#544eca" stroke-width="1.2" stroke-dasharray="2,2"/>
+  <foreignObject x="234" y="94" width="20" height="24" style="overflow:visible;">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="color:#8a1c1c; font-size:14px; font-weight:bold; text-align:center;">
+      +
+    </div>
+  </foreignObject>
+  <foreignObject x="276" y="94" width="22" height="24" style="overflow:visible;">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="color:#544eca; font-size:15px; font-weight:bold; text-align:center;">
+      &minus;
+    </div>
+  </foreignObject>
+
+  <!-- Coherent Oscillation Arrow -->
+  <line x1="252" y1="146" x2="278" y2="146" stroke="#8a1c1c" stroke-width="1.5" marker-start="url(#lspr-arr)" marker-end="url(#lspr-arr)"/>
+
+  <!-- Right Callout Summary -->
+  <foreignObject x="352" y="54" width="262" height="110" style="overflow:visible;">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="color:#1b1b1b; font-size:11.5px; line-height:1.4;">
+      <strong>Localized Surface Plasmon (LSPR)</strong><br/>
+      &bull; Confined to metal nanoparticle (\(R \ll \lambda\))<br/>
+      &bull; Non-propagating collective electron oscillation<br/>
+      &bull; Tuned by size, shape, \(\varepsilon_m\), and \(\varepsilon_d\)[cite: 40]
+    </div>
+  </foreignObject>
+</svg>
+
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Propagating SPP (Planar / Grating / Waveguide)</th>
+<th>Localized Surface Plasmon (LSPR)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Spatial Confinement</strong></td>
+<td>Propagates along metal–dielectric interface; decays evanescently perpendicular to surface</td>
+<td>Non-propagating; confined to 3D sub-wavelength nanoparticle (\(R \ll \lambda\))</td>
+</tr>
+<tr>
+<td><strong>Momentum Matching</strong></td>
+<td>Requires prism, grating, or waveguide (\(k_x = k_{\text{sp}}\))[cite: 40]</td>
+<td>Direct free-space optical excitation (no phase-matching needed)[cite: 40]</td>
+</tr>
+<tr>
+<td><strong>Resonance Sensitivity</strong></td>
+<td>Angular (\(\theta\)) or wavelength (\(\lambda\)) shift via \(\varepsilon_m(\lambda)\) and \(\varepsilon_d\)[cite: 40]</td>
+<td>Peak extinction/scattering shift via nanoparticle size, shape, \(\varepsilon_m\), and \(\varepsilon_d\)[cite: 40]</td>
+</tr>
+</tbody>
+</table>
+
+<div class="problem">
+<p class="problem-tag">Example 14</p>
+<p>A diffraction-grating SPR sensor has lattice period \(\Lambda = 450\text{ nm}\) and operates in air (\(n_{\text{air}} = 1.00\)) at normal incidence (\(\theta = 0^\circ\)) with illumination wavelength \(\lambda_0 = 633\text{ nm}\). The metal–air SPP effective index is \(n_{\text{sp}} = \dfrac{k_{\text{sp}}}{k_0} = 1.05\).<br/>
+(a) Calculate the normalized longitudinal wavevector \(k_x / k_0\) for the first diffraction order (\(n = 1\)) and determine whether phase matching (\(k_x = k_{\text{sp}}\)) is achieved at \(\theta = 0^\circ\).<br/>
+(b) If the illumination beam is tilted to an incidence angle \(\theta\) in air, find the angle \(\theta\) required to satisfy \(k_0 \sin\theta + \dfrac{2\pi}{\Lambda} = k_{\text{sp}}\).</p>
+
+<details class="solution">
+<summary>Solution</summary>
+<div class="solution-body">
+<p><strong>Idea:</strong> Use the grating phase-matching condition \(k_x = k_0 \sin\theta + \dfrac{2\pi n}{\Lambda}\) with \(n = 1\) and compare \(k_x / k_0\) against \(n_{\text{sp}} = 1.05\)[cite: 40].</p>
+
+<p><strong>(a) First-order grating wavevector at normal incidence (\(\theta = 0^\circ\)):</strong></p>
+\[
+\frac{k_x}{k_0} = \sin(0^\circ) + \frac{2\pi / \Lambda}{2\pi / \lambda_0} = \frac{\lambda_0}{\Lambda} = \frac{633\text{ nm}}{450\text{ nm}} \approx 1.407
+\]
+<p>Since \(1.407\,k_0 &gt; 1.05\,k_0\), phase matching is not yet met at \(\theta = 0^\circ\).</p>
+
+<p><strong>(b) Required incidence angle \(\theta\) in air for phase matching (\(k_x = 1.05\,k_0\)):</strong></p>
+\[
+\sin\theta + \frac{\lambda_0}{\Lambda} = \frac{k_{\text{sp}}}{k_0} \implies \sin\theta = 1.05 - 1.4067 = -0.3567
+\]
+\[
+\theta = \sin^{-1}(-0.3567) \approx -20.9^\circ \quad (\text{a } 20.9^\circ \text{ tilt on the opposite side of the normal})
+\]
+
+<p class="answer"><strong>Answer:</strong> (a) At \(\theta = 0^\circ\), the first-order grating provides \(k_x \approx 1.407\,k_0 \ne 1.05\,k_0\). (b) Tilting the incident beam to \(\theta \approx -20.9^\circ\) matches \(k_x = k_{\text{sp}}\) for SPP excitation.</p>
+</div>
+</details>
+</div>
+
+        <hr>
+    </div>
+</body>

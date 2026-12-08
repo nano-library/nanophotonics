@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Near Field Scanning Optical Microscopy (NSOM or SNOM)</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        window.MathJax = {
+            options: { enableMenu: false }
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+    <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+    <div id="navigation">
+        <nav class="concept-nav" aria-label="Concept navigation">
+            <a class="nav-btn prev" href="9.html" rel="prev">\(\leftarrow\) SPR Dependencies & Plasmonic Nanomaterials</a>
+
+            <a class="nav-btn home" href="../index.html">Contents</a>
+
+            <a class="nav-btn next" href="11.html" rel="next">Nano Photonics Fabrication \(\rightarrow\)</a>
+        </nav>
+    </div>
+    <div id="title">
+        <h2>Near Field Scanning Optical Microscopy (NSOM or SNOM)</h2>
+        <hr>
+    </div>
+    <div id="chapter">
+
+        <h3>NEAR-FIELD SCANNING OPTICAL MICROSCOPY (NSOM / SNOM)</h3>
+
+<p><strong>Near-Field Scanning Optical Microscopy (NSOM or SNOM)</strong> is a super-resolution optical imaging technique that overcomes the classical diffraction limit of conventional light microscopes. Instead of imaging only propagating far-field light with lenses, NSOM scans an ultra-sharp, sub-wavelength optical probe within a few nanometers of a sample surface to excite and collect non-propagating <strong>evanescent fields</strong>.</p>
+
+<hr/>
+
+<h4>Diffraction Limit of Conventional Optical Microscopes</h4>
+
+<p>In a conventional far-field microscope, wave diffraction blurs the image of a point object into an Airy disk. The <strong>spatial resolution limit</strong> \(d\)—defined as the shortest distance between two separate point sources at which an optical instrument can still distinguish them as two distinct points—is governed by the <strong>Abbe diffraction limit</strong>:</p>
+
+\[
+d = \frac{\lambda}{2\,\text{NA}}
+\]
+
+<p>where \(\lambda\) is the free-space illumination wavelength and \(\text{NA}\) is the <strong>Numerical Aperture</strong> of the objective lens:</p>
+
+\[
+\text{NA} = n \sin\theta
+\]
+
+<ul>
+<li><strong>Dimensionless Quantity:</strong> \(\text{NA}\) is a dimensionless number that measures the light-gathering ability of an objective lens, where \(n\) is the refractive index of the medium between the sample and lens, and \(\theta\) is the half-angle of the maximum cone of light accepted by the lens.</li>
+<li><strong>Capturing Higher Spatial Frequencies:</strong> A larger acceptance angle \(\theta\) captures light scattered at steeper angles—which corresponds to higher in-plane spatial frequencies (\(k_\parallel = k_0 n \sin\theta\)) carrying finer structural detail—while simultaneously collecting more light for higher image brightness.</li>
+<li><strong>Improving Far-Field Resolution &amp; Brightness:</strong> To achieve a smaller minimum resolvable separation \(d\) and a brighter image, one must increase the refractive index (\(n \uparrow\), e.g., oil immersion with \(n \approx 1.5\)), increase the collection half-angle (\(\theta \uparrow\)), or decrease the wavelength (\(\lambda \downarrow\)). Even so, because \(\sin\theta &lt; 1\), far-field microscopes remain fundamentally bounded to \(d \gtrsim \frac{\lambda}{2n}\) (\(\approx 200\text{ nm}\) for visible light).</li>
+</ul>
+
+<svg viewBox="0 0 640 235" width="640" height="235" xmlns="http://www.w3.org/2000/svg" style="background:#ffffff; border:1px solid var(--rule, #d6d6d6); border-radius:6px; display:block; max-width:100%; height:auto; margin:1rem 0;">
+  <rect width="640" height="235" fill="#ffffff"/>
+
+  <!-- LEFT: Low NA Objective (Small theta, low spatial frequency capture) -->
+  <rect x="45" y="178" width="230" height="16" fill="#f5f4f0" stroke="#1b1b1b" stroke-width="1.4"/>
+  <!-- Two closely spaced sample points -->
+  <circle cx="152" cy="178" r="3.2" fill="#8a1c1c"/>
+  <circle cx="168" cy="178" r="3.2" fill="#8a1c1c"/>
+
+  <!-- Narrow Light Cone (theta_1 = 22 deg) -->
+  <polygon points="160,178 122,72 198,72" fill="#544eca" fill-opacity="0.14" stroke="none"/>
+  <line x1="160" y1="178" x2="122" y2="72" stroke="#544eca" stroke-width="1.6"/>
+  <line x1="160" y1="178" x2="198" y2="72" stroke="#544eca" stroke-width="1.6"/>
+  <!-- Optical Axis -->
+  <line x1="160" y1="186" x2="160" y2="52" stroke="#6a6a6a" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <!-- Missed High-Angle Ray -->
+  <line x1="160" y1="178" x2="235" y2="95" stroke="#8a1c1c" stroke-width="1.3" stroke-dasharray="3,3"/>
+
+  <!-- Small Objective Lens -->
+  <ellipse cx="160" cy="72" rx="44" ry="9" fill="#ffffff" stroke="#1b1b1b" stroke-width="1.6"/>
+
+  <foreignObject x="163" y="114" width="32" height="22" style="overflow:visible;">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="color:#544eca; font-size:12px;">
+      \(\theta_1\)
+    </div>
+  </foreignObject>
+  <foreignObject x="206" y="76" width="85" height="36" style="overflow:visible;">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="color:#8a1c1c; font-size:11px; line-height:1.25;">
+      High \(k_\parallel\) missed
+    </div>
+  </foreignObject>
+  <foreignObject x="45" y="198" width="230" height="32" style="overflow:visible;">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="color:#1b1b1b; font-size:12px; text-align:center; line-height:1.3;">
+      <strong>Low \(\text{NA}\) (Small \(\theta_1\))</strong>: lower brightness &amp; poorer resolution
+    </div>
+  </foreignObject>
+
+  <!-- RIGHT: High NA Objective (Large theta & high-index medium n) -->
+  <!-- High-index Immersion Medium Shading -->
+  <rect x="365" y="72" width="230" height="106" fill="#544eca" fill-opacity="0.06"/>
+  <rect x="365" y="178" width="230" height="16" fill="#f5f4f0" stroke="#1b1b1b" stroke-width="1.4"/>
+  <!-- Two closely spaced sample points separated by d -->
+  <circle cx="472" cy="178" r="3.2" fill="#8a1c1c"/>
+  <circle cx="488" cy="178" r="3.2" fill="#8a1c1c"/>
+
+  <!-- Wide Light Cone (theta_2 = 55 deg) -->
+  <polygon points="480,178 395,72 565,72" fill="#544eca" fill-opacity="0.18" stroke="none"/>
+  <line x1="480" y1="178" x2="395" y2="72" stroke="#544eca" stroke-width="1.8"/>
+  <line x1="480" y1="178" x2="565" y2="72" stroke="#544eca" stroke-width="1.8"/>
+  <!-- Optical Axis -->
+  <line x1="480" y1="186" x2="480" y2="52" stroke="#6a6a6a" stroke-width="1.2" stroke-dasharray="4,3"/>
+
+  <!-- Large High-NA Objective Lens -->
+  <ellipse cx="480" cy="72" rx="90" ry="11" fill="#ffffff" stroke="#1b1b1b" stroke-width="1.6"/>
+
+  <foreignObject x="488" y="122" width="34" height="22" style="overflow:visible;">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="color:#544eca; font-size:12px;">
+      \(\theta_2\)
+    </div>
+  </foreignObject>
+  <foreignObject x="372" y="138" width="60" height="24" style="overflow:visible;">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="color:#1b1b1b; font-size:11.5px;">
+      Index \(n\)
+    </div>
+  </foreignObject>
+  <foreignObject x="365" y="198" width="230" height="32" style="overflow:visible;">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="color:#1b1b1b; font-size:12px; text-align:center; line-height:1.3;">
+      <strong>High \(\text{NA} = n\sin\theta_2\)</strong>: captures high spatial frequencies
+    </div>
+  </foreignObject>
+</svg>
+
+<hr/>
+
+<h4>How Evanescent Fields Decay &amp; Sub-Wavelength Tip Operation</h4>
+
+<p>Sub-wavelength surface features with periodicity \(\Lambda &lt; \frac{\lambda}{2}\) scatter light with large in-plane spatial frequencies \(k_\parallel = \frac{2\pi}{\Lambda} &gt; k_0 = \frac{2\pi}{\lambda}\). From the free-space wavevector dispersion relation \(k_\parallel^2 + k_z^2 = k_0^2\), the perpendicular wavevector component \(k_z\) becomes purely imaginary:</p>
+
+\[
+k_z = \sqrt{k_0^2 - k_\parallel^2} = i\sqrt{k_\parallel^2 - k_0^2} = i\gamma
+\]
+
+<p>Substituting \(k_z = i\gamma\) into the propagating plane-wave factor \(e^{i k_z z}\) reveals that the <strong>evanescent field decays exponentially</strong> with distance \(z\) from the surface or aperture:</p>
+
+\[
+E(z) = E_0 e^{i (i\gamma) z} = E_0 e^{-\gamma z}, \qquad I(z) = |E(z)|^2 = I_0 e^{-2\gamma z}
+\]
+
+<ul>
+<li><strong>Why Conventional Microscopes Miss Near-Field Detail:</strong> Because \(E(z)\) decays over a characteristic length \(z_0 = \gamma^{-1}\) of only a few tens of nanometers (\(z \ll \lambda\)), evanescent waves never reach a far-field objective lens positioned millimeters or centimeters away.</li>
+<li><strong>Role of the Sub-Wavelength Tip:</strong> In NSOM, laser light is guided down a tapered optical fiber probe whose tip aperture is made <strong>very small</strong> (\(a \ll \lambda\), typically \(20\text{–}100\text{ nm}\)). Because the aperture is smaller than half the wavelength, propagating modes are cut off and a tightly localized <strong>evanescent field</strong> emerges at the tip apex. Scanning this tip within nanometers of the sample converts the evanescent near-field interaction into detectable far-field light, achieving a spatial resolution set by the aperture diameter (\(d_{\text{NSOM}} \sim a\)) rather than \(\lambda\).</li>
+</ul>
+
+<svg viewBox="0 0 640 250" width="640" height="250" xmlns="http://www.w3.org/2000/svg" style="background:#ffffff; border:1px solid var(--rule, #d6d6d6); border-radius:6px; display:block; max-width:100%; height:auto; margin:1rem 0;">
+  <rect width="640" height="250" fill="#ffffff"/>
+  <defs>
+    <marker id="nsom-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#544eca"/>
+    </marker>
+  </defs>
+
+  <!-- LEFT: NSOM Tapered Fiber Tip & Sample Surface -->
+  <!-- Light Input -->
+  <line x1="22" y1="125" x2="78" y2="125" stroke="#544eca" stroke-width="2.2" marker-end="url(#nsom-arr)"/>
+  <foreignObject x="16" y="96" width="60" height="24" style="overflow:visible;">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="color:#544eca; font-size:12px; text-align:center;">
+      <strong>Light</strong>
+    </div>
+  </foreignObject>
+
+  <!-- Optical Fiber Body & Tapered Tip -->
+  <polygon points="84,105 185,105 268,120 268,130 185,145 84,145" fill="#544eca" fill-opacity="0.14" stroke="#1b1b1b" stroke-width="1.6"/>
+  <!-- Internal guided ray arrows -->
+  <line x1="95" y1="125" x2="245" y2="125" stroke="#544eca" stroke-width="1.6" marker-end="url(#nsom-arr)"/>
+
+  <!-- Localized Evanescent Field Hotspot at Aperture (x = 268, y = 125) -->
+  <ellipse cx="278" cy="125" rx="16" ry="24" fill="#8a1c1c" fill-opacity="0.16" stroke="#8a1c1c" stroke-width="1.2" stroke-dasharray="3,2"/>
+  <ellipse cx="274" cy="125" rx="9" ry="13" fill="#8a1c1c" fill-opacity="0.32" stroke="#8a1c1c" stroke-width="1.2"/>
+
+  <!-- Sample Surface (Vertical plane at x = 294, tilted perspective) -->
+  <polygon points="294,42 326,62 326,208 294,188" fill="#f5f4f0" stroke="#1b1b1b" stroke-width="1.7"/>
+
+  <!-- Annotations Left Diagram -->
+  <foreignObject x="92" y="64" width="160" height="36" style="overflow:visible;">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="color:#1b1b1b; font-size:11.5px; text-align:center; line-height:1.3;">
+      <strong>Tapered Fiber Tip</strong><br/>Aperture \(a \ll \lambda\)
+    </div>
+  </foreignObject>
+  <foreignObject x="155" y="156" width="132" height="44" style="overflow:visible;">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="color:#8a1c1c; font-size:11.5px; text-align:right; line-height:1.3;">
+      <strong>Evanescent Field</strong><br/>Tip gap \(z \ll \lambda\)
+    </div>
+  </foreignObject>
+  <foreignObject x="282" y="212" width="68" height="24" style="overflow:visible;">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="color:#1b1b1b; font-size:12px; text-align:center;">
+      <strong>Sample</strong>
+    </div>
+  </foreignObject>
+
+  <!-- RIGHT: Exponential Decay of Evanescent Field E(z) vs z -->
+  <!-- Near-Field Zone Shading (z: 410 to 475) -->
+  <rect x="410" y="38" width="65" height="157" fill="#8a1c1c" fill-opacity="0.08"/>
+
+  <!-- Axes -->
+  <line x1="410" y1="200" x2="410" y2="32" stroke="#1b1b1b" stroke-width="1.5"/>
+  <line x1="405" y1="195" x2="608" y2="195" stroke="#1b1b1b" stroke-width="1.5"/>
+
+  <!-- 1/e Decay Length Guide Lines -->
+  <line x1="410" y1="141.7" x2="455" y2="141.7" stroke="#6a6a6a" stroke-width="1.2" stroke-dasharray="3,3"/>
+  <line x1="455" y1="141.7" x2="455" y2="195" stroke="#6a6a6a" stroke-width="1.2" stroke-dasharray="3,3"/>
+
+  <!-- Exponential Curve E(z) = E0 * exp(-gamma * z) -->
+  <polyline points="410,50.0 425,91.1 440,120.6 455,141.7 477.5,162.6 500,175.4 522.5,183.1 545,187.8 575,191.3 600,192.9" fill="none" stroke="#8a1c1c" stroke-width="2.4"/>
+  <circle cx="455" cy="141.7" r="3.2" fill="#8a1c1c"/>
+
+  <!-- Right Plot Labels -->
+  <foreignObject x="372" y="16" width="38" height="22" style="overflow:visible;">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="color:#1b1b1b; font-size:12px; text-align:right;">
+      <strong>\(E(z)\)</strong>
+    </div>
+  </foreignObject>
+  <foreignObject x="380" y="42" width="24" height="20" style="overflow:visible;">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="color:#1b1b1b; font-size:11.5px; text-align:right;">
+      \(E_0\)
+    </div>
+  </foreignObject>
+  <foreignObject x="372" y="133" width="34" height="20" style="overflow:visible;">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="color:#6a6a6a; font-size:11px; text-align:right;">
+      \(E_0/e\)
+    </div>
+  </foreignObject>
+  <foreignObject x="441" y="200" width="28" height="20" style="overflow:visible;">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="color:#8a1c1c; font-size:11.5px; text-align:center;">
+      \(\gamma^{-1}\)
+    </div>
+  </foreignObject>
+  <foreignObject x="598" y="200" width="22" height="20" style="overflow:visible;">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="color:#1b1b1b; font-size:12px;">
+      \(z\)
+    </div>
+  </foreignObject>
+  <foreignObject x="415" y="16" width="75" height="20" style="overflow:visible;">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="color:#8a1c1c; font-size:11px; text-align:center;">
+      <strong>Near Field</strong>
+    </div>
+  </foreignObject>
+  <foreignObject x="495" y="16" width="95" height="20" style="overflow:visible;">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="color:#6a6a6a; font-size:11px; text-align:center;">
+      Far Field (\(z \gg \lambda\))
+    </div>
+  </foreignObject>
+  <foreignObject x="475" y="68" width="135" height="44" style="overflow:visible;">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="color:#1b1b1b; font-size:11.5px; line-height:1.35;">
+      \(E(z) = E_0 e^{-\gamma z}\)<br/><span style="color:#6a6a6a; font-size:11px;">\(\gamma = \sqrt{k_\parallel^2 - k_0^2}\)</span>
+    </div>
+  </foreignObject>
+</svg>
+
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Conventional Optical Microscope</th>
+<th>Near-Field Scanning Optical Microscope (NSOM)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Optical Field Detected</strong></td>
+<td>Propagating far-field waves (\(k_\parallel \le n k_0\))</td>
+<td>Non-propagating evanescent near fields (\(k_\parallel &gt; k_0\))</td>
+</tr>
+<tr>
+<td><strong>Resolution Limit</strong></td>
+<td>Diffraction-limited: \(d = \dfrac{\lambda}{2\,\text{NA}} \gtrsim 200\text{ nm}\)</td>
+<td>Sub-diffraction: \(d_{\text{NSOM}} \sim a \approx 20\text{–}100\text{ nm}\)</td>
+</tr>
+<tr>
+<td><strong>Key Limiting Factor</strong></td>
+<td>Illumination wavelength \(\lambda\) and numerical aperture \(\text{NA}\)</td>
+<td>Probe aperture diameter \(a\) and tip–sample separation \(z\)</td>
+</tr>
+<tr>
+<td><strong>Working Distance</strong></td>
+<td>Far field (\(z \gg \lambda\), \(\mu\text{m}\) to \(\text{mm}\))</td>
+<td>Near field (\(z \ll \lambda\), typically \(5\text{–}20\text{ nm}\))</td>
+</tr>
+</tbody>
+</table>
+
+<div class="problem">
+<p class="problem-tag">Example 7</p>
+<p>A nanostructured surface contains periodic features with spacing \(\Lambda = 80\text{ nm}\) illuminated by a green laser of wavelength \(\lambda = 532\text{ nm}\).<br/>
+(a) Calculate the Abbe resolution limit \(d\) of a conventional oil-immersion microscope (\(n = 1.51\)) with an acceptance half-angle \(\theta = 65^\circ\), and determine whether it can resolve the \(80\text{ nm}\) features.<br/>
+(b) For the spatial frequency \(k_\parallel = \dfrac{2\pi}{\Lambda}\) associated with these features, compute the evanescent decay constant \(\gamma = \sqrt{k_\parallel^2 - k_0^2}\) and the relative field amplitude \(E(z)/E_0 = e^{-\gamma z}\) at an NSOM tip height \(z = 10\text{ nm}\) versus in the far field at \(z = 500\text{ nm}\).</p>
+
+<details class="solution">
+<summary>Solution</summary>
+<div class="solution-body">
+<p><strong>Idea:</strong> Compare the Abbe diffraction limit \(d = \dfrac{\lambda}{2 n \sin\theta}\) against \(\Lambda = 80\text{ nm}\), then evaluate the imaginary normal wavevector \(\gamma = \sqrt{k_\parallel^2 - k_0^2}\) for \(k_\parallel &gt; k_0\).</p>
+
+<p><strong>(a) Conventional oil-immersion microscope resolution limit:</strong></p>
+\[
+\text{NA} = n \sin\theta = 1.51 \sin(65^\circ) \approx 1.51 \times 0.9063 \approx 1.37
+\]
+\[
+d = \frac{\lambda}{2\,\text{NA}} = \frac{532\text{ nm}}{2 \times 1.3685} \approx 194.4\text{ nm}
+\]
+<p>Since \(\Lambda = 80\text{ nm} &lt; 194.4\text{ nm}\), the conventional microscope cannot resolve the features.</p>
+
+<p><strong>(b) Evanescent decay constant \(\gamma\) and field amplitude ratio \(E(z)/E_0\):</strong></p>
+\[
+k_0 = \frac{2\pi}{\lambda} = \frac{2\pi}{532\text{ nm}} \approx 0.01181\text{ nm}^{-1}, \qquad k_\parallel = \frac{2\pi}{\Lambda} = \frac{2\pi}{80\text{ nm}} \approx 0.07854\text{ nm}^{-1}
+\]
+\[
+\gamma = \sqrt{k_\parallel^2 - k_0^2} = \sqrt{(0.07854)^2 - (0.01181)^2} \approx 0.07765\text{ nm}^{-1} \quad (\text{decay length } \gamma^{-1} \approx 12.9\text{ nm})
+\]
+<ul>
+<li><strong>At NSOM tip height (\(z = 10\text{ nm}\)):</strong>
+\[
+\frac{E(10\text{ nm})}{E_0} = e^{-(0.07765)(10)} = e^{-0.7765} \approx 0.460 \quad (46.0\%)
+\]
+</li>
+<li><strong>In the far field (\(z = 500\text{ nm}\)):</strong>
+\[
+\frac{E(500\text{ nm})}{E_0} = e^{-(0.07765)(500)} = e^{-38.8} \approx 1.4 \times 10^{-17} \approx 0
+\]
+</li>
+</ul>
+
+<p class="answer"><strong>Answer:</strong> The conventional microscope has a diffraction limit of \(d \approx 194.4\text{ nm}\) and cannot resolve the \(80\text{ nm}\) features. In NSOM, the evanescent field has a decay length of \(\gamma^{-1} \approx 12.9\text{ nm}\): at \(z = 10\text{ nm}\), \(46.0\%\) of the field amplitude remains accessible to a sub-wavelength probe (\(a \approx 50\text{ nm}\)), whereas at \(z = 500\text{ nm}\) the field has vanished completely.</p>
+</div>
+</details>
+</div>
+
+        <hr>
+    </div>
+</body>

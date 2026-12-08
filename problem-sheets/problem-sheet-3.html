@@ -1,0 +1,1358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Problem Sheet 3</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        window.MathJax = {
+            options: { enableMenu: false }
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+    <link rel="stylesheet" href="../style.css"/>
+</head>
+<body>
+    <div id="navigation">
+        <nav class="concept-nav" aria-label="Concept navigation">
+            <a class="nav-btn home" href="../index.html">Contents</a>
+        </nav>
+    </div>
+    <div id="title">
+        <h2>Problem Sheet 3</h2>
+        <hr>
+    </div>
+    <div id="chapter">
+
+        <div class="problem">
+    <p class="problem-tag">Problem 1</p>
+    <p>Draw and explain the Kretschmann configuration.</p>
+
+    <details class="solution">
+        <summary>Solution</summary>
+        <div class="solution-body">
+
+            <style>
+                .kr{display:block;width:100%;height:auto;margin:1rem 0}
+                .kr text{fill:var(--text);font:14px serif}
+                .kr .ln{stroke:var(--text);stroke-width:1.5;fill:none}
+                .kr .ac{stroke:var(--accent);stroke-width:2.5;fill:none}
+                .kr .lk{stroke:var(--link);stroke-width:2;fill:none}
+                .kr .da{stroke:var(--muted);stroke-width:1;stroke-dasharray:5 4;fill:none}
+            </style>
+
+            <h3>1. Configuration</h3>
+            <p>A thin metal film (typically Au or Ag, about 50 nm) is coated on the base of a high-index prism. The other side of the film touches the dielectric (analyte). p-polarised light strikes the metal through the prism at an angle \(\theta\) above the critical angle, and the reflected intensity is recorded.</p>
+
+            <svg class="kr" viewBox="0 0 500 310" role="img" aria-label="Kretschmann configuration">
+                <defs><marker id="kr-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--text)"/></marker></defs>
+                <path class="ln" d="M80 130H400L240 290Z"/>
+                <rect x="80" y="118" width="320" height="12" style="fill:var(--accent);opacity:.45"/>
+                <path class="da" d="M240 45V240"/>
+                <path class="ac" d="M100 270L240 130L380 270"/>
+                <path class="ln" marker-end="url(#kr-a)" d="M120 250L142 228"/>
+                <path class="ln" marker-end="url(#kr-a)" d="M338 228L360 250"/>
+                <path class="ln" d="M240 165A35 35 0 0 1 215.3 154.7"/><text x="220" y="180">θ</text>
+                <text x="105" y="108">+ + − − + + − − + +</text>
+                <path class="ln" marker-end="url(#kr-a)" d="M130 82H215"/>
+                <text x="130" y="74">SPP, k<tspan dy="4" font-size="10">x</tspan></text>
+                <path class="ln" marker-end="url(#kr-a)" d="M300 118V35"/>
+                <path class="lk" d="M360 118C340 100 310 80 303 45"/>
+                <text x="310" y="40">z</text><text x="350" y="85">evanescent |E|</text>
+                <text x="20" y="40">Dielectric / analyte, ε<tspan dy="4" font-size="10">d</tspan></text>
+                <text x="405" y="122">Metal, ε<tspan dy="4" font-size="10">m</tspan></text>
+                <text x="405" y="140">(Au, ~50 nm)</text>
+                <text x="210" y="252">Prism, n<tspan dy="4" font-size="10">1</tspan></text>
+                <text x="30" y="292">p-polarised laser</text><text x="360" y="292">Detector</text>
+            </svg>
+
+            <h3>2. Why a prism is needed</h3>
+            <p>The surface plasmon polariton (SPP) at a metal–dielectric interface has the wave vector</p>
+            \[
+            k_{SPP} = \frac{\omega}{c}\sqrt{\frac{\varepsilon_m \varepsilon_d}{\varepsilon_m + \varepsilon_d}}
+            \]
+            <p>where \(\varepsilon_m\) stands for its real part and \(\varepsilon_m < -\varepsilon_d\). This is larger than the wave vector of light in the dielectric, \((\omega/c)\sqrt{\varepsilon_d}\), so direct illumination from that side cannot excite it. The prism raises the in-plane component of the light's wave vector to</p>
+            \[
+            k_x = \frac{\omega}{c}\, n_1 \sin\theta
+            \]
+            <p>The evanescent field from total internal reflection tunnels through the thin film and excites the SPP on the outer surface.</p>
+
+            <h3>3. Resonance condition</h3>
+            <p>Setting \(k_x = k_{SPP}\):</p>
+            \[
+            \sin\theta_{SPR} = \frac{1}{n_1}\sqrt{\frac{\varepsilon_m \varepsilon_d}{\varepsilon_m + \varepsilon_d}}
+            \]
+            <p>where \(n_1\) is the refractive index of the prism. At this angle energy is transferred to the SPP, and the reflectivity \(R\) shows a sharp dip.</p>
+
+            <svg class="kr" viewBox="0 0 500 270" role="img" aria-label="Reflectivity against incidence angle for two analyte indices">
+                <path class="ln" d="M60 30V220H490"/>
+                <path class="ln" d="M60 220v5M180 220v5M300 220v5M420 220v5M55 40h5M55 130h5"/>
+                <text x="52" y="240">50°</text><text x="172" y="240">60°</text><text x="292" y="240">70°</text><text x="412" y="240">80°</text>
+                <text x="35" y="45">1.0</text><text x="35" y="135">0.5</text><text x="42" y="225">0</text>
+                <text x="15" y="90">R</text><text x="230" y="262">Incidence angle θ</text>
+                <path class="da" d="M199.5 40V220"/><text x="185" y="32">θ<tspan dy="4" font-size="10">c</tspan></text>
+                <polyline class="ac" points="60,74.4 120,74.4 150,73.3 174,70.7 189,67.1 195,64.2 198,61.6 201,57.3 213,56.4 225,56.1 237,56.6 249,58.1 261,61.6 270,66.6 279,75.3 288,90.1 294,104.9 300,124.8 306,149.6 312,176.9 318,201.1 324,215.6 328,218.2 333,214.1 339,202 345,186.5 354,163.4 363,144 375,124.2 390,106.8 408,92.4 429,80.5 450,71.2 480,60.1"/>
+                <polyline class="lk" stroke-dasharray="7 4" points="60,74.4 120,74.6 156,73.4 180,71.2 198,67.2 204,64.5 207,62.3 210,57.5 222,56.5 237,56.2 252,56.9 264,58.7 276,62.4 288,69.8 297,79.7 306,95.6 312,111 318,130.7 324,154.4 330,179.4 336,201.3 342,214.6 346,217.4 351,214.4 357,204 363,189.8 372,167.5 381,147.9 393,127.2 408,108.5 426,92.8 450,77.8 480,63.8"/>
+                <path class="ac" d="M80 170h25"/><text x="112" y="175">n = 1.333</text>
+                <path class="lk" stroke-dasharray="7 4" d="M80 192h25"/><text x="112" y="197">n = 1.343</text>
+            </svg>
+            <p><small>Calculated for 633 nm, prism \(n_1 = 1.515\), 50 nm Au (\(\varepsilon_m = -11.7 + 1.26i\)).</small></p>
+
+            <h3>4. Sensing</h3>
+            <p>When \(\varepsilon_d\) changes (for example, when molecules bind to the metal surface), the dip shifts. Above, \(\Delta n = 0.010\) moves it from about 72.3° to 73.9°. Tracking \(\theta_{SPR}\) against time gives a <strong>sensorgram</strong>, which allows label-free, real-time study of binding kinetics.</p>
+
+            <svg class="kr" viewBox="0 0 500 230" role="img" aria-label="Schematic sensorgram">
+                <path class="ln" d="M60 20V180H480"/>
+                <text x="15" y="32">θ<tspan dy="4" font-size="10">SPR</tspan></text><text x="465" y="200">t</text>
+                <path class="ac" d="M60 150H140C170 80 210 65 290 62C320 90 360 108 470 115"/>
+                <path class="da" d="M140 25V180M290 25V180"/>
+                <text x="75" y="215">Baseline</text><text x="180" y="215">Association</text><text x="345" y="215">Dissociation</text>
+            </svg>
+
+            <h3>5. Evanescent field</h3>
+            <p>The SPP field decays exponentially away from the interface. Its decay length in the dielectric is</p>
+            \[
+            \delta_d = \frac{\lambda}{2\pi}\sqrt{\frac{|\varepsilon_m + \varepsilon_d|}{\varepsilon_d^{2}}}
+            \]
+            <p>For gold and water at 633 nm, \(\delta_d \approx 180\) nm. It is below, but of the order of, the wavelength, so the sensor responds only to changes close to the surface.</p>
+
+        </div>
+    </details>
+</div>
+
+<div class="problem">
+    <p class="problem-tag">Problem 2</p>
+    <p>Why is a prism with a higher refractive index than the dielectric medium useful for exciting surface plasmon polaritons (SPPs)?</p>
+
+    <details class="solution">
+        <summary>Solution</summary>
+        <div class="solution-body">
+
+            <h3>1. Momentum mismatch</h3>
+            <p>For an SPP at a metal–dielectric interface (\(\varepsilon_m < -\varepsilon_d\)):</p>
+            \[
+            k_{SPP} = \frac{\omega}{c}\sqrt{\frac{\varepsilon_m \varepsilon_d}{\varepsilon_m + \varepsilon_d}} > \frac{\omega}{c}\sqrt{\varepsilon_d}
+            \]
+            <p>Light in the dielectric has an in-plane wave vector of at most \((\omega/c)\sqrt{\varepsilon_d}\). At a given frequency it therefore cannot supply enough momentum to excite the SPP.</p>
+
+            <h3>2. Role of the prism</h3>
+            <p>In a prism of index \(n_1 > \sqrt{\varepsilon_d}\), the in-plane wave vector is</p>
+            \[
+            k_x = \frac{\omega}{c}\, n_1 \sin\theta
+            \]
+            <p>which can exceed the maximum available in the dielectric. Above the critical angle, \(\sin\theta_c = \sqrt{\varepsilon_d}/n_1\), the evanescent field passes through the thin metal film and carries this larger \(k_x\) to the metal–dielectric interface. The angle is then tuned until \(k_x = k_{SPP}\).</p>
+
+            <svg class="kr" viewBox="0 0 500 290" role="img" aria-label="SPP dispersion with light lines in the dielectric and prism">
+                <path class="ln" d="M60 20V250H480"/>
+                <text x="25" y="30">ω</text><text x="465" y="272">k<tspan dy="4" font-size="10">x</tspan></text>
+                <path class="da" d="M60 58H480"/>
+                <text x="25" y="62">ω<tspan dy="4" font-size="10">sp</tspan></text>
+                <path class="ln" d="M60 250L354.6 42"/>
+                <text x="345" y="40" text-anchor="end">light in dielectric</text>
+                <path class="lk" d="M60 250L440 42"/>
+                <text x="390" y="35">light in prism</text>
+                <polyline class="ac" points="60,250 105.7,218 154.2,186 209.8,154 242.9,138 282.9,122 335.4,106 415,90 463.6,83.6"/>
+                <text x="420" y="108">SPP</text>
+                <path class="da" d="M60 154H235.4"/>
+                <text x="20" y="158">ω<tspan dy="4" font-size="10">laser</tspan></text>
+                <circle cx="209.8" cy="154" r="4" style="fill:var(--accent)"/>
+                <text x="150" y="145">match</text>
+            </svg>
+            <p><small>Drude metal, water (\(\varepsilon_d = 1.777\)), prism \(n_1 = 1.72\). The prism light line is drawn for \(\theta = 90^\circ\).</small></p>
+
+            <p>At the laser frequency, the SPP point lies between the two light lines. Changing \(\theta\) sweeps \(k_x\) across this region, so phase matching can be reached.</p>
+
+            <h3>3. Condition on the prism index</h3>
+            <p>Since \(\sin\theta \le 1\), excitation requires</p>
+            \[
+            n_1 > \sqrt{\frac{\varepsilon_m \varepsilon_d}{\varepsilon_m + \varepsilon_d}}
+            \]
+            <p>So \(n_1 > \sqrt{\varepsilon_d}\) is necessary but not sufficient. The prism index must also exceed the effective index of the SPP.</p>
+
+            <p><strong>Note:</strong> the SPP excited this way is on the metal–dielectric surface, not the prism–metal surface.</p>
+
+        </div>
+    </details>
+</div>
+
+<div class="problem">
+    <p class="problem-tag">Problem 3</p>
+    <p>What is a diffraction grating? How can a diffraction grating be used to excite surface plasmon resonance?</p>
+
+    <details class="solution">
+        <summary>Solution</summary>
+        <div class="solution-body">
+
+            <h3>1. Diffraction grating</h3>
+            <p>A diffraction grating is a surface with a periodic structure (grooves or slits) of period \(\Lambda\), usually comparable to the wavelength of light. Waves scattered from successive periods interfere constructively only in certain directions, called diffraction orders. In a medium of index \(n_d\):</p>
+            \[
+            n_d \Lambda (\sin\theta_m - \sin\theta_i) = m\lambda, \qquad m = 0, \pm 1, \pm 2, \ldots
+            \]
+            <p>Here \(\theta_i\) and \(\theta_m\) are measured so that specular reflection (\(m = 0\)) gives \(\theta_0 = \theta_i\).</p>
+
+            <h3>2. Grating coupling to SPPs</h3>
+            <p>A flat metal surface cannot couple light to SPPs because \(k_{SPP} > (\omega/c)\, n_d\). If the metal surface is corrugated, the grating adds or subtracts integer multiples of the grating vector \(G = 2\pi/\Lambda\) to the in-plane wave vector:</p>
+            \[
+            k_x = \frac{\omega}{c}\, n_d \sin\theta + m\frac{2\pi}{\Lambda}
+            \]
+
+            <svg class="kr" viewBox="0 0 500 310" role="img" aria-label="Grating coupling of light to surface plasmon polaritons">
+                <path d="M60 150h20v20h20v-20h20v20h20v-20h20v20h20v-20h20v20h20v-20h20v20h20v-20h20v20h20v-20h20v20h20v-20h20v20h20v-20h20v20h20v-20h20V210H60Z" style="fill:var(--accent);fill-opacity:.35;stroke:var(--text);stroke-width:1.5"/>
+                <path class="da" d="M240 30V150"/>
+                <path class="ac" marker-end="url(#kr-a)" d="M170 45L205 97.5"/><path class="ac" d="M205 97.5L240 150"/>
+                <path class="ac" marker-end="url(#kr-a)" d="M240 150L282 87"/><path class="ac" d="M282 87L310 45"/>
+                <path class="ln" d="M240 110A40 40 0 0 0 217.8 116.7"/><text x="218" y="105">θ</text>
+                <path class="lk" marker-end="url(#kr-a)" d="M300 135H400"/><text x="345" y="125">SPP</text>
+                <text x="80" y="40">Incident light</text><text x="320" y="50">m = 0 reflection</text>
+                <text x="60" y="90">Dielectric, ε<tspan dy="4" font-size="10">d</tspan></text>
+                <path class="ln" d="M100 183H140M100 177v12M140 177v12"/><text x="115" y="202">Λ</text>
+                <text x="330" y="196">Metal, ε<tspan dy="4" font-size="10">m</tspan></text>
+
+                <path class="ac" marker-end="url(#kr-a)" d="M60 250H158"/><text x="75" y="240">k sin θ</text>
+                <path class="lk" marker-end="url(#kr-a)" d="M158 250H422"/><text x="270" y="240">mG</text>
+                <path class="ln" marker-end="url(#kr-a)" d="M60 275H422"/>
+                <text x="220" y="298">k<tspan dy="4" font-size="10">SPP</tspan></text>
+            </svg>
+
+            <h3>3. Resonance condition</h3>
+            <p>An SPP is excited when \(k_x = \pm k_{SPP}\):</p>
+            \[
+            n_d \sin\theta + m\frac{\lambda}{\Lambda} = \pm\sqrt{\frac{\varepsilon_m \varepsilon_d}{\varepsilon_m + \varepsilon_d}}, \qquad \varepsilon_d = n_d^2
+            \]
+            <p>Here \(\varepsilon_m\) stands for its real part. At resonance, energy goes into the SPP and a dip appears in the reflected intensity. It can be found by scanning \(\theta\) at fixed \(\lambda\), or scanning \(\lambda\) at fixed \(\theta\). A change in \(\varepsilon_d\) shifts the dip, which is the basis of sensing.</p>
+
+            <h3>4. Example</h3>
+            <p>For gold and water at 633 nm (\(\varepsilon_m \approx -11.7\), \(\varepsilon_d = 1.777\)), the SPP effective index is about 1.448. With \(\Lambda = 600\) nm and \(m = +1\):</p>
+            \[
+            1.333 \sin\theta = 1.448 - \frac{633}{600} = 0.393 \;\Rightarrow\; \theta \approx 17.1^\circ \text{ (in water)}
+            \]
+
+            <h3>5. Comparison with prism coupling</h3>
+            <ul>
+                <li>No prism is needed, so the device can be compact and mass-produced.</li>
+                <li>The metal film can be thick.</li>
+                <li>With an opaque film, light must pass through the dielectric, so absorbing or turbid samples are a problem.</li>
+            </ul>
+
+        </div>
+    </details>
+</div>
+
+<div class="problem">
+    <p class="problem-tag">Problem 4</p>
+    <p>How does a grating provide additional momentum to incident light for exciting an SPP?</p>
+
+    <details class="solution">
+        <summary>Solution</summary>
+        <div class="solution-body">
+
+            <h3>1. Origin of the extra momentum</h3>
+            <p>On a flat surface, the system looks the same after any shift along \(x\), so the in-plane wave vector \(k_x\) of the light is conserved. A grating of period \(\Lambda\) is unchanged only by shifts of whole periods, so \(k_x\) is conserved only up to multiples of \(G = 2\pi/\Lambda\).</p>
+            <p>The periodic surface can be written as a Fourier series. It multiplies the incident wave:</p>
+            \[
+            e^{ik_i x} \sum_m a_m e^{imGx} = \sum_m a_m e^{i(k_i + mG)x}, \qquad k_i = \frac{\omega}{c}\, n_d \sin\theta
+            \]
+            <p>The scattered field therefore contains waves with in-plane wave vectors \(k_i + mG\). The grating takes up the recoil momentum \(\hbar mG\), while the frequency \(\omega\) is unchanged.</p>
+
+            <h3>2. Phase matching</h3>
+            \[
+            k_{SPP} = \pm\left(k_i + mG\right)
+            \]
+            <p>Orders with \(|k_i + mG| > (\omega/c)\, n_d\) do not propagate away. They are evanescent and bound to the surface, and one of them can match the SPP.</p>
+
+            <svg class="kr" viewBox="0 0 500 290" role="img" aria-label="Grating shifts the light line by G to meet the SPP dispersion">
+                <path class="ln" d="M60 20V250H480"/>
+                <text x="25" y="30">ω</text><text x="465" y="272">k<tspan dy="4" font-size="10">x</tspan></text>
+                <path class="da" d="M60 250L354.6 42"/><text x="350" y="35">light line</text>
+                <polyline class="ac" points="60,250 105.7,218 154.2,186 209.8,154 242.9,138 282.9,122 335.4,106 415,90 463.6,83.6"/>
+                <text x="420" y="108">SPP</text>
+                <path class="ln" d="M60 250L160.8 42"/><text x="150" y="35" text-anchor="end">incident, θ</text>
+                <path class="lk" stroke-dasharray="7 4" d="M163.3 250L264.1 42"/><text x="258" y="35">shifted by G</text>
+                <path class="ln" marker-end="url(#kr-a)" d="M106.5 154H206"/><text x="140" y="146">+G</text>
+                <circle cx="106.5" cy="154" r="4" style="fill:var(--text)"/>
+                <circle cx="209.8" cy="154" r="4" style="fill:var(--accent)"/>
+                <text x="218" y="166">resonance</text>
+            </svg>
+            <p><small>Schematic for \(m = +1\), using a Drude metal in water. The small change in SPP dispersion due to the corrugation is neglected.</small></p>
+
+            <h3>3. Numerical illustration</h3>
+            <p>For gold and water, \(\lambda = 633\) nm, \(\Lambda = 600\) nm and \(\theta = 17.1^\circ\):</p>
+            \[
+            \underbrace{3.90 \times 10^{6}}_{k_i} + \underbrace{1.047 \times 10^{7}}_{G} \approx \underbrace{1.437 \times 10^{7}\ \text{m}^{-1}}_{k_{SPP}}
+            \]
+
+            <h3>4. Tuning</h3>
+            <p>\(\Lambda\) sets the size of the momentum kick, and \(\theta\) or \(\lambda\) fine-tunes the match. The groove depth and shape set the coefficients \(a_m\), and hence the coupling strength.</p>
+
+        </div>
+    </details>
+</div>
+
+<div class="problem">
+    <p class="problem-tag">Problem 5</p>
+    <p>Write the momentum-matching condition for grating-coupled SPR.</p>
+
+    <details class="solution">
+        <summary>Solution</summary>
+        <div class="solution-body">
+
+            <h3>1. Condition</h3>
+            \[
+            \boxed{\frac{\omega}{c}\, n_d \sin\theta + m\frac{2\pi}{\Lambda} = \pm\, \mathrm{Re}(k_{SPP})}
+            \]
+            <p>with</p>
+            \[
+            k_{SPP} = \frac{\omega}{c}\sqrt{\frac{\varepsilon_m \varepsilon_d}{\varepsilon_m + \varepsilon_d}}
+            \]
+            <p>In terms of the wavelength:</p>
+            \[
+            n_d \sin\theta + m\frac{\lambda}{\Lambda} = \pm\, \mathrm{Re}\sqrt{\frac{\varepsilon_m \varepsilon_d}{\varepsilon_m + \varepsilon_d}}
+            \]
+
+            <h3>2. Symbols</h3>
+            <ul>
+                <li>\(\theta\): angle of incidence in the dielectric</li>
+                <li>\(n_d = \sqrt{\varepsilon_d}\): refractive index of the dielectric</li>
+                <li>\(\varepsilon_m\): permittivity of the metal</li>
+                <li>\(\Lambda\): grating period</li>
+                <li>\(m = \pm 1, \pm 2, \ldots\): diffraction order</li>
+                <li>\(\lambda\): free-space wavelength</li>
+            </ul>
+            <p>The \(+\) and \(-\) signs correspond to SPPs travelling along \(+x\) and \(-x\).</p>
+
+            <svg class="kr" viewBox="0 0 500 200" role="img" aria-label="Wave vector addition for forward and backward SPPs">
+                <path class="da" d="M250 15V185"/>
+                <text x="20" y="30">Forward SPP (m = +1)</text>
+                <path class="ac" marker-end="url(#kr-a)" d="M250 50H295"/><text x="265" y="42">k<tspan dy="4" font-size="10">i</tspan></text>
+                <path class="lk" marker-end="url(#kr-a)" d="M295 50H410"/><text x="345" y="42">+G</text>
+                <path class="ln" marker-end="url(#kr-a)" d="M250 72H410"/><text x="315" y="92">+k<tspan dy="4" font-size="10">SPP</tspan></text>
+
+                <text x="20" y="122">Backward SPP (m = −1)</text>
+                <path class="ac" marker-end="url(#kr-a)" d="M250 140H295"/><text x="300" y="144">k<tspan dy="4" font-size="10">i</tspan></text>
+                <path class="lk" marker-end="url(#kr-a)" d="M295 154H90"/><text x="175" y="147">−G</text>
+                <path class="ln" marker-end="url(#kr-a)" d="M250 172H90"/><text x="155" y="192">−k<tspan dy="4" font-size="10">SPP</tspan></text>
+            </svg>
+            <p><small>The two cases use different grating periods: for the same positive \(\theta\), the backward case needs \(G > k_{SPP}\).</small></p>
+
+            <h3>3. Normal incidence</h3>
+            <p>For \(\theta = 0\), the first-order condition is</p>
+            \[
+            \Lambda = \frac{\lambda}{\mathrm{Re}\sqrt{\varepsilon_m \varepsilon_d / (\varepsilon_m + \varepsilon_d)}}
+            \]
+            <p>For gold and water at 633 nm, \(\Lambda \approx 437\) nm.</p>
+
+        </div>
+    </details>
+</div>
+
+<div class="problem">
+    <p class="problem-tag">Problem 6</p>
+    <p>Why can a grating be used for SPR excitation without requiring a high-index prism?</p>
+
+    <details class="solution">
+        <summary>Solution</summary>
+        <div class="solution-body">
+
+            <h3>1. The requirement</h3>
+            <p>SPP excitation needs an in-plane wave vector larger than light in the dielectric can provide:</p>
+            \[
+            k_{SPP} > \frac{\omega}{c}\, n_d
+            \]
+            <p>Any method that makes up this deficit will work.</p>
+
+            <h3>2. Two ways to supply it</h3>
+            <ul>
+                <li><strong>Prism:</strong> uses a higher index to scale up the wave vector, \(k_x = (\omega/c)\, n_1 \sin\theta\).</li>
+                <li><strong>Grating:</strong> uses periodicity to add a grating vector, \(k_x = (\omega/c)\, n_d \sin\theta + m\,2\pi/\Lambda\).</li>
+            </ul>
+            <p>The added term \(m\,2\pi/\Lambda\) depends only on the geometry of the surface, not on the index of any coupling material. By choosing a suitable period \(\Lambda\), light incident directly from the dielectric can satisfy \(k_x = \pm k_{SPP}\).</p>
+
+            <svg class="kr" viewBox="0 0 500 180" role="img" aria-label="In-plane wave vector supplied by a prism and by a grating">
+                <path class="da" d="M407 30V145M436 30V145"/>
+                <text x="404" y="25" text-anchor="end">n<tspan dy="4" font-size="10">d</tspan></text>
+                <text x="436" y="25">n<tspan dy="4" font-size="10">SPP</tspan></text>
+
+                <text x="5" y="64">Prism</text>
+                <path class="ac" marker-end="url(#kr-a)" d="M60 60H436"/>
+                <text x="190" y="50">n<tspan dy="4" font-size="10">1</tspan><tspan dy="-4"> sin θ</tspan></text>
+
+                <text x="5" y="114">Grating</text>
+                <path class="ac" marker-end="url(#kr-a)" d="M60 110H162"/>
+                <text x="75" y="100">n<tspan dy="4" font-size="10">d</tspan><tspan dy="-4"> sin θ</tspan></text>
+                <path class="lk" marker-end="url(#kr-a)" d="M162 110H436"/>
+                <text x="270" y="100">mλ/Λ</text>
+
+                <path class="ln" marker-end="url(#kr-a)" d="M60 145H480"/>
+                <path class="ln" d="M60 140v10"/><text x="56" y="168">0</text>
+                <text x="390" y="168">k<tspan dy="4" font-size="10">x</tspan><tspan dy="-4"> / (ω/c)</tspan></text>
+            </svg>
+            <p><small>Gold and water at 633 nm: \(n_d = 1.333\), \(n_{SPP} \approx 1.448\). Prism: \(n_1 = 1.515\), \(\theta \approx 73^\circ\). Grating: \(\Lambda = 600\) nm, \(m = +1\), \(\theta \approx 17^\circ\).</small></p>
+
+            <h3>3. Consequence</h3>
+            <p>The metal grating itself acts as the coupler. This permits compact, inexpensive sensor chips, for example moulded or imprinted ones. With a thick metal film, however, light must reach the surface through the sample.</p>
+
+        </div>
+    </details>
+</div>
+
+<div class="problem">
+    <p class="problem-tag">Problem 7</p>
+    <p>Explain how the grating period can be used to control the SPR excitation wavelength.</p>
+
+    <details class="solution">
+        <summary>Solution</summary>
+        <div class="solution-body">
+
+            <h3>1. Resonance wavelength</h3>
+            <p>Let \(n_{SPP}(\lambda) = \mathrm{Re}\sqrt{\varepsilon_m \varepsilon_d / (\varepsilon_m + \varepsilon_d)}\). Rearranging the momentum-matching condition for a positive order \(m\):</p>
+            \[
+            \lambda_{res} = \frac{\Lambda}{m}\left[\pm n_{SPP}(\lambda_{res}) - n_d \sin\theta\right]
+            \]
+            <p>Only the sign that gives \(\lambda_{res} > 0\) is physical. At normal incidence:</p>
+            \[
+            \lambda_{res} = \frac{\Lambda\, n_{SPP}(\lambda_{res})}{m}
+            \]
+
+            <h3>2. Effect of the period</h3>
+            <p>A larger \(\Lambda\) gives a smaller grating vector \(2\pi/\Lambda\). Matching then occurs at a smaller SPP wave vector, that is, at a longer wavelength (red shift). A smaller \(\Lambda\) shifts the resonance to a shorter wavelength (blue shift).</p>
+            <p>Because \(\varepsilon_m\) depends on \(\lambda\), the equation is solved self-consistently, so the relation is not exactly linear.</p>
+
+            <svg class="kr" viewBox="0 0 500 270" role="img" aria-label="Resonance wavelength against grating period">
+                <path class="ln" d="M60 20V220H490"/>
+                <path class="ln" d="M60 220v5M155 220v5M250 220v5M345 220v5M440 220v5M55 206h5M55 136h5M55 66h5"/>
+                <text x="48" y="240">400</text><text x="143" y="240">450</text><text x="238" y="240">500</text><text x="333" y="240">550</text><text x="428" y="240">600</text>
+                <text x="28" y="211">600</text><text x="28" y="141">700</text><text x="28" y="71">800</text>
+                <text x="70" y="30">λ<tspan dy="4" font-size="10">res</tspan><tspan dy="-4"> (nm)</tspan></text>
+                <text x="220" y="262">Grating period Λ (nm)</text>
+                <path class="da" d="M60 132.5H250V220"/>
+                <polyline class="ac" points="102.8,194.1 177,164 250,132.5 329.8,96.8 428.6,51.3"/>
+                <circle cx="102.8" cy="194.1" r="3.5" style="fill:var(--accent)"/>
+                <circle cx="177" cy="164" r="3.5" style="fill:var(--accent)"/>
+                <circle cx="250" cy="132.5" r="3.5" style="fill:var(--accent)"/>
+                <circle cx="329.8" cy="96.8" r="3.5" style="fill:var(--accent)"/>
+                <circle cx="428.6" cy="51.3" r="3.5" style="fill:var(--accent)"/>
+            </svg>
+            <p><small>Gold–water, \(m = 1\), normal incidence. \(\varepsilon_m\) from Johnson and Christy data (approximate); \(\varepsilon_d = 1.777\) held constant.</small></p>
+
+            <h3>3. Design</h3>
+            <p>For a target wavelength, choose</p>
+            \[
+            \Lambda = \frac{m\,\lambda}{n_{SPP}(\lambda)} \qquad (\theta = 0)
+            \]
+            <p>For example, resonance near 705 nm needs \(\Lambda \approx 500\) nm.</p>
+
+            <h3>4. Other controls</h3>
+            <ul>
+                <li><strong>Angle:</strong> tilting away from normal incidence splits the first-order resonance into two, \(\lambda = \Lambda\,(n_{SPP} \pm n_d \sin\theta)\).</li>
+                <li><strong>Order:</strong> higher \(m\) gives a shorter resonance wavelength for the same period.</li>
+                <li><strong>Dielectric:</strong> a higher \(n_d\) red-shifts the resonance, which is used for sensing.</li>
+            </ul>
+
+        </div>
+    </details>
+</div>
+
+<div class="problem">
+    <p class="problem-tag">Problem 8</p>
+    <p>What is an optical waveguide? Explain how an optical waveguide can be used to excite surface plasmon resonance.</p>
+
+    <details class="solution">
+        <summary>Solution</summary>
+        <div class="solution-body">
+
+            <h3>1. Optical waveguide</h3>
+            <p>An optical waveguide is a structure that confines light and guides it along a chosen path, for example an optical fibre or a planar film. A core of index \(n_{core}\) is surrounded by media of lower index, and light is trapped by total internal reflection. Only discrete modes are supported, each with a propagation constant</p>
+            \[
+            \beta = \frac{2\pi}{\lambda}\, n_{eff}, \qquad n_{clad} < n_{eff} < n_{core}
+            \]
+            <p>Here \(n_{clad}\) is the higher of the surrounding indices.</p>
+
+            <h3>2. Waveguide-coupled SPR</h3>
+            <p>Over a short section, the upper cladding is replaced by a thin metal film (Au, about 50 nm) in contact with the analyte. The evanescent field of the guided mode penetrates the film and excites an SPP on the metal–analyte surface.</p>
+
+            <svg class="kr" viewBox="0 0 500 250" role="img" aria-label="Waveguide-coupled surface plasmon resonance">
+                <rect x="40" y="170" width="420" height="45" style="fill:var(--muted);fill-opacity:.15"/>
+                <rect x="40" y="75" width="120" height="45" style="fill:var(--muted);fill-opacity:.15"/>
+                <rect x="340" y="75" width="120" height="45" style="fill:var(--muted);fill-opacity:.15"/>
+                <rect x="40" y="120" width="420" height="50" style="fill:var(--link);fill-opacity:.12"/>
+                <path class="ln" d="M40 120H460M40 170H460"/>
+                <rect x="160" y="108" width="180" height="12" style="fill:var(--accent);fill-opacity:.5"/>
+                <polyline class="ac" points="40,150 70,120 120,170 170,120 220,170 270,120 320,170 370,120 420,170"/>
+                <path class="ac" marker-end="url(#kr-a)" d="M420 170L448 142"/>
+                <text x="205" y="102">+ − + − + − + −</text>
+                <path class="lk" marker-end="url(#kr-a)" d="M200 80H300"/><text x="235" y="72">SPP</text>
+                <text x="200" y="40">Analyte</text>
+                <path class="ln" d="M370 55L335 108"/><text x="355" y="48">Metal film</text>
+                <text x="55" y="103">Cladding</text>
+                <text x="225" y="150">Core</text>
+                <text x="215" y="200">Substrate</text>
+                <text x="40" y="238">Light in</text><text x="385" y="238">To detector</text>
+            </svg>
+
+            <h3>3. Resonance condition</h3>
+            <p>The mode must be TM (p-polarised with respect to the metal), and its propagation constant must match that of the SPP:</p>
+            \[
+            \beta = \mathrm{Re}(k_{SPP}) \quad \Longleftrightarrow \quad n_{eff} = \mathrm{Re}\sqrt{\frac{\varepsilon_m \varepsilon_d}{\varepsilon_m + \varepsilon_d}}
+            \]
+            <p>For gold and water at 633 nm the right-hand side is about 1.45, so a low-index glass or polymer waveguide is suitable.</p>
+
+            <h3>4. Detection</h3>
+            <p>At resonance, power transfers from the guided mode to the lossy SPP, so the transmitted intensity drops. With a broadband source this appears as a dip in the spectrum. A change in the analyte index shifts the dip.</p>
+
+            <svg class="kr" viewBox="0 0 500 220" role="img" aria-label="Schematic transmission spectrum showing the resonance shift">
+                <path class="ln" d="M60 20V180H480"/>
+                <text x="25" y="30">T</text><text x="230" y="210">Wavelength λ</text>
+                <path class="ac" d="M60 50H130C170 50 175 150 205 150S240 50 280 50H470"/>
+                <path class="lk" stroke-dasharray="7 4" d="M60 50H180C220 50 225 150 255 150S290 50 330 50H470"/>
+                <path class="ln" marker-end="url(#kr-a)" d="M208 165H252"/>
+                <text x="285" y="155">analyte index increases</text>
+            </svg>
+
+            <h3>5. Advantages</h3>
+            <p>No bulk prism or angle scanning is needed. The device is compact, can be integrated or multiplexed, and fibre versions allow remote sensing.</p>
+
+        </div>
+    </details>
+</div>
+
+<div class="problem">
+    <p class="problem-tag">Problem 9</p>
+    <p>Explain the role of the evanescent field of a waveguide in exciting SPPs.</p>
+
+    <details class="solution">
+        <summary>Solution</summary>
+        <div class="solution-body">
+
+            <h3>1. The evanescent field</h3>
+            <p>A guided mode is not confined entirely to the core. Part of its field extends into the neighbouring media and decays exponentially with distance \(z\) from the interface:</p>
+            \[
+            E(z) = E_0\, e^{-\gamma z}, \qquad \gamma = \frac{2\pi}{\lambda}\sqrt{n_{eff}^2 - \varepsilon}
+            \]
+            <p>Here \(\varepsilon\) is the permittivity of the medium being entered. This field travels along the guide with the same propagation constant \(\beta\) as the mode.</p>
+
+            <h3>2. Role in SPP excitation</h3>
+            <ul>
+                <li><strong>Coupling:</strong> the field reaches through the thin metal film and overlaps the SPP field on the metal–analyte surface.</li>
+                <li><strong>Drive:</strong> its TM components set the free electrons into collective oscillation.</li>
+                <li><strong>Phase matching:</strong> when \(\beta = \mathrm{Re}(k_{SPP})\), the contributions add in phase along the film and power builds up in the SPP.</li>
+            </ul>
+
+            <svg class="kr" viewBox="0 0 500 280" role="img" aria-label="Overlap of the waveguide mode and SPP field profiles">
+                <rect x="60" y="100" width="380" height="30" style="fill:var(--accent);fill-opacity:.25"/>
+                <rect x="60" y="130" width="380" height="80" style="fill:var(--link);fill-opacity:.1"/>
+                <path class="ln" d="M60 100H440M60 130H440M60 210H440"/>
+                <path class="ln" marker-end="url(#kr-a)" d="M120 265V12"/><text x="103" y="20">z</text>
+                <path class="lk" d="M123 262C130 240 150 222 180 210C225 192 250 185 250 170C250 155 220 138 185 130C155 122 142 112 138 100"/>
+                <path class="ac" d="M128 20C140 70 220 95 330 100C240 105 180 115 150 130"/>
+                <text x="260" y="175" style="fill:var(--link)">waveguide mode</text>
+                <text x="285" y="85" style="fill:var(--accent)">SPP field</text>
+                <text x="370" y="45">Analyte</text><text x="370" y="120">Metal</text>
+                <text x="370" y="170">Core</text><text x="370" y="245">Substrate</text>
+            </svg>
+            <p><small>Schematic field amplitudes, not to scale.</small></p>
+
+            <h3>3. Importance of film thickness</h3>
+            <p>For gold at 633 nm with \(n_{eff} \approx 1.45\), the field \(1/e\) depth in the metal is about 27 nm. The film is therefore kept to roughly 40–60 nm:</p>
+            <ul>
+                <li><strong>Too thick:</strong> little field reaches the outer surface, so coupling is weak.</li>
+                <li><strong>Too thin:</strong> the SPP interacts strongly with the waveguide side, which broadens and shifts the resonance.</li>
+            </ul>
+            <p>The length of the coated section also affects how much power is transferred and absorbed.</p>
+
+            <h3>4. Outcome</h3>
+            <p>Energy taken by the SPP is largely dissipated in the metal, so the guided output falls at resonance. Since the SPP field extends about 180 nm into water, the resonance is sensitive to refractive index changes near the surface.</p>
+
+        </div>
+    </details>
+</div>
+
+<div class="problem">
+    <p class="problem-tag">Problem 10</p>
+    <p>Explain how the thickness of a metal layer affects the coupling of optical waveguide modes to surface plasmons.</p>
+
+    <details class="solution">
+        <summary>Solution</summary>
+        <div class="solution-body">
+
+            <h3>1. Coupling through the film</h3>
+            <p>The mode excites the SPP on the far side of the metal through its evanescent field, which decays inside the film. For a film of thickness \(d\):</p>
+            \[
+            \frac{E(d)}{E(0)} \approx e^{-d/\delta_m}
+            \]
+            <p>For gold at 633 nm, \(\delta_m \approx 27\) nm. The thickness therefore controls the coupling strength.</p>
+
+            <h3>2. Three regimes</h3>
+            <ul>
+                <li><strong>Too thin (over-coupled):</strong> the SPP leaks strongly back into the waveguide. The resonance is broad, shifted and incomplete.</li>
+                <li><strong>Optimum (critical coupling):</strong> the leakage loss of the SPP equals its absorption loss in the metal. The resonance is deepest. For gold in the visible this is about 50 nm.</li>
+                <li><strong>Too thick (under-coupled):</strong> little field reaches the outer surface. The resonance is shallow and eventually disappears.</li>
+            </ul>
+
+            <svg class="kr" viewBox="0 0 500 270" role="img" aria-label="Reflectivity per bounce for three gold film thicknesses">
+                <path class="ln" d="M60 30V220H490"/>
+                <path class="ln" d="M114.8 220v5M206.1 220v5M297.4 220v5M388.7 220v5M480 220v5M55 40h5M55 130h5"/>
+                <text x="105" y="240">65°</text><text x="196" y="240">70°</text><text x="288" y="240">75°</text><text x="379" y="240">80°</text><text x="470" y="240">85°</text>
+                <text x="35" y="45">1.0</text><text x="35" y="135">0.5</text><text x="42" y="225">0</text>
+                <text x="15" y="90">R</text><text x="200" y="262">Internal incidence angle θ</text>
+                <polyline class="lk" stroke-dasharray="7 4" points="60,51.3 96.5,53.2 133,66.5 169.6,99.7 187.8,121.8 206.1,140.7 215.2,147.1 224.3,151 233.5,152.4 242.6,151.7 251.7,149.4 260.9,145.9 270,141.7 288.3,132.3 315.7,118.3 352.2,102.1 388.7,88.9 425.2,77.6 480,62.9"/>
+                <polyline class="ac" points="60,56.9 96.5,56.2 133,58.7 169.6,71.9 187.8,90.1 206.1,124.8 215.2,149.6 224.3,176.9 233.5,201.1 242.6,215.6 248.5,218.2 256.3,214.1 260.9,208.7 270,194.4 279.1,178.5 288.3,163.4 297.4,150 315.7,128.6 333.9,113 352.2,101.4 388.7,85.1 425.2,73.6 480,60.1"/>
+                <polyline class="ln" stroke-dasharray="2 3" points="60,59.9 133,59.5 169.6,60.2 187.8,61.8 206.1,65.9 215.2,70 224.3,76.1 233.5,84.7 242.6,94.4 251.7,101.3 256.3,102.5 260.9,102.1 270,97.8 279.1,91.6 297.4,80.6 315.7,73.4 352.2,65.1 388.7,60 425.2,55.9 480,50.1"/>
+                <path class="lk" stroke-dasharray="7 4" d="M375 150h25"/><text x="408" y="155">30 nm</text>
+                <path class="ac" d="M375 172h25"/><text x="408" y="177">50 nm</text>
+                <path class="ln" stroke-dasharray="2 3" d="M375 194h25"/><text x="408" y="199">80 nm</text>
+            </svg>
+            <p><small>Calculated reflectivity per bounce in a multimode guide (core index 1.515) with a Au film in water at 633 nm, \(\varepsilon_m = -11.7 + 1.26i\).</small></p>
+
+            <table>
+                <tr><th>Au thickness</th><th>Minimum R</th><th>Dip angle</th></tr>
+                <tr><td>30 nm</td><td>0.38</td><td>71.6°</td></tr>
+                <tr><td>50 nm</td><td>0.01</td><td>72.3°</td></tr>
+                <tr><td>80 nm</td><td>0.65</td><td>72.8°</td></tr>
+            </table>
+
+            <h3>3. Practical points</h3>
+            <ul>
+                <li>The optimum thickness depends on the metal, wavelength and waveguide mode.</li>
+                <li>In a waveguide sensor, the transmitted dip also depends on the length of the coated region.</li>
+                <li>Very thin evaporated films may be discontinuous, which adds scattering and broadens the resonance.</li>
+            </ul>
+
+        </div>
+    </details>
+</div>
+
+<div class="problem">
+    <p class="problem-tag">Problem 11</p>
+    <p>What is Near-field Scanning Optical Microscopy (NSOM or SNOM)?</p>
+
+    <details class="solution">
+        <summary>Solution</summary>
+        <div class="solution-body">
+
+            <h3>1. Definition</h3>
+            <p>NSOM is a scanning probe technique that images optical properties with resolution beyond the diffraction limit. A probe with a sub-wavelength aperture or sharp tip is held within a few to tens of nanometres of the sample and scanned across it point by point.</p>
+
+            <h3>2. Principle</h3>
+            <p>Conventional (far-field) microscopy is limited to</p>
+            \[
+            d \approx \frac{\lambda}{2\,\mathrm{NA}}
+            \]
+            <p>which is about 200 nm for visible light. Fine spatial detail is carried by evanescent waves that decay before reaching a distant lens. NSOM interacts with this near field, so resolution is set mainly by the aperture or tip size \(a\) and the tip–sample gap \(h\), with \(a, h \ll \lambda\). Typical resolution is 50–100 nm for aperture probes and about 10–20 nm for scattering probes.</p>
+
+            <svg class="kr" viewBox="0 0 500 310" role="img" aria-label="Aperture-type near-field scanning optical microscope">
+                <path d="M205 40L240 180H260L295 40Z" style="fill:var(--link);fill-opacity:.12;stroke:var(--text);stroke-width:1.5"/>
+                <path d="M190 40L233 180H240L205 40ZM310 40L267 180H260L295 40Z" style="fill:var(--accent);fill-opacity:.55"/>
+                <path class="ac" marker-end="url(#kr-a)" d="M250 12V90"/><text x="262" y="25">Laser in</text>
+                <ellipse cx="250" cy="188" rx="22" ry="9" style="fill:var(--accent);fill-opacity:.35"/>
+                <rect x="90" y="195" width="320" height="25" style="fill:var(--muted);fill-opacity:.3;stroke:var(--text)"/>
+                <path class="ln" marker-end="url(#kr-a)" d="M320 170H400"/><text x="335" y="160">scan x, y</text>
+                <path class="ln" d="M310 120L284 128"/><text x="316" y="122">Metal-coated fibre tip</text>
+                <path class="ln" d="M150 160L236 180"/><text x="45" y="155">Aperture a ≪ λ</text>
+                <path class="ln" d="M150 183L228 190"/><text x="45" y="187">Gap h ≪ λ</text>
+                <text x="100" y="213">Sample</text>
+                <path class="ac" marker-end="url(#kr-a)" d="M250 222V268"/>
+                <rect x="205" y="270" width="90" height="28" style="fill:none;stroke:var(--text)"/>
+                <text x="224" y="289">Detector</text>
+            </svg>
+
+            <h3>3. Operating modes</h3>
+            <ul>
+                <li><strong>Illumination:</strong> the aperture lights the sample, and the signal is collected in the far field.</li>
+                <li><strong>Collection:</strong> the sample is illuminated from afar, and the aperture picks up the near field.</li>
+                <li><strong>Scattering (apertureless):</strong> a sharp tip scatters and locally enhances the near field.</li>
+            </ul>
+            <p>The gap is held constant by shear-force (tuning fork) or AFM feedback, which also records topography.</p>
+
+            <h3>4. Applications and limitations</h3>
+            <ul>
+                <li><strong>Applications:</strong> mapping SPP propagation, plasmonic hot spots, nanomaterials, semiconductor nanostructures and biological membranes.</li>
+                <li><strong>Limitations:</strong> weak signal from small apertures, slow scanning, fragile tips, surface-only information and possible perturbation of the sample by the probe.</li>
+            </ul>
+
+        </div>
+    </details>
+</div>
+
+<div class="problem">
+    <p class="problem-tag">Problem 12</p>
+    <p>What is the difference between near-field and far-field optical regions?</p>
+
+    <details class="solution">
+        <summary>Solution</summary>
+        <div class="solution-body">
+
+            <h3>1. Definitions</h3>
+            <p>The <strong>near field</strong> is the region within a distance much less than about a wavelength from a source or scatterer. The <strong>far field</strong> is the region many wavelengths away (for a source of size \(D\), typically also \(r \gg D^2/\lambda\)). Between them is a gradual transition zone.</p>
+
+            <svg class="kr" viewBox="0 0 500 220" role="img" aria-label="Near-field, transition and far-field regions around a small source">
+                <rect x="40" y="30" width="110" height="150" style="fill:var(--accent);fill-opacity:.18"/>
+                <rect x="150" y="30" width="110" height="150" style="fill:var(--muted);fill-opacity:.1"/>
+                <circle cx="40" cy="105" r="9" style="fill:var(--text)"/>
+                <path class="ac" d="M65 75Q85 105 65 135M85 62Q118 105 85 148"/>
+                <path class="lk" d="M275 50Q310 105 275 160M320 45Q360 105 320 165M365 40Q410 105 365 170M410 35Q460 105 410 175"/>
+                <path class="da" d="M150 30V180M260 30V180"/>
+                <text x="55" y="22">Near field</text><text x="170" y="22">Transition</text><text x="320" y="22">Far field</text>
+                <text x="12" y="205">Source</text>
+                <path class="ln" marker-end="url(#kr-a)" d="M70 200H460"/>
+                <text x="105" y="192">r ≪ λ</text><text x="190" y="192">r ~ λ</text><text x="340" y="192">r ≫ λ</text>
+            </svg>
+
+            <h3>2. Comparison</h3>
+            <table>
+                <tr><th>Property</th><th>Near field</th><th>Far field</th></tr>
+                <tr><td>Distance</td><td>\(r \ll \lambda\)</td><td>\(r \gg \lambda\)</td></tr>
+                <tr><td>Waves present</td><td>Evanescent and propagating</td><td>Propagating only</td></tr>
+                <tr><td>Field decay</td><td>Rapid (for a dipole, up to \(1/r^3\))</td><td>\(1/r\) (intensity \(1/r^2\))</td></tr>
+                <tr><td>Energy</td><td>Largely stored locally</td><td>Radiated away</td></tr>
+                <tr><td>Spatial detail</td><td>Sub-wavelength</td><td>Diffraction-limited, \(\approx \lambda/2\mathrm{NA}\)</td></tr>
+                <tr><td>Examples</td><td>NSOM, SPR sensing</td><td>Conventional microscope, telescope</td></tr>
+            </table>
+
+            <h3>3. Why the resolution differs</h3>
+            <p>For a wave leaving a planar object in a medium of wavenumber \(k\):</p>
+            \[
+            k_z = \sqrt{k^2 - k_x^2}
+            \]
+            <p>Fine details of size \(\Delta x\) correspond to large \(k_x \sim 2\pi/\Delta x\). When \(k_x > k\), \(k_z\) is imaginary and the wave decays as \(e^{-|k_z| z}\). This information stays in the near field and never reaches a distant detector.</p>
+
+        </div>
+    </details>
+</div>
+
+<div class="problem">
+    <p class="problem-tag">Problem 13</p>
+    <p>Why must the NSOM probe be maintained very close to the sample surface?</p>
+
+    <details class="solution">
+        <summary>Solution</summary>
+        <div class="solution-body">
+
+            <h3>1. Evanescent decay</h3>
+            <p>Sub-wavelength detail is carried by evanescent waves. For a feature of spatial period \(p\) and light of wavenumber \(k\) in the surrounding medium:</p>
+            \[
+            E(z) = E_0\, e^{-\kappa z}, \qquad \kappa = \sqrt{\left(\frac{2\pi}{p}\right)^2 - k^2}
+            \]
+            <p>For \(p = 100\) nm and \(\lambda = 500\) nm in air, the field \(1/e\) length is only about 16 nm.</p>
+
+            <svg class="kr" viewBox="0 0 500 260" role="img" aria-label="Exponential decay of evanescent field with distance">
+                <path class="ln" d="M60 20V200H480"/>
+                <path class="ln" d="M60 200v5M160 200v5M260 200v5M360 200v5M460 200v5M55 40h5M55 120h5"/>
+                <text x="56" y="220">0</text><text x="152" y="220">25</text><text x="252" y="220">50</text><text x="352" y="220">75</text><text x="448" y="220">100</text>
+                <text x="35" y="45">1.0</text><text x="35" y="125">0.5</text>
+                <text x="70" y="25">E / E<tspan dy="4" font-size="10">0</tspan></text>
+                <text x="210" y="248">Distance z (nm)</text>
+                <polyline class="ac" points="60,40 80,82.6 100,113.8 120,136.9 140,153.4 180,174.9 220,186.5 260,192.7 360,198.4 460,199.7"/>
+                <path class="da" d="M100 200V113.8H60"/>
+                <text x="108" y="110">0.54 at 10 nm</text>
+                <path class="da" d="M260 200V150"/>
+                <text x="268" y="165">below 0.05 at 50 nm</text>
+            </svg>
+
+            <h3>2. Consequences of a larger gap</h3>
+            <ul>
+                <li><strong>Resolution is lost:</strong> the finest details decay fastest, and light from the aperture spreads by diffraction. The probe then samples a wider area.</li>
+                <li><strong>Signal and contrast fall:</strong> the near-field contribution drops steeply and is swamped by propagating background light.</li>
+            </ul>
+            <p>The gap is therefore usually kept at about 5–20 nm, and generally smaller than the aperture size.</p>
+
+            <h3>3. Need for a constant gap</h3>
+            <p>Because the signal depends so strongly on \(z\), small height changes can look like optical contrast. Shear-force or AFM feedback holds the gap constant during scanning and also prevents the tip from striking the sample. Topography can still leak into the optical image, so the two should be compared.</p>
+
+        </div>
+    </details>
+</div>
+
+<div class="problem">
+    <p class="problem-tag">Problem 14</p>
+    <p>How does NSOM overcome the diffraction limit of conventional optical microscopy?</p>
+
+    <details class="solution">
+        <summary>Solution</summary>
+        <div class="solution-body">
+
+            <h3>1. The diffraction limit</h3>
+            <p>A lens in the far field collects only propagating waves, with \(|k_x| \le (2\pi/\lambda)\,\mathrm{NA}\). The smallest resolvable separation is therefore</p>
+            \[
+            d \approx \frac{\lambda}{2\,\mathrm{NA}}
+            \]
+            <p>For \(\lambda = 500\) nm and \(\mathrm{NA} = 1.4\), \(d \approx 180\) nm.</p>
+
+            <h3>2. The NSOM approach</h3>
+            <p>NSOM does not use a lens to form the image. A sub-wavelength aperture or tip is placed in the near field:</p>
+            <ul>
+                <li>It confines the light, or samples it, over a region of size about \(a \ll \lambda\).</li>
+                <li>This near field contains large wave vectors, up to \(k_x \sim 2\pi/a\).</li>
+                <li>The probe–sample interaction converts part of the evanescent information into propagating light that a detector can record.</li>
+                <li>Scanning builds the image point by point.</li>
+            </ul>
+
+            <svg class="kr" viewBox="0 0 500 270" role="img" aria-label="Focused spot from a lens compared with near-field spot from an aperture">
+                <text x="70" y="22">Far-field lens</text><text x="320" y="22">NSOM aperture</text>
+                <ellipse cx="125" cy="70" rx="80" ry="14" style="fill:var(--link);fill-opacity:.15;stroke:var(--text);stroke-width:1.5"/>
+                <path class="ac" d="M45 70L105 195M205 70L145 195"/>
+                <ellipse cx="125" cy="200" rx="32" ry="6" style="fill:var(--accent);fill-opacity:.6"/>
+                <path class="ln" d="M93 225H157M93 219v12M157 219v12"/>
+                <text x="85" y="250">≈ λ / 2NA</text>
+
+                <path d="M335 45L368 190H382L415 45Z" style="fill:var(--link);fill-opacity:.12;stroke:var(--text);stroke-width:1.5"/>
+                <path d="M320 45L361 190H368L335 45ZM430 45L389 190H382L415 45Z" style="fill:var(--accent);fill-opacity:.55"/>
+                <ellipse cx="375" cy="200" rx="9" ry="5" style="fill:var(--accent)"/>
+                <path class="ln" d="M366 225H384M366 219v12M384 219v12"/>
+                <text x="358" y="250">≈ a</text>
+
+                <path class="ln" d="M30 206H220M280 206H470"/>
+            </svg>
+
+            <h3>3. Resolution</h3>
+            <p>Resolution is set mainly by the aperture or tip size \(a\) and the gap \(h\), not directly by \(\lambda\). Apertures typically give 50–100 nm, and scattering tips about 10–20 nm.</p>
+            <p>The diffraction limit is not violated. It applies to far-field imaging, and NSOM avoids its assumption by interacting with the sample before the evanescent waves have decayed.</p>
+
+            <h3>4. Practical limit</h3>
+            <p>Shrinking \(a\) improves resolution but sharply reduces transmitted power (for an ideal small hole, roughly as \((a/\lambda)^4\)). Light also penetrates the metal coating, which enlarges the effective aperture.</p>
+
+        </div>
+    </details>
+</div>
+
+<div class="problem">
+    <p class="problem-tag">Problem 15</p>
+    <p>Explain the basic principle of adiabatic nanofabrication.</p>
+
+    <details class="solution">
+        <summary>Solution</summary>
+        <div class="solution-body">
+
+            <h3>1. Principle</h3>
+            <p>In near-field nanofabrication, an adiabatic process is an ordinary photochemical reaction confined to a nanoscale volume by an optical near field. The photon excites a molecule electronically, and this excitation drives the reaction (dissociation, deposition or resist exposure). It therefore requires</p>
+            \[
+            h\nu \ge E_{exc}
+            \]
+            <p>where \(E_{exc}\) is the energy needed to reach the reactive excited state, usually corresponding to UV light.</p>
+            <p>"Adiabatic" refers to the Born–Oppenheimer picture: electrons respond much faster than nuclei, so the transition is vertical (Franck–Condon principle).</p>
+
+            <h3>2. Process</h3>
+            <p>In near-field optical chemical vapour deposition, a precursor gas such as diethylzinc surrounds an NSOM probe. UV light is delivered through the probe, molecules dissociate mainly within the near field, and Zn deposits on the substrate beneath the tip. Moving the probe writes a pattern.</p>
+
+            <svg class="kr" viewBox="0 0 500 260" role="img" aria-label="Near-field chemical vapour deposition and the electronic transition involved">
+                <path d="M75 40L117 150H133L175 40Z" style="fill:var(--link);fill-opacity:.12;stroke:var(--text);stroke-width:1.5"/>
+                <path d="M60 40L110 150H117L75 40ZM190 40L140 150H133L175 40Z" style="fill:var(--accent);fill-opacity:.55"/>
+                <path class="lk" marker-end="url(#kr-a)" d="M125 15V95"/><text x="135" y="25">UV, hν</text>
+                <ellipse cx="125" cy="163" rx="24" ry="12" style="fill:var(--link);fill-opacity:.3"/>
+                <circle cx="55" cy="130" r="5" class="ln"/><circle cx="80" cy="165" r="5" class="ln"/><circle cx="185" cy="140" r="5" class="ln"/><circle cx="200" cy="168" r="5" class="ln"/>
+                <text x="25" y="115">precursor</text>
+                <path d="M112 185Q125 165 138 185Z" style="fill:var(--accent)"/>
+                <path class="ln" d="M30 185H225"/>
+                <text x="140" y="202">deposit</text><text x="40" y="202">Substrate</text>
+                <text x="45" y="245">(a) Near-field CVD</text>
+
+                <path class="ln" d="M285 20V220H485"/>
+                <text x="262" y="30">E</text><text x="380" y="215">nuclear separation</text>
+                <path class="ln" d="M300 70C305 150 315 195 340 195C370 195 390 130 475 125"/>
+                <path class="ac" d="M315 25C330 70 380 90 475 95"/>
+                <path class="lk" marker-end="url(#kr-a)" d="M340 193V62"/><text x="348" y="130">hν</text>
+                <text x="365" y="65">excited (dissociative)</text>
+                <text x="390" y="150">ground</text>
+                <text x="305" y="245">(b) Vertical transition</text>
+            </svg>
+
+            <h3>3. Features</h3>
+            <ul>
+                <li>Feature size is set mainly by the near-field spot (probe or aperture size), not by the far-field diffraction limit. Molecular migration and film growth also affect it.</li>
+                <li>It needs a light source and optics suited to the precursor or resist, often UV.</li>
+                <li>Stray propagating light above \(E_{exc}\) can also react and broaden the pattern.</li>
+            </ul>
+
+            <h3>4. Contrast with non-adiabatic fabrication</h3>
+            <p>In the non-adiabatic process, a steep near field can drive the reaction with photons of energy below \(E_{exc}\) (for example, visible light). This has been explained by the near field coupling directly to molecular vibrations.</p>
+
+        </div>
+    </details>
+</div>
+
+<div class="problem">
+    <p class="problem-tag">Problem 16</p>
+    <p>What is the significance of gradual variation of the optical field in adiabatic nanofabrication?</p>
+
+    <details class="solution">
+        <summary>Solution</summary>
+        <div class="solution-body">
+
+            <h3>1. Meaning of "gradual"</h3>
+            <p>The field is gradual when it changes negligibly across a molecule of size \(a_{mol}\):</p>
+            \[
+            \frac{|\nabla E|}{|E|}\, a_{mol} \ll 1
+            \]
+
+            <h3>2. Significance</h3>
+            <ul>
+                <li>All parts of the molecule experience nearly the same field, so the <strong>electric dipole approximation</strong> holds.</li>
+                <li>The visible or UV field couples mainly to the electrons. The nuclei are too heavy to follow it directly.</li>
+                <li>Excitation is a vertical electronic transition obeying the usual selection rules and the Franck–Condon principle.</li>
+                <li>The reaction proceeds only if \(h\nu \ge E_{exc}\), so its behaviour follows the molecule's normal absorption spectrum.</li>
+            </ul>
+
+            <svg class="kr" viewBox="0 0 500 230" role="img" aria-label="Molecule in a gradually varying field and in a steeply varying field">
+                <text x="60" y="22">Gradual field</text><text x="325" y="22">Steep gradient</text>
+                <path class="lk" marker-end="url(#kr-a)" d="M60 130V50M90 130V50M120 130V50M150 130V50M180 130V50"/>
+                <path class="ac" marker-end="url(#kr-a)" d="M310 130V35M340 130V68M370 130V92M400 130V108M430 130V117"/>
+                <path class="ln" d="M100 160L106 153L114 167L122 153L130 167L136 160H140M350 160L356 153L364 167L372 153L380 167L386 160H390"/>
+                <circle cx="90" cy="160" r="11" style="fill:var(--muted)"/><circle cx="150" cy="160" r="11" style="fill:var(--muted)"/>
+                <circle cx="340" cy="160" r="11" style="fill:var(--muted)"/><circle cx="400" cy="160" r="11" style="fill:var(--muted)"/>
+                <text x="50" y="198">Electronic excitation only</text>
+                <text x="45" y="218">(adiabatic)</text>
+                <text x="285" y="198">Vibrations can also be driven</text>
+                <text x="295" y="218">(non-adiabatic)</text>
+            </svg>
+            <p><small>Schematic; arrow length represents field amplitude. The molecular size is greatly exaggerated.</small></p>
+
+            <h3>3. Consequences for fabrication</h3>
+            <ul>
+                <li>The process is predictable: the reaction rate is set by local intensity, wavelength and absorption cross-section.</li>
+                <li>Only light that the precursor or resist absorbs can write, so material choice and source wavelength must match.</li>
+                <li>Because propagating light of the same energy also reacts, selectivity to the near-field region is limited.</li>
+            </ul>
+            <p>When the field changes sharply on the molecular scale, as very close to a nanoscale tip, this approximation can break down and non-adiabatic reactions become possible.</p>
+
+        </div>
+    </details>
+</div>
+
+<div class="problem">
+    <p class="problem-tag">Problem 17</p>
+    <p>What is chemical vapour deposition (CVD)? Explain its basic principle.</p>
+
+    <details class="solution">
+        <summary>Solution</summary>
+        <div class="solution-body">
+
+            <h3>1. Definition</h3>
+            <p>CVD is a process in which gaseous precursors react or decompose at or near a substrate to deposit a solid film. Volatile by-products are removed by the gas flow. An example is silicon from silane:</p>
+            \[
+            \mathrm{SiH_4(g) \rightarrow Si(s) + 2H_2(g)}
+            \]
+
+            <h3>2. Basic steps</h3>
+            <ol>
+                <li>Transport of precursor into the reactor.</li>
+                <li>Diffusion through the boundary layer to the substrate.</li>
+                <li>Adsorption on the surface.</li>
+                <li>Surface diffusion, reaction, nucleation and film growth.</li>
+                <li>Desorption of by-products.</li>
+                <li>Diffusion of by-products out and removal by exhaust.</li>
+            </ol>
+
+            <svg class="kr" viewBox="0 0 500 260" role="img" aria-label="Elementary steps of chemical vapour deposition">
+                <path class="ln" marker-end="url(#kr-a)" d="M30 40H470"/><text x="30" y="28">(1) Gas inlet</text><text x="400" y="28">Exhaust</text>
+                <text x="215" y="28">Main gas flow</text>
+                <path class="da" d="M30 85H470"/><text x="370" y="78">boundary layer</text>
+                <path class="lk" marker-end="url(#kr-a)" d="M90 45L120 175"/><text x="45" y="115">(2) diffusion</text>
+                <circle cx="124" cy="188" r="8" style="fill:var(--link)"/><text x="75" y="173">(3) adsorb</text>
+                <path class="lk" marker-end="url(#kr-a)" d="M136 188H225"/>
+                <circle cx="240" cy="188" r="8" style="fill:var(--accent)"/><text x="185" y="173">(4) react, grow</text>
+                <circle cx="330" cy="188" r="8" style="fill:none;stroke:var(--text)"/>
+                <path class="ln" marker-end="url(#kr-a)" d="M333 177L350 130"/><text x="300" y="215">(5) desorb</text>
+                <path class="ln" marker-end="url(#kr-a)" d="M355 120L400 48"/><text x="385" y="120">(6) removal</text>
+                <rect x="60" y="197" width="380" height="9" style="fill:var(--accent);fill-opacity:.4"/>
+                <rect x="60" y="206" width="380" height="25" style="fill:var(--muted);fill-opacity:.3"/>
+                <text x="65" y="224">Heated substrate</text><text x="380" y="248">Film</text>
+                <path class="ln" d="M378 242L360 203"/>
+            </svg>
+
+            <h3>3. Growth regimes</h3>
+            <ul>
+                <li><strong>Surface-reaction limited</strong> (lower temperature): rate \(\propto e^{-E_a/k_B T}\). It gives good uniformity and step coverage.</li>
+                <li><strong>Mass-transport limited</strong> (higher temperature): rate depends weakly on \(T\) and strongly on gas flow and reactor geometry.</li>
+            </ul>
+
+            <h3>4. Types</h3>
+            <ul>
+                <li><strong>Thermal:</strong> APCVD, LPCVD</li>
+                <li><strong>Plasma-enhanced (PECVD):</strong> allows lower substrate temperature</li>
+                <li><strong>Metal-organic (MOCVD):</strong> used for compound semiconductors</li>
+                <li><strong>Photo-assisted:</strong> light supplies the activation energy, as in near-field optical CVD</li>
+            </ul>
+
+            <h3>5. Merits and limitations</h3>
+            <ul>
+                <li><strong>Merits:</strong> conformal, high-purity films with controllable composition.</li>
+                <li><strong>Limitations:</strong> often high temperatures, hazardous precursors and corrosive by-products.</li>
+            </ul>
+
+        </div>
+    </details>
+</div>
+
+<div class="problem">
+    <p class="problem-tag">Problem 18</p>
+    <p>What is meant by near-field optical chemical vapour deposition?</p>
+
+    <details class="solution">
+        <summary>Solution</summary>
+        <div class="solution-body">
+
+            <h3>1. Definition</h3>
+            <p>Near-field optical CVD (NFO-CVD) is a form of photo-assisted CVD in which an optical near field, typically at the apex of a sharpened fibre probe, dissociates precursor molecules. Material is deposited only in a nanoscale region of the substrate beneath the probe.</p>
+
+            <h3>2. Working</h3>
+            <ol>
+                <li>A precursor gas, such as diethylzinc, is admitted to a vacuum chamber.</li>
+                <li>Laser light is coupled into the fibre, producing a near field at the apex.</li>
+                <li>The probe is held a few nanometres above the substrate by shear-force feedback.</li>
+                <li>Molecules in or adsorbed under the near field dissociate, leaving a metal or compound deposit.</li>
+                <li>Scanning the probe or stage writes dots or lines at chosen positions.</li>
+            </ol>
+
+            <svg class="kr" viewBox="0 0 500 270" role="img" aria-label="Near-field optical chemical vapour deposition apparatus">
+                <rect x="70" y="50" width="360" height="190" style="fill:none;stroke:var(--text);stroke-width:1.5"/>
+                <text x="82" y="70">Vacuum chamber</text>
+                <path class="ac" marker-end="url(#kr-a)" d="M250 12V70"/><text x="262" y="28">Laser into fibre</text>
+                <path d="M236 70L246 170H254L264 70Z" style="fill:var(--link);fill-opacity:.2;stroke:var(--text);stroke-width:1.5"/>
+                <ellipse cx="250" cy="178" rx="15" ry="8" style="fill:var(--accent);fill-opacity:.4"/>
+                <path class="lk" marker-end="url(#kr-a)" d="M25 110H110"/><text x="12" y="98">Precursor</text>
+                <path class="ln" marker-end="url(#kr-a)" d="M390 110H475"/><text x="440" y="98">Pump</text>
+                <path d="M150 188Q160 174 170 188ZM190 188Q200 174 210 188ZM240 188Q250 174 260 188Z" style="fill:var(--accent)"/>
+                <rect x="120" y="188" width="260" height="14" style="fill:var(--muted);fill-opacity:.35;stroke:var(--text)"/>
+                <path class="ln" marker-end="url(#kr-a)" d="M250 222H340"/><text x="150" y="226">XYZ stage</text>
+                <text x="285" y="165">near field</text>
+                <text x="135" y="165">deposits</text>
+            </svg>
+
+            <h3>3. Two mechanisms</h3>
+            <ul>
+                <li><strong>Adiabatic:</strong> \(h\nu \ge E_{exc}\) (usually UV) causes ordinary electronic photodissociation.</li>
+                <li><strong>Non-adiabatic:</strong> \(h\nu < E_{exc}\) (for example visible light) can still dissociate molecules because of the steep near field.</li>
+            </ul>
+
+            <h3>4. Significance</h3>
+            <ul>
+                <li>Feature sizes of tens of nanometres, below the far-field diffraction limit.</li>
+                <li>Maskless, position-controlled growth of nanodots and nanowires, including in nanophotonic devices.</li>
+                <li>Slow serial writing is the main limitation, along with possible deposition on the probe itself.</li>
+            </ul>
+
+        </div>
+    </details>
+</div>
+
+<div class="problem">
+    <p class="problem-tag">Problem 19</p>
+    <p>Why is conventional optical lithography limited by diffraction?</p>
+
+    <details class="solution">
+        <summary>Solution</summary>
+        <div class="solution-body">
+
+            <h3>1. Origin of the limit</h3>
+            <p>In projection lithography, light passes through a mask and a lens images the pattern onto a photoresist. Fine features diffract light into large angles. The lens has a finite numerical aperture (NA), so it cannot collect all of these orders, and the image is blurred.</p>
+            <p>For a periodic mask of pitch \(p\) under normal incidence, the first orders leave at</p>
+            \[
+            \sin\theta_1 = \frac{\lambda}{p}
+            \]
+            <p>(in air). To form any image contrast, they must enter the lens: \(\lambda/p \le \mathrm{NA}\). The zeroth order alone gives only uniform illumination.</p>
+
+            <svg class="kr" viewBox="0 0 500 320" role="img" aria-label="Diffraction orders from a mask collected by a lens of finite aperture">
+                <path class="ac" marker-end="url(#kr-a)" d="M250 10V55"/><text x="265" y="25">Illumination, λ</text>
+                <path class="ln" stroke-dasharray="10 8" style="stroke-width:7" d="M180 65H320"/><text x="335" y="70">Mask, pitch p</text>
+                <path class="ac" d="M250 70V160"/><text x="256" y="110">0</text>
+                <path class="ac" d="M250 70L180 160M250 70L320 160"/><text x="190" y="125">−1</text><text x="300" y="125">+1</text>
+                <path class="da" d="M250 70L80 140M250 70L420 140"/><text x="70" y="158">lost</text><text x="410" y="158">lost</text>
+                <ellipse cx="250" cy="165" rx="110" ry="14" style="fill:var(--link);fill-opacity:.15;stroke:var(--text);stroke-width:1.5"/>
+                <text x="370" y="185">Lens, finite NA</text>
+                <path class="ac" d="M180 170L250 275M250 170V275M320 170L250 275"/>
+                <rect x="150" y="275" width="200" height="14" style="fill:var(--accent);fill-opacity:.4"/>
+                <rect x="150" y="289" width="200" height="18" style="fill:var(--muted);fill-opacity:.35"/>
+                <text x="365" y="287">Photoresist</text><text x="365" y="307">Wafer</text>
+            </svg>
+
+            <h3>2. Resolution and depth of focus</h3>
+            \[
+            \mathrm{CD} = k_1 \frac{\lambda}{\mathrm{NA}}, \qquad \mathrm{DOF} = k_2 \frac{\lambda}{\mathrm{NA}^2}
+            \]
+            <p>CD is the smallest half-pitch, and \(k_1, k_2\) are process factors. For a single exposure, \(k_1\) cannot go below 0.25. For ArF immersion (\(\lambda = 193\) nm, \(\mathrm{NA} = 1.35\)) this limit is about 36 nm.</p>
+
+            <h3>3. Ways to push the limit</h3>
+            <ul>
+                <li>Shorter wavelength, for example EUV at 13.5 nm</li>
+                <li>Higher NA, including immersion</li>
+                <li>Lower \(k_1\) through off-axis illumination, phase-shift masks and optical proximity correction</li>
+                <li>Multiple patterning</li>
+            </ul>
+            <p>Higher NA improves resolution but reduces depth of focus. Near-field lithography avoids the far-field limit by exposing the resist within the evanescent field.</p>
+
+        </div>
+    </details>
+</div>
+
+<div class="problem">
+    <p class="problem-tag">Problem 20</p>
+    <p>What is near-field photolithography?</p>
+
+    <details class="solution">
+        <summary>Solution</summary>
+        <div class="solution-body">
+
+            <h3>1. Definition</h3>
+            <p>Near-field photolithography patterns a photoresist using the optical near field of sub-wavelength features. The mask or probe is in contact with, or within a few tens of nanometres of, the resist, so exposure occurs before the evanescent components decay. Resolution can therefore go well below the far-field diffraction limit.</p>
+
+            <h3>2. Principle (mask-based)</h3>
+            <p>A metal mask with openings of width \(a \ll \lambda\) is pressed against a very thin resist and illuminated. A localised field forms beneath each opening and exposes only that region. Development then reveals the pattern.</p>
+
+            <svg class="kr" viewBox="0 0 500 270" role="img" aria-label="Contact-mask near-field photolithography">
+                <path class="ac" marker-end="url(#kr-a)" d="M130 20V72M210 20V72M290 20V72M370 20V72"/>
+                <text x="385" y="35">Light, λ</text>
+                <rect x="70" y="80" width="360" height="30" style="fill:var(--link);fill-opacity:.12;stroke:var(--text)"/>
+                <text x="80" y="100">Transparent mask support</text>
+                <path d="M70 110H150V124H70ZM175 110H238V124H175ZM263 110H326V124H263ZM351 110H430V124H351Z" style="fill:var(--muted)"/>
+                <rect x="70" y="124" width="360" height="40" style="fill:var(--accent);fill-opacity:.15;stroke:var(--text)"/>
+                <path d="M146 124Q162.5 168 179 124ZM234 124Q250.5 168 267 124ZM322 124Q338.5 168 355 124Z" style="fill:var(--accent);fill-opacity:.7"/>
+                <rect x="70" y="164" width="360" height="30" style="fill:var(--muted);fill-opacity:.3;stroke:var(--text)"/>
+                <text x="80" y="184">Substrate</text>
+                <text x="440" y="122">Metal</text><text x="440" y="150">Resist</text>
+                <path class="ln" d="M150 218H175M150 212v12M175 212v12"/><text x="135" y="242">a ≪ λ</text>
+                <path class="ln" d="M338 215L338 155"/><text x="280" y="232">near-field exposure</text>
+            </svg>
+
+            <h3>3. Variants</h3>
+            <ul>
+                <li><strong>Contact-mask:</strong> parallel patterning over an area.</li>
+                <li><strong>Probe-based:</strong> an NSOM tip writes the pattern serially without a mask.</li>
+                <li><strong>Phase-shift:</strong> an elastomer mask creates narrow intensity features at its edges.</li>
+                <li><strong>Plasmonic:</strong> metal structures concentrate and enhance the near field.</li>
+            </ul>
+
+            <h3>4. Requirements and limitations</h3>
+            <ul>
+                <li>Resolution is governed mainly by feature size, gap and resist thickness.</li>
+                <li>The resist must be very thin (often below 100 nm), usually with a multilayer scheme for pattern transfer.</li>
+                <li>Contact can contaminate or damage the mask and resist.</li>
+                <li>Probe writing has low throughput.</li>
+            </ul>
+
+        </div>
+    </details>
+</div>
+
+<div class="problem">
+    <p class="problem-tag">Problem 21</p>
+    <p>Explain how an evanescent field can be used for nanoscale pattern formation.</p>
+
+    <details class="solution">
+        <summary>Solution</summary>
+        <div class="solution-body">
+
+            <h3>1. Principle</h3>
+            <p>An evanescent field is confined close to an interface. If a photosensitive material is placed there, it is exposed only where the local intensity is high enough and only to a small depth. The field can be shaped laterally by interference, sub-wavelength apertures, sharp tips or surface plasmons.</p>
+
+            <h3>2. Example: evanescent interference lithography</h3>
+            <p>Two coherent beams undergo total internal reflection from opposite directions at a prism–resist interface. Their evanescent waves interfere to form a standing pattern of period</p>
+            \[
+            \Lambda = \frac{\lambda}{2\, n_1 \sin\theta}, \qquad n_1 \sin\theta > n_2
+            \]
+            <p>The field penetration depth in the resist is</p>
+            \[
+            \delta = \frac{\lambda}{2\pi \sqrt{n_1^2 \sin^2\theta - n_2^2}}
+            \]
+            <p>For \(\lambda = 405\) nm, \(n_1 = 2.0\), \(n_2 = 1.6\) and \(\theta = 65^\circ\): \(\Lambda \approx 112\) nm and \(\delta \approx 76\) nm.</p>
+
+            <svg class="kr" viewBox="0 0 500 330" role="img" aria-label="Evanescent interference lithography and the developed pattern">
+                <path d="M90 150L150 30H350L410 150Z" style="fill:var(--link);fill-opacity:.1;stroke:var(--text);stroke-width:1.5"/>
+                <path class="ac" d="M130 40L250 150L370 40M370 40L250 150L130 40"/>
+                <path class="ac" marker-end="url(#kr-a)" d="M130 40L180 85.8"/><path class="ac" marker-end="url(#kr-a)" d="M370 40L320 85.8"/>
+                <text x="225" y="60">Prism, n<tspan dy="4" font-size="10">1</tspan></text>
+                <rect x="90" y="150" width="320" height="45" style="fill:var(--muted);fill-opacity:.15;stroke:var(--text)"/>
+                <path d="M190 150Q200 195 210 150ZM220 150Q230 195 240 150ZM250 150Q260 195 270 150ZM280 150Q290 195 300 150Z" style="fill:var(--accent);fill-opacity:.7"/>
+                <rect x="90" y="195" width="320" height="20" style="fill:var(--muted);fill-opacity:.4"/>
+                <text x="95" y="178">Resist, n<tspan dy="4" font-size="10">2</tspan></text><text x="95" y="210">Substrate</text>
+                <path class="ln" d="M230 205H260M230 200v10M260 200v10"/><text x="265" y="210">Λ</text>
+
+                <text x="90" y="250">After development (positive resist, flipped upright)</text>
+                <path d="M90 270H190Q200 310 210 270H220Q230 310 240 270H250Q260 310 270 270H280Q290 310 300 270H410V305H90Z" style="fill:var(--muted);fill-opacity:.25;stroke:var(--text);stroke-width:1.5"/>
+                <rect x="90" y="305" width="320" height="18" style="fill:var(--muted);fill-opacity:.4"/>
+            </svg>
+
+            <h3>3. Process steps</h3>
+            <ol>
+                <li>Coat a thin resist on the substrate and bring it into intimate contact with the optical element.</li>
+                <li>Expose with a controlled dose.</li>
+                <li>Develop: positive resist is removed where exposed, negative resist remains.</li>
+                <li>Transfer the pattern by etching or lift-off.</li>
+            </ol>
+
+            <h3>4. Control and limitations</h3>
+            <ul>
+                <li>\(\lambda\), \(n_1\) and \(\theta\) set the period. Dose and development set the line width and depth.</li>
+                <li>Shallow penetration gives shallow features.</li>
+                <li>Any air gap sharply weakens the exposure.</li>
+            </ul>
+
+        </div>
+    </details>
+</div>
+
+<div class="problem">
+    <p class="problem-tag">Problem 22</p>
+    <p>What is self-assembly of nanoparticles?</p>
+
+    <details class="solution">
+        <summary>Solution</summary>
+        <div class="solution-body">
+
+            <h3>1. Definition</h3>
+            <p>Self-assembly is the spontaneous organisation of nanoparticles into ordered structures through their mutual interactions and those with their surroundings, without placing each particle individually. It is a "bottom-up" method.</p>
+
+            <svg class="kr" viewBox="0 0 500 200" role="img" aria-label="Dispersed nanoparticles assembling into a hexagonal array">
+                <g style="fill:var(--accent)">
+                    <circle cx="45" cy="40" r="11"/><circle cx="110" cy="60" r="11"/><circle cx="70" cy="95" r="11"/><circle cx="150" cy="30" r="11"/><circle cx="40" cy="145" r="11"/><circle cx="125" cy="125" r="11"/><circle cx="165" cy="90" r="11"/><circle cx="100" cy="160" r="11"/>
+                    <circle cx="332" cy="60" r="11"/><circle cx="356" cy="60" r="11"/><circle cx="380" cy="60" r="11"/><circle cx="404" cy="60" r="11"/>
+                    <circle cx="344" cy="81" r="11"/><circle cx="368" cy="81" r="11"/><circle cx="392" cy="81" r="11"/><circle cx="416" cy="81" r="11"/>
+                    <circle cx="332" cy="102" r="11"/><circle cx="356" cy="102" r="11"/><circle cx="380" cy="102" r="11"/><circle cx="404" cy="102" r="11"/>
+                    <circle cx="344" cy="123" r="11"/><circle cx="368" cy="123" r="11"/><circle cx="392" cy="123" r="11"/><circle cx="416" cy="123" r="11"/>
+                </g>
+                <path class="ln" marker-end="url(#kr-a)" d="M205 90H295"/>
+                <text x="215" y="80">interactions</text>
+                <text x="55" y="190">Dispersed</text><text x="335" y="190">Ordered assembly</text>
+            </svg>
+            <p><small>Schematic; particle numbers differ between the panels.</small></p>
+
+            <h3>2. Driving forces</h3>
+            <p>Assembly proceeds when it lowers the free energy of the whole system, including the solvent:</p>
+            \[
+            \Delta G = \Delta H - T\Delta S < 0
+            \]
+            <ul>
+                <li>van der Waals attraction</li>
+                <li>Electrostatic attraction or repulsion</li>
+                <li>Steric and hydrophobic interactions of surface ligands</li>
+                <li>Hydrogen bonding or molecular recognition (for example DNA)</li>
+                <li>Capillary, magnetic and depletion forces</li>
+                <li>Entropy from particle packing</li>
+            </ul>
+            <p>Ordered structures need a balance of attraction and repulsion, with bonding weak enough for particles to rearrange and correct defects.</p>
+
+            <h3>3. Methods</h3>
+            <ul>
+                <li><strong>Spontaneous:</strong> solvent evaporation, sedimentation, Langmuir–Blodgett films.</li>
+                <li><strong>Template-assisted:</strong> patterned surfaces guide positions.</li>
+                <li><strong>Directed:</strong> electric, magnetic or optical fields steer assembly.</li>
+            </ul>
+
+            <h3>4. Importance</h3>
+            <p>It is a scalable, low-cost route to photonic crystals, plasmonic arrays, SERS substrates, sensors and electronic devices. Its main challenges are defects and control over large areas.</p>
+
+        </div>
+    </details>
+</div>
+
+<div class="problem">
+    <p class="problem-tag">Problem 23</p>
+    <p>Explain how optical near-field interactions can influence nanoparticle assembly.</p>
+
+    <details class="solution">
+        <summary>Solution</summary>
+        <div class="solution-body">
+
+            <h3>1. Gradient force</h3>
+            <p>Near fields vary strongly over nanometre distances. A small particle (radius \(a \ll \lambda\)) of complex polarisability \(\alpha\) experiences a time-averaged gradient force</p>
+            \[
+            \mathbf{F}_{grad} = \frac{\mathrm{Re}(\alpha)}{4}\, \nabla |E_0|^2, \qquad \alpha = 4\pi \varepsilon_0 \varepsilon_s a^3\, \frac{\varepsilon_p - \varepsilon_s}{\varepsilon_p + 2\varepsilon_s}
+            \]
+            <p>where \(E_0\) is the field amplitude, and \(\varepsilon_p, \varepsilon_s\) are the relative permittivities of the particle and surroundings. If \(\mathrm{Re}(\alpha) > 0\), particles move towards intensity maxima. If \(\mathrm{Re}(\alpha) < 0\), they are pushed away.</p>
+            <p>Stable trapping needs the potential depth to exceed thermal energy considerably:</p>
+            \[
+            U = \frac{\mathrm{Re}(\alpha)}{4}|E_0|^2 \gg k_B T
+            \]
+
+            <svg class="kr" viewBox="0 0 500 260" role="img" aria-label="Particles drawn to near-field hot spots and polarisation-dependent coupling">
+                <path d="M70 130Q100 40 130 130ZM210 130Q240 40 270 130Z" style="fill:var(--accent);fill-opacity:.25"/>
+                <rect x="30" y="130" width="280" height="16" style="fill:var(--muted);fill-opacity:.35"/>
+                <path d="M85 130h30v-9H85ZM225 130h30v-9h-30Z" style="fill:var(--text)"/>
+                <g style="fill:var(--link)">
+                    <circle cx="100" cy="108" r="10"/><circle cx="168" cy="55" r="10"/><circle cx="285" cy="45" r="10"/>
+                </g>
+                <path class="ln" marker-end="url(#kr-a)" d="M160 65L125 95"/>
+                <path class="ln" marker-end="url(#kr-a)" d="M277 55L255 85"/>
+                <text x="55" y="170">Patterned hot spots on substrate</text>
+
+                <circle cx="375" cy="65" r="16" style="fill:var(--link)"/><circle cx="440" cy="65" r="16" style="fill:var(--link)"/>
+                <path class="ln" marker-end="url(#kr-a)" d="M394 65H405"/><path class="ln" marker-end="url(#kr-a)" d="M421 65H410"/>
+                <path class="ac" marker-end="url(#kr-a)" d="M380 28H435"/><text x="445" y="32">E</text>
+                <text x="372" y="105">attract</text>
+
+                <circle cx="375" cy="170" r="16" style="fill:var(--link)"/><circle cx="440" cy="170" r="16" style="fill:var(--link)"/>
+                <path class="ln" marker-end="url(#kr-a)" d="M356 170H330"/><path class="ln" marker-end="url(#kr-a)" d="M459 170H485"/>
+                <path class="ac" marker-end="url(#kr-a)" d="M408 195V140"/><text x="414" y="142">E</text>
+                <text x="375" y="220">repel</text>
+            </svg>
+            <p><small>Schematic. Pair forces are for similar, closely spaced, induced dipoles.</small></p>
+
+            <h3>2. Effects on assembly</h3>
+            <ul>
+                <li><strong>Positioning:</strong> tips, apertures or plasmonic nanostructures create hot spots that collect particles at chosen sites.</li>
+                <li><strong>Inter-particle binding:</strong> induced dipoles interact, so polarisation controls chain formation and orientation.</li>
+                <li><strong>Selectivity:</strong> resonant light acts most strongly on particles of matching size, shape or material.</li>
+                <li><strong>Feedback:</strong> each added particle changes the local field and hence where the next one goes.</li>
+            </ul>
+
+            <h3>3. Competing effects</h3>
+            <p>Brownian motion, van der Waals and electrostatic forces act at the same time. Scattering and absorption forces can push particles away, and metal heating can cause convection and thermophoresis. Control comes from tuning wavelength, intensity, polarisation and particle surface chemistry.</p>
+
+        </div>
+    </details>
+</div>
+
+<div class="problem">
+    <p class="problem-tag">Problem 24</p>
+    <p>What is the significance of intensity gradients in nanoparticle positioning?</p>
+
+    <details class="solution">
+        <summary>Solution</summary>
+        <div class="solution-body">
+
+            <h3>1. Gradient sets the force</h3>
+            <p>For a small dielectric particle, with \(I\) the local intensity:</p>
+            \[
+            \mathbf{F}_{grad} \propto \mathrm{Re}(\alpha)\, \nabla I, \qquad \mathrm{Re}(\alpha) \propto a^3
+            \]
+            <p>A uniform field, however intense, gives no gradient force. A particle is moved only where the intensity changes with position. The force scales roughly as \(\Delta I / w\), where \(w\) is the width of the hot spot, so near fields confined to tens of nanometres give large forces.</p>
+
+            <svg class="kr" viewBox="0 0 500 300" role="img" aria-label="Intensity profile, gradient forces and the resulting trapping potential">
+                <path class="ln" d="M60 20V120H460"/><text x="35" y="30">I</text><text x="465" y="124">x</text>
+                <path class="ac" d="M70 115C190 115 210 30 260 30S330 115 450 115"/>
+                <circle cx="190" cy="84" r="8" style="fill:var(--link)"/><circle cx="330" cy="84" r="8" style="fill:var(--link)"/>
+                <path class="ln" marker-end="url(#kr-a)" d="M198 78L228 54"/><path class="ln" marker-end="url(#kr-a)" d="M322 78L292 54"/>
+                <text x="140" y="55">F</text><text x="365" y="55">F</text>
+
+                <path class="ln" d="M60 150V270H460"/><text x="35" y="160">U</text><text x="465" y="274">x</text>
+                <path class="da" d="M60 165H460"/>
+                <path class="ac" d="M70 170C190 170 210 255 260 255S330 170 450 170"/>
+                <circle cx="260" cy="246" r="8" style="fill:var(--link)"/>
+                <path class="ln" marker-end="url(#kr-a)" marker-start="url(#kr-a)" d="M110 255V170"/>
+                <text x="118" y="225">well depth</text>
+                <text x="210" y="293">stable trap at the intensity maximum</text>
+            </svg>
+            <p><small>Schematic for \(\mathrm{Re}(\alpha) > 0\).</small></p>
+
+            <h3>2. Significance</h3>
+            <ul>
+                <li><strong>Direction:</strong> for \(\mathrm{Re}(\alpha) > 0\), particles go to intensity maxima. For \(\mathrm{Re}(\alpha) < 0\), they go to minima.</li>
+                <li><strong>Precision:</strong> near the trap centre \(F \approx -\kappa x\), and the thermal position spread is
+                    \[
+                    \sigma_x \approx \sqrt{\frac{k_B T}{\kappa}}
+                    \]
+                    A sharper gradient gives a stiffer trap (larger \(\kappa\)) and tighter positioning.</li>
+                <li><strong>Stability:</strong> the well depth must be well above \(k_B T\).</li>
+                <li><strong>Patterning:</strong> the arrangement of maxima defines where particles collect.</li>
+                <li><strong>Size selection:</strong> larger particles feel stronger forces, within the small-particle limit.</li>
+            </ul>
+
+            <h3>3. Limits</h3>
+            <p>Very small particles are hard to trap because \(\alpha\) falls as \(a^3\). Raising the intensity helps, but can cause heating and photodamage.</p>
+
+        </div>
+    </details>
+</div>
+
+        <hr>  
+    </div>
+</body>
+</html>

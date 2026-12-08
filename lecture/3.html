@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Nanoscale Confinement of Electronic Interactions & Co-operative Emissions</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        window.MathJax = {
+            options: { enableMenu: false }
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+    <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+    <div id="navigation">
+        <nav class="concept-nav" aria-label="Concept navigation">
+            <a class="nav-btn prev" href="2.html" rel="prev">\(\leftarrow\) Band Gap and Cooperative Effects for Photons & Nanoscale Optical Interactions</a>
+
+            <a class="nav-btn home" href="../index.html">Contents</a>
+
+            <a class="nav-btn next" href="4.html" rel="next">Photonic Crystals \(\rightarrow\)</a>
+        </nav>
+    </div>
+    <div id="title">
+        <h2>Nanoscale Confinement of Electronic Interactions & Co-operative Emissions</h2>
+        <hr>
+    </div>
+    <div id="chapter">
+        <h3>SPONTANEOUS EMISSION</h3>
+
+<p>Consider a two-level system with two <strong>eigenstates</strong> (stationary states): a ground state \(g\) and an excited state \(e\). An excited system returns to the ground state by emitting a photon, even with no light present. This is <strong>spontaneous emission</strong>.</p>
+
+<svg viewBox="0 0 640 230" width="100%" style="max-width:640px;display:block;margin:1rem auto;" fill="none" stroke="currentColor" stroke-width="1.5" role="img" aria-label="Left: a two-level system whose excited electron drops to the ground state and emits a photon. Right: the excited-state population decays exponentially in time with lifetime tau.">
+  <defs>
+    <marker id="arr19" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="currentColor" stroke="none"/>
+    </marker>
+  </defs>
+
+  <!-- two-level system -->
+  <line x1="130" y1="60" x2="260" y2="60" stroke-width="3"/>
+  <line x1="130" y1="170" x2="260" y2="170" stroke-width="3"/>
+  <circle cx="195" cy="52" r="6" fill="#2563eb" stroke="none"/>
+  <line x1="195" y1="68" x2="195" y2="162" stroke-width="2" marker-end="url(#arr19)"/>
+  <path d="M212 115 q8 -14 16 0 t16 0 t16 0 t16 0 t16 0" stroke="#d97706" stroke-width="2" marker-end="url(#arr19)"/>
+
+  <!-- decay of population -->
+  <line x1="370" y1="190" x2="370" y2="30" marker-end="url(#arr19)"/>
+  <line x1="370" y1="190" x2="612" y2="190" marker-end="url(#arr19)"/>
+  <polyline stroke="#2563eb" stroke-width="2.5" stroke-linejoin="round" points="370,50 390,89.7 410,118.1 430,138.5 450,153.1 470,163.6 490,171.1 510,176.4 530,180.3 550,183 570,185 590,186.4"/>
+  <g stroke-dasharray="4 4" opacity=".6">
+    <line x1="370" y1="138.5" x2="430" y2="138.5"/>
+    <line x1="430" y1="138.5" x2="430" y2="190"/>
+  </g>
+
+  <g fill="currentColor" stroke="none" font-size="13" font-family="inherit">
+    <text x="120" y="64" text-anchor="end">excited state</text>
+    <text x="120" y="174" text-anchor="end">ground state</text>
+    <text x="252" y="96" text-anchor="middle">photon hν</text>
+    <text x="195" y="210" text-anchor="middle" font-size="12">spontaneous emission</text>
+
+    <text x="378" y="30">population</text>
+    <text x="364" y="54" text-anchor="end">N₀</text>
+    <text x="364" y="142" text-anchor="end">N₀/e</text>
+    <text x="430" y="206" text-anchor="middle">τ</text>
+    <text x="610" y="208" text-anchor="end">t</text>
+    <text x="490" y="78">N(t) = N₀ e<tspan dy="-6" font-size="10">−t/τ</tspan></text>
+  </g>
+</svg>
+<p><em>Left: an excited electron drops to the ground state and emits a photon. Right: the excited-state population decays exponentially with lifetime \(\tau\).</em></p>
+
+<p>The decay rate is \(1/\tau\), so</p>
+\[
+\frac{dN}{dt} = -\frac{N}{\tau} \quad\Rightarrow\quad N(t) = N_0\,e^{-t/\tau}
+\]
+
+<ul>
+<li>The <strong>lifetime \(\tau\)</strong> is the time for the population to fall to \(1/e\) of its starting value.</li>
+<li><strong>Zero-point energy:</strong> even the lowest state has non-zero energy (for the box below, \(E_1 > 0\)). Spontaneous emission is often pictured as triggered by the zero-point fluctuations of the electromagnetic field.</li>
+</ul>
+
+<h3>SUPERRADIANCE AND SUBRADIANCE</h3>
+
+<p>With \(N\) emitters close together, the result depends on whether their fields are in phase.</p>
+
+<h4>Independent emitters</h4>
+<p>The intensities simply add (each emitter contributes \(E^2\)):</p>
+\[
+I = I_1 + I_2 + \cdots = NE^2
+\]
+
+<h4>Coherent emitters (superradiance)</h4>
+<p>If all emitters radiate in phase, the <em>fields</em> add first, and the intensity follows from the total field:</p>
+\[
+E_t = NE \quad\Rightarrow\quad I \propto |E_t|^2 = N^2E^2
+\]
+
+<svg viewBox="0 0 640 260" width="100%" style="max-width:640px;display:block;margin:1rem auto;" fill="none" stroke="currentColor" stroke-width="1.5" role="img" aria-label="Intensity versus number of emitters: the coherent curve grows as N squared, the incoherent line grows linearly with N">
+  <defs>
+    <marker id="arr20" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="currentColor" stroke="none"/>
+    </marker>
+  </defs>
+
+  <!-- axes -->
+  <line x1="80" y1="210" x2="80" y2="14" marker-end="url(#arr20)"/>
+  <line x1="80" y1="210" x2="610" y2="210" marker-end="url(#arr20)"/>
+
+  <!-- ticks -->
+  <g stroke-width="1.2">
+    <line x1="240" y1="206" x2="240" y2="214"/>
+    <line x1="400" y1="206" x2="400" y2="214"/>
+    <line x1="560" y1="206" x2="560" y2="214"/>
+  </g>
+
+  <!-- coherent: I = N^2 -->
+  <polyline stroke="#2563eb" stroke-width="2.5" stroke-linejoin="round" points="80,210 120,208.75 160,205 200,198.75 240,190 280,178.75 320,165 360,148.75 400,130 440,108.75 480,85 520,58.75 560,30"/>
+  <!-- incoherent: I = N -->
+  <line x1="80" y1="210" x2="560" y2="180" stroke="#d97706" stroke-width="2.5"/>
+
+  <g fill="currentColor" stroke="none" font-size="13" font-family="inherit">
+    <text x="92" y="20" font-size="14">I</text>
+    <text x="80" y="228" text-anchor="middle" font-size="12">0</text>
+    <text x="240" y="228" text-anchor="middle" font-size="12">2</text>
+    <text x="400" y="228" text-anchor="middle" font-size="12">4</text>
+    <text x="560" y="228" text-anchor="middle" font-size="12">6</text>
+    <text x="330" y="250" text-anchor="middle">N (number of emitters)</text>
+  </g>
+  <g stroke="none" font-size="13" font-family="inherit">
+    <text x="110" y="52" fill="#2563eb">coherent (superradiance): I ∝ N²E²</text>
+    <text x="470" y="172" text-anchor="middle" fill="#b45309">incoherent: I = NE²</text>
+  </g>
+</svg>
+<p><em>Coherent emission grows as \(N^2\), independent emission only as \(N\).</em></p>
+
+<ul>
+<li><strong>Superradiance:</strong> emitters radiate in phase (constructive interference). The emission is stronger than the independent sum, and the excited population decays faster.</li>
+<li><strong>Subradiance:</strong> emitters radiate out of phase (destructive interference). The fields partly cancel, emission is suppressed, and the excited states live longer.</li>
+<li>The difference shows up as a change in the lifetime \(\tau\).</li>
+</ul>
+
+<div class="problem">
+
+<p class="problem-tag">Problem 1</p>
+
+<p>An excited state has lifetime \(\tau = 2.0\ \text{ns}\). What fraction of the population is still excited after \(t = 4.0\ \text{ns}\)?</p>
+
+<details class="solution">
+
+<summary>Solution</summary>
+
+<div class="solution-body">
+
+<p><strong>Idea:</strong> Use \(N(t)/N_0 = e^{-t/\tau}\).</p>
+\[
+\frac{N}{N_0} = e^{-4.0/2.0} = e^{-2} \approx 0.135
+\]
+
+<p class="answer"><strong>Answer:</strong> About \(13.5\%\) of the population remains excited after two lifetimes.</p>
+
+</div>
+
+</details>
+
+</div>
+
+<div class="problem">
+
+<p class="problem-tag">Problem 2</p>
+
+<p>\(N = 100\) identical emitters each produce a field \(E\). Compare the total intensity when they radiate (a) independently and (b) coherently in phase.</p>
+
+<details class="solution">
+
+<summary>Solution</summary>
+
+<div class="solution-body">
+
+<p><strong>Idea:</strong> Independent emitters add intensities. Coherent emitters add fields, then square.</p>
+\[
+I_{\text{incoh}} = NE^2 = 100\,E^2
+\]
+\[
+I_{\text{coh}} = |NE|^2 = N^2E^2 = 10^{4}\,E^2
+\]
+\[
+\frac{I_{\text{coh}}}{I_{\text{incoh}}} = N = 100
+\]
+
+<p class="answer"><strong>Answer:</strong> Coherent emission is \(N = 100\) times more intense than independent emission.</p>
+
+</div>
+
+</details>
+
+</div>
+
+<h3>SUPERRADIANCE &amp; SUBRADIANCE (DICKE COLLECTIVE EMISSION)</h3>
+
+<p>In an isolated two-level emitter with ground state \(|g\rangle\) and excited state \(|e\rangle\), an excited electron is a stationary <strong>eigenstate</strong> of the unperturbed atomic Hamiltonian alone, yet it decays spontaneously because it couples to the quantized electromagnetic vacuum fluctuations (<strong>zero-point energy</strong>, \(\frac{1}{2}\hbar\omega\) per vacuum mode). An isolated emitter decays exponentially with characteristic radiative <strong>lifetime</strong> \(\tau_0\) and single-emitter decay rate \(\Gamma_0 = 1/\tau_0\).</p>
+
+<p>When \(N\) identical emitters are packed closely within a volume smaller than the emission wavelength (\(r \ll \lambda\)), they interact with a common electromagnetic radiation field and become phase-locked into symmetric or antisymmetric collective quantum states (<strong>Dicke states</strong>):</p>
+
+<ul>
+<li><strong>Independent (Incoherent) Spontaneous Emission:</strong> If emitters radiate independently with random phases, their intensities add incoherently:
+\[
+I_{\text{incoh}} = I_1 + I_2 + \dots + I_N = N I_0 \propto N E^2
+\]
+Each emitter retains its single-atom decay lifetime \(\tau_0\).</li>
+<li><strong>Superradiance (Constructive Collective Emission):</strong> When all \(N\) transition dipoles oscillate in phase, their electric field amplitudes add constructively (\(E_{\text{total}} = N E\)). Because radiated intensity scales with the square of the total electric field, the peak emission intensity scales as \(N^2\) and the collective radiative lifetime shortens by a factor of \(N\):
+\[
+I_{\text{super}} \propto |E_{\text{total}}|^2 = (N E)^2 = N^2 E^2, \qquad \tau_{\text{super}} = \frac{\tau_0}{N}
+\]
+Rather than a pure exponential decay from \(t = 0\), an initially inverted ensemble exhibits a delayed burst of intense radiation (a hyperbolic-secant pulse) as macroscopic dipole coherence builds up and rapidly depletes the excited-state population.</li>
+<li><strong>Subradiance (Destructive Collective Emission):</strong> When emitters lock into antisymmetric states with opposite phases (\(\Delta\phi = \pi\)), their radiated fields interfere destructively (\(E_{\text{total}} \to 0\)), trapping excitation energy inside the ensemble and extending the lifetime far beyond \(\tau_0\) (\(\tau_{\text{sub}} \gg \tau_0\)).</li>
+</ul>
+
+<svg viewBox="0 0 640 255" width="640" height="255" xmlns="http://www.w3.org/2000/svg" style="background:#ffffff; border:1px solid var(--rule, #d6d6d6); border-radius:6px; display:block; max-width:100%; height:auto; margin:1rem 0;">
+  <rect width="640" height="255" fill="#ffffff"/>
+  <defs>
+    <marker id="sr-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#8a1c1c"/>
+    </marker>
+    <marker id="sr-vac" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#544eca"/>
+    </marker>
+  </defs>
+
+  <!-- LEFT PANEL: Two-Level Emitter & Vacuum Fluctuation Coupling -->
+  <foreignObject x="20" y="12" width="255" height="24" style="overflow:visible;">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="color:#1b1b1b; font-size:12px; text-align:center;">
+      <strong>Spontaneous Emission (\(|e\rangle \to |g\rangle\))</strong>
+    </div>
+  </foreignObject>
+
+  <!-- Vacuum Fluctuation Wave (Zero-Point Energy) -->
+  <path d="M 28 118 Q 36 108, 44 118 T 60 118 T 76 118 T 92 118" fill="none" stroke="#544eca" stroke-width="1.8" marker-end="url(#sr-vac)"/>
+  <foreignObject x="16" y="130" width="96" height="36" style="overflow:visible;">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="color:#544eca; font-size:11px; text-align:center; line-height:1.25;">
+      Zero-point<br/>vacuum field
+    </div>
+  </foreignObject>
+
+  <!-- Excited State |e> & Ground State |g> Energy Levels -->
+  <line x1="115" y1="68" x2="215" y2="68" stroke="#1b1b1b" stroke-width="2"/>
+  <line x1="115" y1="168" x2="215" y2="168" stroke="#1b1b1b" stroke-width="2"/>
+
+  <!-- Excited Population Dot on |e> -->
+  <circle cx="155" cy="68" r="5" fill="#8a1c1c"/>
+
+  <!-- Straight Vertical Line & Curved Decay Arrow -->
+  <line x1="155" y1="68" x2="155" y2="168" stroke="#1b1b1b" stroke-width="1.3"/>
+  <path d="M 172 78 Q 186 118 172 156" fill="none" stroke="#8a1c1c" stroke-width="2" marker-end="url(#sr-arr)"/>
+
+  <!-- Level Labels -->
+  <foreignObject x="220" y="58" width="45" height="22" style="overflow:visible;">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="color:#1b1b1b; font-size:12px;">
+      \(e\) (\(|e\rangle\))
+    </div>
+  </foreignObject>
+  <foreignObject x="220" y="158" width="45" height="22" style="overflow:visible;">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="color:#1b1b1b; font-size:12px;">
+      \(g\) (\(|g\rangle\))
+    </div>
+  </foreignObject>
+  <foreignObject x="184" y="102" width="80" height="36" style="overflow:visible;">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="color:#8a1c1c; font-size:11px; line-height:1.25;">
+      Lifetime \(\tau\)<br/>(\(\tau_{\text{super}} = \tau_0/N\))
+    </div>
+  </foreignObject>
+  <foreignObject x="32" y="190" width="235" height="44" style="overflow:visible;">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="color:#1b1b1b; font-size:11.5px; text-align:center; line-height:1.3;">
+      Incoherent: \(I = N E^2\)<br/><strong>Superradiant: \(I \propto |E_t|^2 = N^2 E^2\)</strong>
+    </div>
+  </foreignObject>
+
+  <!-- Vertical Divider -->
+  <line x1="292" y1="22" x2="292" y2="232" stroke="#d6d6d6" stroke-width="1.2"/>
+
+  <!-- RIGHT PANEL: Excited Population Decay Dynamics vs Time t -->
+  <foreignObject x="325" y="12" width="290" height="24" style="overflow:visible;">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="color:#1b1b1b; font-size:12px; text-align:center;">
+      <strong>Excited-State Population Decay \(N_e(t)\)</strong>
+    </div>
+  </foreignObject>
+
+  <!-- Axes: Origin at (355, 198) -->
+  <line x1="350" y1="198" x2="608" y2="198" stroke="#1b1b1b" stroke-width="1.5"/>
+  <line x1="355" y1="203" x2="355" y2="38" stroke="#1b1b1b" stroke-width="1.5"/>
+
+  <!-- Subradiant Curve (slow decay): y = 198 - 144 * exp(-0.0045*(x-355)) -->
+  <polyline points="355,54.0 385,72.2 415,88.1 445,102.0 475,114.1 505,124.7 535,133.9 565,142.0 595,149.1" fill="none" stroke="#6a6a6a" stroke-width="1.7" stroke-dasharray="4,3"/>
+
+  <!-- Independent Spontaneous Decay Curve: y = 198 - 144 * exp(-0.013*(x-355)) -->
+  <polyline points="355,54.0 375,86.9 395,112.3 415,131.9 435,147.0 455,158.6 475,167.6 495,174.5 515,179.9 545,185.8 575,189.7 595,191.6" fill="none" stroke="#544eca" stroke-width="2"/>
+
+  <!-- Superradiant Population Curve (S-shaped rapid collective depletion): y = 198 - 144 / (1 + exp((x - 405)/14)) -->
+  <polyline points="355,58.0 365,61.8 375,69.1 385,81.8 395,100.8 405,126.0 415,151.2 425,170.2 435,182.9 445,190.2 455,194.0 475,197.0 505,197.9 555,198.0" fill="none" stroke="#8a1c1c" stroke-width="2.5"/>
+
+  <!-- Axis Labels -->
+  <foreignObject x="298" y="34" width="52" height="34" style="overflow:visible;">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="color:#1b1b1b; font-size:11.5px; text-align:right; line-height:1.2;">
+      Excited<br/>population
+    </div>
+  </foreignObject>
+  <foreignObject x="580" y="203" width="32" height="20" style="overflow:visible;">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="color:#1b1b1b; font-size:12px;">
+      \(t \to\)
+    </div>
+  </foreignObject>
+
+  <!-- Curve Callouts -->
+  <foreignObject x="485" y="64" width="128" height="22" style="overflow:visible;">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="color:#6a6a6a; font-size:11px;">
+      Subradiance (\(\tau_{\text{sub}} \gg \tau_0\))
+    </div>
+  </foreignObject>
+  <foreignObject x="480" y="138" width="132" height="22" style="overflow:visible;">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="color:#544eca; font-size:11px;">
+      Independent (\(\tau_0\))
+    </div>
+  </foreignObject>
+  <foreignObject x="364" y="148" width="110" height="32" style="overflow:visible;">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="color:#8a1c1c; font-size:11px; line-height:1.2;">
+      <strong>Superradiance</strong><br/>(\(\tau_{\text{super}} = \tau_0/N\))
+    </div>
+  </foreignObject>
+</svg>
+
+<table>
+<thead>
+<tr>
+<th>Emission Regime</th>
+<th>Dipole Phase Relationship</th>
+<th>Total Field &amp; Peak Intensity</th>
+<th>Radiative Lifetime (\(\tau\))</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Independent Spontaneous Emission</strong></td>
+<td>Random, uncorrelated phases</td>
+<td>\(I = \sum_{i=1}^N I_i = N E^2 \propto N\)</td>
+<td>\(\tau_0\) (single-emitter baseline)</td>
+</tr>
+<tr>
+<td><strong>Superradiance</strong><br/>(Symmetric Dicke state)</td>
+<td>In-phase constructive interference (\(\Delta\phi = 0\))</td>
+<td>\(E_t = N E \implies I \propto |E_t|^2 = N^2 E^2 \propto N^2\)</td>
+<td>\(\tau_{\text{super}} = \dfrac{\tau_0}{N}\) (accelerated burst)</td>
+</tr>
+<tr>
+<td><strong>Subradiance</strong><br/>(Antisymmetric Dicke state)</td>
+<td>Out-of-phase destructive interference (\(\Delta\phi = \pi\))</td>
+<td>\(E_t \approx 0 \implies I \ll N E^2\) (suppressed)</td>
+<td>\(\tau_{\text{sub}} \gg \tau_0\) (trapped dark state)</td>
+</tr>
+</tbody>
+</table>
+
+<div class="problem">
+<p class="problem-tag">Example 10</p>
+<p>An ensemble of \(N = 500\) identical quantum dots is confined within a sub-wavelength nanocavity (\(r \ll \lambda\)). Each isolated quantum dot has a spontaneous emission lifetime \(\tau_0 = 2.0\text{ ns}\) and radiates a peak single-emitter intensity \(I_0 = 1.2\text{ nW/cm}^2\).<br/>
+(a) Compare the total peak radiated intensity when the \(500\) quantum dots emit independently versus when they undergo collective Dicke superradiance.<br/>
+(b) Calculate the collective superradiant decay lifetime \(\tau_{\text{super}}\).</p>
+
+<details class="solution">
+<summary>Solution</summary>
+<div class="solution-body">
+<p><strong>Idea:</strong> For \(N\) emitters within a sub-wavelength volume, incoherent emission scales linearly with \(N\) (\(I_{\text{incoh}} = N I_0\)), whereas superradiant emission scales quadratically (\(I_{\text{super}} = N^2 I_0\)) and accelerates decay by a factor of \(N\).</p>
+
+<p><strong>(a) Independent vs. Superradiant Peak Intensity (\(N = 500\), \(I_0 = 1.2\text{ nW/cm}^2\)):</strong></p>
+<ul>
+<li><strong>Independent (incoherent) emission:</strong>
+\[
+I_{\text{incoh}} = N I_0 = 500 \times 1.2\text{ nW/cm}^2 = 600\text{ nW/cm}^2 = 0.60\;\mu\text{W/cm}^2
+\]
+</li>
+<li><strong>Superradiant (coherent) emission:</strong>
+\[
+I_{\text{super}} = N^2 I_0 = (500)^2 \times 1.2\text{ nW/cm}^2 = 250{,}000 \times 1.2\text{ nW/cm}^2 = 300{,}000\text{ nW/cm}^2 = 0.30\text{ mW/cm}^2
+\]
+</li>
+</ul>
+
+<p><strong>(b) Superradiant radiative lifetime \(\tau_{\text{super}}\):</strong></p>
+\[
+\tau_{\text{super}} = \frac{\tau_0}{N} = \frac{2.0\text{ ns}}{500} = 0.004\text{ ns} = 4.0\text{ ps}
+\]
+
+<p class="answer"><strong>Answer:</strong> (a) Independent emission yields \(0.60\;\mu\text{W/cm}^2\), whereas collective superradiance boosts the peak intensity by a factor of \(N = 500\) to \(0.30\text{ mW/cm}^2\). (b) The radiative lifetime shortens from \(2.0\text{ ns}\) to \(\tau_{\text{super}} = 4.0\text{ ps}\).</p>
+</div>
+</details>
+</div>
+
+
+<h3>QUANTUM CONFINEMENT</h3>
+
+<p>Confining a particle to a small region makes its energy levels discrete and pushes them apart. Confinement can be in 1D (quantum well), 2D (quantum wire) or 3D (quantum dot). Here we use the 1D box:</p>
+\[
+E_n = \frac{n^2h^2}{8mL^2}, \qquad n = 1, 2, 3, \dots
+\]
+
+<h4>Photon needed for the \(n = 1 \to n = 2\) transition</h4>
+
+<p>The photon energy must equal the level spacing:</p>
+\[
+h\nu = E_2 - E_1 = \frac{(2^2 - 1^2)\,h^2}{8mL^2}
+\quad\Rightarrow\quad
+\nu = \frac{3h}{8mL^2}
+\]
+<p>In general \(\nu = \dfrac{(n_2^2 - n_1^2)\,h}{8mL^2}\), and \(\nu = c/\lambda\) gives the photon wavelength.</p>
+
+<svg viewBox="0 0 640 260" width="100%" style="max-width:640px;display:block;margin:1rem auto;" fill="none" stroke="currentColor" stroke-width="1.5" role="img" aria-label="Left: energy levels of a particle in a 1D box with E_n proportional to n squared and an upward arrow for the transition from n=1 to n=2. Right: transition frequency nu falls as 1 over L squared when the box width L increases.">
+  <defs>
+    <marker id="arr21" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="currentColor" stroke="none"/>
+    </marker>
+  </defs>
+
+  <!-- energy axis -->
+  <line x1="60" y1="215" x2="60" y2="16" marker-end="url(#arr21)"/>
+
+  <!-- box -->
+  <line x1="95" y1="215" x2="255" y2="215" stroke-width="3.5"/>
+  <line x1="95" y1="25" x2="95" y2="215" stroke-width="3.5"/>
+  <line x1="255" y1="25" x2="255" y2="215" stroke-width="3.5"/>
+
+  <!-- levels -->
+  <g stroke="#2563eb" stroke-width="2.5">
+    <line x1="105" y1="195" x2="245" y2="195"/>
+    <line x1="105" y1="135" x2="245" y2="135"/>
+    <line x1="105" y1="35" x2="245" y2="35"/>
+  </g>
+
+  <!-- transition -->
+  <line x1="150" y1="192" x2="150" y2="139" stroke="#d97706" stroke-width="2" marker-end="url(#arr21)"/>
+
+  <!-- nu vs L -->
+  <line x1="430" y1="215" x2="430" y2="20" marker-end="url(#arr21)"/>
+  <line x1="430" y1="215" x2="615" y2="215" marker-end="url(#arr21)"/>
+  <polyline stroke="#2563eb" stroke-width="2.5" stroke-linejoin="round" points="470,65 473.5,79 477,91 484,110.8 487.5,119 498,138.5 505,148.3 512,156.4 526,168.7 540,177.5 554,184 575,191 592.5,195.2 610,198.3"/>
+
+  <g fill="currentColor" stroke="none" font-size="13" font-family="inherit">
+    <text x="70" y="22" font-size="14">E</text>
+    <text x="88" y="219" text-anchor="end" font-size="12">0</text>
+    <text x="265" y="199" font-size="12">n = 1  E₁</text>
+    <text x="265" y="139" font-size="12">n = 2  E₂ = 4E₁</text>
+    <text x="265" y="39" font-size="12">n = 3  E₃ = 9E₁</text>
+    <text x="160" y="168" fill="#b45309">hν</text>
+
+    <text x="442" y="26" font-size="14">ν</text>
+    <text x="612" y="233" text-anchor="end" font-size="14">L</text>
+    <text x="548" y="120">ν ∝ 1/L²</text>
+    <text x="520" y="252" text-anchor="middle" font-size="12">smaller L → higher ν</text>
+  </g>
+</svg>
+<p><em>Left: the levels grow as \(n^2\), and the \(1\to2\) transition needs a photon of frequency \(\nu\). Right: \(\nu\) falls as the box gets wider.</em></p>
+
+<p>Since \(\nu \propto \dfrac{1}{L^2}\), the transition frequency <strong>increases as the box shrinks</strong> (and decreases as \(L\) grows).</p>
+
+<div class="problem">
+
+<p class="problem-tag">Example 1</p>
+
+<p>An electron is confined in a 1D box of width \(L = 100\ \text{nm}\). Find the frequency of the photon needed for the \(n = 1 \to n = 2\) transition. Take \(h = 6.625\times10^{-34}\ \text{J·s}\), \(m_e = 9.1\times10^{-31}\ \text{kg}\), \(c = 3.0\times10^{8}\ \text{m/s}\).</p>
+
+<details class="solution">
+
+<summary>Solution</summary>
+
+<div class="solution-body">
+
+<p><strong>Idea:</strong> \(h\nu = E_2 - E_1\), so \(\nu = \dfrac{(2^2 - 1^2)\,h}{8mL^2}\).</p>
+\[
+\nu = \frac{(4-1)(6.625\times10^{-34})}{8\,(9.1\times10^{-31})\,(100\times10^{-9})^2}
+= \frac{1.9875\times10^{-33}}{7.28\times10^{-44}} \approx 2.73\times10^{10}\ \text{Hz}
+\]
+\[
+\lambda = \frac{c}{\nu} = \frac{3.0\times10^{8}}{2.73\times10^{10}} \approx 1.1\ \text{cm}
+\]
+
+<p class="answer"><strong>Answer:</strong> \(\nu \approx 2.7\times10^{10}\ \text{Hz}\) (about \(27\ \text{GHz}\)), which is in the microwave region. A 100 nm box is too wide to give visible light.</p>
+
+</div>
+
+</details>
+
+</div>
+
+<div class="problem">
+
+<p class="problem-tag">Problem 3</p>
+
+<p>What box width \(L\) makes the \(n = 1 \to n = 2\) transition of an electron absorb green light of wavelength \(500\ \text{nm}\)?</p>
+
+<details class="solution">
+
+<summary>Solution</summary>
+
+<div class="solution-body">
+
+<p><strong>Idea:</strong> Get \(\nu = c/\lambda\), then solve \(\nu = \dfrac{3h}{8mL^2}\) for \(L\).</p>
+\[
+\nu = \frac{c}{\lambda} = \frac{3.0\times10^{8}}{500\times10^{-9}} = 6.0\times10^{14}\ \text{Hz}
+\]
+\[
+L = \sqrt{\frac{3h}{8m\nu}} = \sqrt{\frac{3(6.625\times10^{-34})}{8\,(9.1\times10^{-31})(6.0\times10^{14})}} \approx 6.7\times10^{-10}\ \text{m}
+\]
+
+<p class="answer"><strong>Answer:</strong> \(L \approx 0.67\ \text{nm}\). Visible-light transitions need confinement on the scale of atoms, far smaller than the 100 nm box of Example 1.</p>
+
+</div>
+
+</details>
+
+</div>
+
+<h3>OPTICAL TRANSITIONS IN A 1D QUANTUM WELL</h3>
+
+<p>When an electron of mass \(m_e\) is confined inside a one-dimensional infinite potential well of width \(L\) (such as an idealized quantum well or nanowire), its allowed energy states are quantized and scale quadratically with the principal quantum number \(n\):</p>
+
+\[
+E_n = \frac{n^2 h^2}{8 m_e L^2} = n^2 E_1 \qquad (n = 1, 2, 3, \dots)
+\]
+
+<p>Because the energy spacing grows as \(n^2\), the transition energy required to excite an electron from a lower state \(n_i\) to a higher state \(n_f\) is:</p>
+
+\[
+\Delta E = E_f - E_i = \left(n_f^2 - n_i^2\right) E_1
+\]
+
+<p>By Planck's relation, absorbing or emitting a single photon of frequency \(\nu\) (and free-space wavelength \(\lambda\)) bridges this discrete gap when the photon energy matches \(\Delta E\):</p>
+
+\[
+E_{\text{photon}} = h\nu = \frac{hc}{\lambda} = \Delta E \implies \nu = \frac{E_f - E_i}{h}
+\]
+
+<svg viewBox="0 0 640 245" width="640" height="245" xmlns="http://www.w3.org/2000/svg" style="background:#ffffff; border:1px solid var(--rule, #d6d6d6); border-radius:6px; display:block; max-width:100%; height:auto; margin:1rem 0;">
+  <rect width="640" height="245" fill="#ffffff"/>
+  <defs>
+    <marker id="qw-phot" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#544eca"/>
+    </marker>
+    <marker id="qw-trans" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#8a1c1c"/>
+    </marker>
+  </defs>
+
+  <!-- LEFT PANEL: 1D Potential Well & Photon Absorption (n=1 -> n=2) -->
+  <!-- Infinite Walls Shading -->
+  <rect x="45" y="34" width="45" height="176" fill="#f5f4f0"/>
+  <rect x="280" y="34" width="45" height="176" fill="#f5f4f0"/>
+
+  <!-- Well Boundaries -->
+  <polyline points="90,34 90,210 280,210 280,34" fill="none" stroke="#1b1b1b" stroke-width="2"/>
+
+  <!-- Ground State n = 1 (y = 182) -->
+  <line x1="90" y1="182" x2="280" y2="182" stroke="#6a6a6a" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <path d="M 90 182 Q 185 152 280 182" fill="none" stroke="#544eca" stroke-width="1.5" stroke-opacity="0.65"/>
+
+  <!-- First Excited State n = 2 (y = 78) -->
+  <line x1="90" y1="78" x2="280" y2="78" stroke="#6a6a6a" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <path d="M 90 78 Q 137.5 48 185 78 Q 232.5 108 280 78" fill="none" stroke="#544eca" stroke-width="1.5" stroke-opacity="0.65"/>
+
+  <!-- Incoming Photon Arrow -->
+  <line x1="26" y1="134" x2="148" y2="180" stroke="#544eca" stroke-width="2" marker-end="url(#qw-phot)"/>
+  <foreignObject x="16" y="106" width="68" height="24" style="overflow:visible;">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="color:#544eca; font-size:12px; text-align:center;">
+      <strong>\(h\nu\)</strong>
+    </div>
+  </foreignObject>
+
+  <!-- Electron Marker on n = 1 -->
+  <circle cx="158" cy="182" r="4.5" fill="#8a1c1c"/>
+
+  <!-- Vertical Excitation Arrow (n=1 -> n=2) -->
+  <line x1="185" y1="179" x2="185" y2="83" stroke="#8a1c1c" stroke-width="2.2" marker-end="url(#qw-trans)"/>
+  <foreignObject x="192" y="114" width="84" height="38" style="overflow:visible;">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="color:#8a1c1c; font-size:11.5px; line-height:1.3;">
+      <strong>\(\Delta E\)</strong><br/>\(E_2 - E_1\)
+    </div>
+  </foreignObject>
+
+  <!-- Level & Axis Labels (Left Panel) -->
+  <foreignObject x="96" y="40" width="130" height="22" style="overflow:visible;">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="color:#1b1b1b; font-size:11.5px;">
+      \(n = 2\; (E_2 = 4E_1)\)
+    </div>
+  </foreignObject>
+  <foreignObject x="96" y="185" width="90" height="22" style="overflow:visible;">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="color:#1b1b1b; font-size:11.5px;">
+      \(n = 1\; (E_1)\)
+    </div>
+  </foreignObject>
+  <foreignObject x="80" y="214" width="20" height="20" style="overflow:visible;">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="color:#1b1b1b; font-size:11.5px; text-align:center;">
+      \(0\)
+    </div>
+  </foreignObject>
+  <foreignObject x="135" y="216" width="100" height="22" style="overflow:visible;">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="color:#1b1b1b; font-size:11.5px; text-align:center;">
+      \(L = 100\text{ nm}\)
+    </div>
+  </foreignObject>
+  <foreignObject x="270" y="214" width="20" height="20" style="overflow:visible;">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="color:#1b1b1b; font-size:11.5px; text-align:center;">
+      \(L\)
+    </div>
+  </foreignObject>
+
+  <!-- Vertical Divider -->
+  <line x1="342" y1="26" x2="342" y2="225" stroke="#d6d6d6" stroke-width="1.2"/>
+
+  <!-- RIGHT PANEL: Quadratic Energy Level Ladder (E_n = n^2 E_1) -->
+  <foreignObject x="365" y="14" width="245" height="24" style="overflow:visible;">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="color:#1b1b1b; font-size:12px; text-align:center;">
+      <strong>Quadratic Level Spacing (\(E_n = n^2 E_1\))</strong>
+    </div>
+  </foreignObject>
+
+  <!-- Baseline E = 0 (y = 202) -->
+  <line x1="410" y1="202" x2="515" y2="202" stroke="#6a6a6a" stroke-width="1.1" stroke-dasharray="3,3"/>
+  <foreignObject x="355" y="193" width="50" height="20" style="overflow:visible;">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="color:#6a6a6a; font-size:11px; text-align:right;">
+      \(E = 0\)
+    </div>
+  </foreignObject>
+
+  <!-- n = 1 Level (y = 188) -->
+  <line x1="420" y1="188" x2="505" y2="188" stroke="#1b1b1b" stroke-width="2.2"/>
+  <foreignObject x="512" y="178" width="115" height="22" style="overflow:visible;">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="color:#1b1b1b; font-size:11.5px;">
+      \(n = 1:\; E_1\)
+    </div>
+  </foreignObject>
+
+  <!-- n = 2 Level (y = 146) -->
+  <line x1="420" y1="146" x2="505" y2="146" stroke="#1b1b1b" stroke-width="2.2"/>
+  <foreignObject x="512" y="136" width="115" height="22" style="overflow:visible;">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="color:#1b1b1b; font-size:11.5px;">
+      \(n = 2:\; 4E_1\)
+    </div>
+  </foreignObject>
+
+  <!-- n = 3 Level (y = 76) -->
+  <line x1="420" y1="76" x2="505" y2="76" stroke="#1b1b1b" stroke-width="2.2"/>
+  <foreignObject x="512" y="66" width="115" height="22" style="overflow:visible;">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="color:#1b1b1b; font-size:11.5px;">
+      \(n = 3:\; 9E_1\)
+    </div>
+  </foreignObject>
+
+  <!-- Transition Arrow n=1 -> n=2 on Right Panel -->
+  <line x1="462" y1="186" x2="462" y2="150" stroke="#8a1c1c" stroke-width="2.2" marker-end="url(#qw-trans)"/>
+  <foreignObject x="350" y="156" width="65" height="22" style="overflow:visible;">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="color:#8a1c1c; font-size:11.5px; text-align:right;">
+      \(\Delta E = 3E_1\)
+    </div>
+  </foreignObject>
+</svg>
+
+
+        <hr>
+    </div>
+</body>

@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Photonic Crystals: Features, Dielectric Mirrors & Interference Filters</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        window.MathJax = {
+            options: { enableMenu: false }
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+    <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+    <div id="navigation">
+        <nav class="concept-nav" aria-label="Concept navigation">
+            <a class="nav-btn prev" href="3.html" rel="prev">\(\leftarrow\) Nanoscale Confinement of Electronic Interactions & Co-operative Emissions</a>
+
+            <a class="nav-btn home" href="../index.html">Contents</a>
+
+            <a class="nav-btn next" href="5.html" rel="next">Photonic Crystal Lasers & Photonic Crystal Fibers (PCFs) \(\rightarrow\)</a>
+        </nav>
+    </div>
+    <div id="title">
+        <h2>Photonic Crystals: Features, Dielectric Mirrors & Interference Filters</h2>
+        <hr>
+    </div>
+    <div id="chapter">
+        
+        <h3>PHOTONIC CRYSTALS</h3>
+
+        <p>Just as an atomic crystal is a solid whose constituent atoms, molecules, or ions are arranged in a periodic microscopic lattice (unlike polycrystalline or amorphous solids), a <strong>photonic crystal (PC)</strong> is an engineered nanostructure whose refractive index \(n\) (or dielectric permittivity \(\varepsilon\)) varies periodically on the length scale of the optical wavelength (\(\Lambda \sim \lambda\)). This periodic index modulation controls photon propagation in the same way a periodic atomic potential controls electron waves in a semiconductor.</p>
+
+        <svg viewBox="0 0 640 225" width="640" height="225" xmlns="http://www.w3.org/2000/svg" style="background:#ffffff; border:1px solid var(--rule, #d6d6d6); border-radius:6px; display:block; max-width:100%; height:auto; margin:1rem 0;">
+        <rect width="640" height="225" fill="#ffffff"/>
+
+        <!-- 1D Photonic Crystal (Alternating Dielectric Sheets) -->
+        <g transform="translate(45, 36)">
+            <!-- Layer 1 (Low n) -->
+            <polygon points="0,30 95,12 135,28 40,46" fill="#ffffff" stroke="#1b1b1b" stroke-width="1.3"/>
+            <polygon points="0,30 40,46 40,62 0,46" fill="#ffffff" stroke="#1b1b1b" stroke-width="1.3"/>
+            <polygon points="40,46 135,28 135,44 40,62" fill="#f5f4f0" stroke="#1b1b1b" stroke-width="1.3"/>
+            <!-- Layer 2 (High n - shaded accent tint) -->
+            <polygon points="0,46 40,62 40,78 0,62" fill="#8a1c1c" fill-opacity="0.22" stroke="#1b1b1b" stroke-width="1.3"/>
+            <polygon points="40,62 135,44 135,60 40,78" fill="#8a1c1c" fill-opacity="0.32" stroke="#1b1b1b" stroke-width="1.3"/>
+            <!-- Layer 3 (Low n) -->
+            <polygon points="0,62 40,78 40,94 0,78" fill="#ffffff" stroke="#1b1b1b" stroke-width="1.3"/>
+            <polygon points="40,78 135,60 135,76 40,94" fill="#f5f4f0" stroke="#1b1b1b" stroke-width="1.3"/>
+            <!-- Layer 4 (High n) -->
+            <polygon points="0,78 40,94 40,110 0,94" fill="#8a1c1c" fill-opacity="0.22" stroke="#1b1b1b" stroke-width="1.3"/>
+            <polygon points="40,94 135,76 135,92 40,110" fill="#8a1c1c" fill-opacity="0.32" stroke="#1b1b1b" stroke-width="1.3"/>
+        </g>
+        <foreignObject x="25" y="160" width="175" height="50" style="overflow:visible;">
+            <div xmlns="http://www.w3.org/1999/xhtml" style="color:#1b1b1b; font-size:12px; text-align:center; line-height:1.35;">
+            <strong>1D Photonic Crystal</strong><br/>Alternating thin sheets
+            </div>
+        </foreignObject>
+
+        <!-- 2D Photonic Crystal (Periodic Columns / Cylinders) -->
+        <g transform="translate(250, 36)">
+            <!-- Front face 3 columns -->
+            <rect x="0" y="34" width="22" height="76" fill="#8a1c1c" fill-opacity="0.25" stroke="#1b1b1b" stroke-width="1.3"/>
+            <rect x="22" y="34" width="22" height="76" fill="#ffffff" stroke="#1b1b1b" stroke-width="1.3"/>
+            <rect x="44" y="34" width="22" height="76" fill="#8a1c1c" fill-opacity="0.25" stroke="#1b1b1b" stroke-width="1.3"/>
+            <!-- Side face -->
+            <polygon points="66,34 102,16 102,92 66,110" fill="#f5f4f0" stroke="#1b1b1b" stroke-width="1.3"/>
+            <!-- Top face grid (2x3) -->
+            <polygon points="0,34 18,25 40,25 22,34" fill="#8a1c1c" fill-opacity="0.25" stroke="#1b1b1b" stroke-width="1.2"/>
+            <polygon points="22,34 40,25 62,25 44,34" fill="#ffffff" stroke="#1b1b1b" stroke-width="1.2"/>
+            <polygon points="44,34 62,25 84,25 66,34" fill="#8a1c1c" fill-opacity="0.25" stroke="#1b1b1b" stroke-width="1.2"/>
+            <polygon points="18,25 36,16 58,16 40,25" fill="#ffffff" stroke="#1b1b1b" stroke-width="1.2"/>
+            <polygon points="40,25 58,16 80,16 62,25" fill="#544eca" fill-opacity="0.22" stroke="#1b1b1b" stroke-width="1.2"/>
+            <polygon points="62,25 80,16 102,16 84,25" fill="#ffffff" stroke="#1b1b1b" stroke-width="1.2"/>
+        </g>
+        <foreignObject x="215" y="160" width="180" height="50" style="overflow:visible;">
+            <div xmlns="http://www.w3.org/1999/xhtml" style="color:#1b1b1b; font-size:12px; text-align:center; line-height:1.35;">
+            <strong>2D Photonic Crystal</strong><br/>Periodic rods / hollow cylinders
+            </div>
+        </foreignObject>
+
+        <!-- 3D Photonic Crystal (3D Checkerboard Lattice) -->
+        <g transform="translate(455, 36)">
+            <!-- Front face 3x3 grid -->
+            <rect x="0" y="34" width="22" height="25" fill="#8a1c1c" fill-opacity="0.28" stroke="#1b1b1b" stroke-width="1.2"/>
+            <rect x="22" y="34" width="22" height="25" fill="#ffffff" stroke="#1b1b1b" stroke-width="1.2"/>
+            <rect x="44" y="34" width="22" height="25" fill="#8a1c1c" fill-opacity="0.28" stroke="#1b1b1b" stroke-width="1.2"/>
+
+            <rect x="0" y="59" width="22" height="25" fill="#ffffff" stroke="#1b1b1b" stroke-width="1.2"/>
+            <rect x="22" y="59" width="22" height="25" fill="#544eca" fill-opacity="0.25" stroke="#1b1b1b" stroke-width="1.2"/>
+            <rect x="44" y="59" width="22" height="25" fill="#ffffff" stroke="#1b1b1b" stroke-width="1.2"/>
+
+            <rect x="0" y="84" width="22" height="26" fill="#8a1c1c" fill-opacity="0.28" stroke="#1b1b1b" stroke-width="1.2"/>
+            <rect x="22" y="84" width="22" height="26" fill="#ffffff" stroke="#1b1b1b" stroke-width="1.2"/>
+            <rect x="44" y="84" width="22" height="26" fill="#8a1c1c" fill-opacity="0.28" stroke="#1b1b1b" stroke-width="1.2"/>
+
+            <!-- Top face 2x3 -->
+            <polygon points="0,34 18,25 40,25 22,34" fill="#8a1c1c" fill-opacity="0.28" stroke="#1b1b1b" stroke-width="1.2"/>
+            <polygon points="22,34 40,25 62,25 44,34" fill="#ffffff" stroke="#1b1b1b" stroke-width="1.2"/>
+            <polygon points="44,34 62,25 84,25 66,34" fill="#8a1c1c" fill-opacity="0.28" stroke="#1b1b1b" stroke-width="1.2"/>
+            <polygon points="18,25 36,16 58,16 40,25" fill="#ffffff" stroke="#1b1b1b" stroke-width="1.2"/>
+            <polygon points="40,25 58,16 80,16 62,25" fill="#544eca" fill-opacity="0.25" stroke="#1b1b1b" stroke-width="1.2"/>
+            <polygon points="62,25 80,16 102,16 84,25" fill="#ffffff" stroke="#1b1b1b" stroke-width="1.2"/>
+
+            <!-- Right face 3x2 -->
+            <polygon points="66,34 84,25 84,50 66,59" fill="#8a1c1c" fill-opacity="0.28" stroke="#1b1b1b" stroke-width="1.2"/>
+            <polygon points="84,25 102,16 102,41 84,50" fill="#ffffff" stroke="#1b1b1b" stroke-width="1.2"/>
+            <polygon points="66,59 84,50 84,75 66,84" fill="#ffffff" stroke="#1b1b1b" stroke-width="1.2"/>
+            <polygon points="84,50 102,41 102,66 84,75" fill="#544eca" fill-opacity="0.25" stroke="#1b1b1b" stroke-width="1.2"/>
+            <polygon points="66,84 84,75 84,101 66,110" fill="#8a1c1c" fill-opacity="0.28" stroke="#1b1b1b" stroke-width="1.2"/>
+            <polygon points="84,75 102,66 102,92 84,101" fill="#ffffff" stroke="#1b1b1b" stroke-width="1.2"/>
+        </g>
+        <foreignObject x="425" y="160" width="175" height="50" style="overflow:visible;">
+            <div xmlns="http://www.w3.org/1999/xhtml" style="color:#1b1b1b; font-size:12px; text-align:center; line-height:1.35;">
+            <strong>3D Photonic Crystal</strong><br/>3D periodic dielectric units
+            </div>
+        </foreignObject>
+        </svg>
+
+        <h4>Dimensionality &amp; Key Applications</h4>
+        <ul>
+        <li><strong>1D Photonic Crystals:</strong> Alternating thin dielectric layers (e.g., \(n_1 = 1.5,\; n_2 = 2.0,\; n_1 = 1.5\)) periodic along a single direction.</li>
+        <li><strong>2D Photonic Crystals:</strong> Periodic arrays of dielectric rods or hollow air cylinders in a planar slab, confining light in two dimensions.</li>
+        <li><strong>3D Photonic Crystals:</strong> Three-dimensional periodic lattices of high- and low-index dielectric units capable of creating an omnidirectional photonic band gap.</li>
+        <li><strong>Applications:</strong> Narrowband <strong>optical filters</strong>, high-reflectivity <strong>dielectric mirrors</strong>, low-threshold <strong>lasers</strong> (confining light in defect cavities), <strong>photonic crystal fibers (PCFs)</strong>, <strong>optical sensors</strong>, <strong>microscopy</strong>, polarizers, LEDs, solar cells, catalysis, photonic diodes, and optical transistors.</li>
+        </ul>
+
+        <hr/>
+
+        <h3>1D PHOTONIC CRYSTAL DISPERSION RELATION (BLOCH THEORY)</h3>
+
+        <p>Consider a 1D periodic stack of alternating lossless dielectric layers with thicknesses \(a_1, a_2\), refractive indices \(n_1, n_2\) (often denoted \(n_H, n_L\)), and relative permittivities \(\varepsilon_1, \varepsilon_2\). For non-magnetic dielectrics (\(\mu_r = 1\)), the refractive index is:</p>
+        \[
+        n = \frac{c}{v} = \sqrt{\mu_r \varepsilon_r} = \sqrt{\varepsilon_r}
+        \]
+        <p>The spatial period (lattice constant) of one unit cell is \(a = a_1 + a_2\), so the refractive index satisfies \(n(x) = n(x + a)\).</p>
+
+        <svg viewBox="0 0 640 230" width="640" height="230" xmlns="http://www.w3.org/2000/svg" style="background:#ffffff; border:1px solid var(--rule, #d6d6d6); border-radius:6px; display:block; max-width:100%; height:auto; margin:1rem 0;">
+        <rect width="640" height="230" fill="#ffffff"/>
+        <defs>
+            <marker id="uc-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#1b1b1b"/>
+            </marker>
+        </defs>
+
+        <!-- Repeating Layers -->
+        <!-- Left n2 -->
+        <rect x="65" y="42" width="85" height="125" fill="#ffffff" stroke="#1b1b1b" stroke-width="1.6"/>
+        <!-- Unit Cell: Layer 1 (a1, n1/nH) + Layer 2 (a2, n2/nL) -->
+        <rect x="150" y="42" width="120" height="125" fill="#8a1c1c" fill-opacity="0.16" stroke="#1b1b1b" stroke-width="2"/>
+        <rect x="270" y="42" width="150" height="125" fill="#f5f4f0" stroke="#1b1b1b" stroke-width="2"/>
+        <!-- Right n1 -->
+        <rect x="420" y="42" width="120" height="125" fill="#8a1c1c" fill-opacity="0.16" stroke="#1b1b1b" stroke-width="1.6"/>
+        <!-- Rightmost n2 -->
+        <rect x="540" y="42" width="45" height="125" fill="#ffffff" stroke="#1b1b1b" stroke-width="1.6"/>
+
+        <!-- Thickness Dimensions (a1, a2) -->
+        <line x1="154" y1="28" x2="266" y2="28" stroke="#1b1b1b" stroke-width="1.4" marker-start="url(#uc-arr)" marker-end="url(#uc-arr)"/>
+        <foreignObject x="185" y="6" width="50" height="22" style="overflow:visible;">
+            <div xmlns="http://www.w3.org/1999/xhtml" style="color:#1b1b1b; font-size:12.5px; text-align:center;">
+            \(a_1\)
+            </div>
+        </foreignObject>
+
+        <line x1="274" y1="28" x2="416" y2="28" stroke="#1b1b1b" stroke-width="1.4" marker-start="url(#uc-arr)" marker-end="url(#uc-arr)"/>
+        <foreignObject x="320" y="6" width="50" height="22" style="overflow:visible;">
+            <div xmlns="http://www.w3.org/1999/xhtml" style="color:#1b1b1b; font-size:12.5px; text-align:center;">
+            \(a_2\)
+            </div>
+        </foreignObject>
+
+        <!-- Layer Optical Properties -->
+        <foreignObject x="72" y="85" width="70" height="44" style="overflow:visible;">
+            <div xmlns="http://www.w3.org/1999/xhtml" style="color:#6a6a6a; font-size:12px; text-align:center; line-height:1.35;">
+            \(n_2\; (n_L)\)<br/>\(\varepsilon_2\)
+            </div>
+        </foreignObject>
+        <foreignObject x="165" y="82" width="90" height="48" style="overflow:visible;">
+            <div xmlns="http://www.w3.org/1999/xhtml" style="color:#8a1c1c; font-size:12.5px; text-align:center; line-height:1.35;">
+            <strong>\(n_1\; (n_H)\)</strong><br/>\(\varepsilon_1,\; P_1\)
+            </div>
+        </foreignObject>
+        <foreignObject x="300" y="82" width="90" height="48" style="overflow:visible;">
+            <div xmlns="http://www.w3.org/1999/xhtml" style="color:#544eca; font-size:12.5px; text-align:center; line-height:1.35;">
+            <strong>\(n_2\; (n_L)\)</strong><br/>\(\varepsilon_2,\; P_2\)
+            </div>
+        </foreignObject>
+        <foreignObject x="445" y="85" width="70" height="44" style="overflow:visible;">
+            <div xmlns="http://www.w3.org/1999/xhtml" style="color:#6a6a6a; font-size:12px; text-align:center; line-height:1.35;">
+            \(n_1\; (n_H)\)<br/>\(\varepsilon_1\)
+            </div>
+        </foreignObject>
+
+        <!-- Unit-Cell Period Bracket (a = a1 + a2) -->
+        <line x1="150" y1="172" x2="150" y2="192" stroke="#1b1b1b" stroke-width="1.3"/>
+        <line x1="420" y1="172" x2="420" y2="192" stroke="#1b1b1b" stroke-width="1.3"/>
+        <line x1="154" y1="186" x2="416" y2="186" stroke="#1b1b1b" stroke-width="1.5" marker-start="url(#uc-arr)" marker-end="url(#uc-arr)"/>
+        <foreignObject x="205" y="191" width="160" height="26" style="overflow:visible;">
+            <div xmlns="http://www.w3.org/1999/xhtml" style="color:#1b1b1b; font-size:12.5px; text-align:center;">
+            Period: \(a = a_1 + a_2\)
+            </div>
+        </foreignObject>
+        </svg>
+
+        <h4>Unit-Cell Transfer Matrix \(M\)</h4>
+        <p>Propagating across one complete unit cell (\(n_2 \to n_1\) of thickness \(a_1\), then \(n_1 \to n_2\) of thickness \(a_2\)) gives the unit-cell transfer matrix \(M = D_{21}\, P_1\, D_{12}\, P_2\):</p>
+
+        \[
+        M = \frac{1}{t_{21}} \begin{bmatrix} 1 & r_{21} \\ r_{21} & 1 \end{bmatrix} \begin{bmatrix} e^{-i k_1 a_1} & 0 \\ 0 & e^{i k_1 a_1} \end{bmatrix} \frac{1}{t_{12}} \begin{bmatrix} 1 & r_{12} \\ r_{12} & 1 \end{bmatrix} \begin{bmatrix} e^{-i k_2 a_2} & 0 \\ 0 & e^{i k_2 a_2} \end{bmatrix}
+        \]
+
+        <p>Multiplying each interface matrix with its adjacent phase matrix first:</p>
+        \[
+        M = \begin{bmatrix} \dfrac{e^{-i k_1 a_1}}{t_{21}} & \dfrac{r_{21} e^{i k_1 a_1}}{t_{21}} \\[6pt] \dfrac{r_{21} e^{-i k_1 a_1}}{t_{21}} & \dfrac{e^{i k_1 a_1}}{t_{21}} \end{bmatrix} \begin{bmatrix} \dfrac{e^{-i k_2 a_2}}{t_{12}} & \dfrac{r_{12} e^{i k_2 a_2}}{t_{12}} \\[6pt] \dfrac{r_{12} e^{-i k_2 a_2}}{t_{12}} & \dfrac{e^{i k_2 a_2}}{t_{12}} \end{bmatrix}
+        \]
+
+        <p>Evaluating the product gives \(M = \begin{bmatrix} M_{11} & M_{12} \\ M_{21} & M_{22} \end{bmatrix}\):</p>
+        \[
+        M = \frac{1}{t_{21} t_{12}} \begin{bmatrix} e^{-i(k_1 a_1 + k_2 a_2)} + r_{21} r_{12} e^{i(k_1 a_1 - k_2 a_2)} & r_{12} e^{-i(k_1 a_1 - k_2 a_2)} + r_{21} e^{i(k_1 a_1 + k_2 a_2)} \\[8pt] r_{21} e^{-i(k_1 a_1 + k_2 a_2)} + r_{12} e^{i(k_1 a_1 - k_2 a_2)} & r_{21} r_{12} e^{-i(k_1 a_1 - k_2 a_2)} + e^{i(k_1 a_1 + k_2 a_2)} \end{bmatrix}
+        \]
+
+        <h4>Bloch's Theorem &amp; Eigenvalue Condition</h4>
+        <p>Because \(n(x) = n(x + a)\), <strong>Bloch's theorem</strong> states that the electromagnetic eigenmodes differ across one lattice period \(a\) only by a complex phase factor \(e^{i K a}\), where \(K\) is the <strong>Bloch wavevector</strong>:</p>
+        \[
+        \begin{pmatrix} E^+(x + a) \\ E^-(x + a) \end{pmatrix} = e^{i K a} \begin{pmatrix} E^+(x) \\ E^-(x) \end{pmatrix} \implies \begin{pmatrix} E^+(x) \\ E^-(x) \end{pmatrix} = e^{-i K a} \begin{pmatrix} E^+(x + a) \\ E^-(x + a) \end{pmatrix}
+        \]
+
+        <p>Combining this translational symmetry with the transfer matrix relation \(\begin{pmatrix} E^+(x) \\ E^-(x) \end{pmatrix} = M \begin{pmatrix} E^+(x + a) \\ E^-(x + a) \end{pmatrix}\) turns the problem into a matrix eigenvalue equation with eigenvalue \(\lambda = e^{-i K a}\):</p>
+        \[
+        M \begin{pmatrix} E^+(x + a) \\ E^-(x + a) \end{pmatrix} = e^{-i K a} \begin{pmatrix} E^+(x + a) \\ E^-(x + a) \end{pmatrix}
+        \]
+
+        <p>Setting \(\det(M - \lambda I) = 0\):</p>
+        \[
+        \begin{vmatrix} M_{11} - \lambda & M_{12} \\ M_{21} & M_{22} - \lambda \end{vmatrix} = 0 \implies \lambda^2 - \lambda(M_{11} + M_{22}) + (M_{11} M_{22} - M_{21} M_{12}) = 0
+        \]
+
+        <p>For a lossless periodic medium, \(\det(M) = M_{11} M_{22} - M_{21} M_{12} = 1\), so the characteristic polynomial simplifies to:</p>
+        \[
+        \lambda^2 - \lambda(M_{11} + M_{22}) + 1 = 0
+        \]
+
+        <p>Since the product of roots is \(\lambda_1 \lambda_2 = 1\) and \(\lambda_1 = e^{-i K a}\), the second eigenvalue is \(\lambda_2 = e^{+i K a}\). By Vieta's formula, the sum of eigenvalues equals the trace of \(M\):</p>
+        \[
+        \lambda_1 + \lambda_2 = e^{-i K a} + e^{+i K a} = M_{11} + M_{22} \implies \cos(K a) = \frac{M_{11} + M_{22}}{2} = \frac{\operatorname{Tr}(M)}{2}
+        \]
+
+        <ul>
+        <li><strong>Allowed Propagating Bands:</strong> Real Bloch wavevectors \(K\) exist only when \(\left|\dfrac{\operatorname{Tr}(M)}{2}\right| \le 1\).</li>
+        <li><strong>Photonic Band Gaps (Forbidden Bands):</strong> Whenever \(\left|\dfrac{\operatorname{Tr}(M)}{2}\right| &gt; 1\), \(K\) becomes complex (\(K = \frac{m\pi}{a} + i\kappa\)), so waves decay exponentially inside the crystal and cannot propagate.</li>
+        </ul>
+
+        <h4>Explicit 1D Photonic Band Structure</h4>
+        <p>Substituting \(r_{21} = -r_{12} = \frac{n_L - n_H}{n_L + n_H}\) and \(t_{21} t_{12} = \frac{4 n_H n_L}{(n_H + n_L)^2}\) into \(2\cos(K a) = M_{11} + M_{22}\) yields the explicit dispersion relation:</p>
+        \[
+        2 \cos(K a) = 2 \cos\delta_H \cos\delta_L - \left(\frac{n_H}{n_L} + \frac{n_L}{n_H}\right) \sin\delta_H \sin\delta_L
+        \]
+        <p>where the single-pass optical phase shifts across the high-index (\(n_H, a_1\)) and low-index (\(n_L, a_2\)) layers are:</p>
+        \[
+        \delta_H = k_0 n_H a_1 = k_H a_1, \qquad \delta_L = k_0 n_L a_2 = k_L a_2, \qquad k_0 = \frac{2\pi}{\lambda} = \frac{2\pi\nu}{c} = \frac{\omega}{c}
+        \]
+
+        <svg viewBox="0 0 640 275" width="640" height="275" xmlns="http://www.w3.org/2000/svg" style="background:#ffffff; border:1px solid var(--rule, #d6d6d6); border-radius:6px; display:block; max-width:100%; height:auto; margin:1rem 0;">
+        <rect width="640" height="275" fill="#ffffff"/>
+
+        <!-- LEFT PLOT: omega (vertical) vs cos(Ka) (horizontal) -->
+        <!-- Center axis cos(Ka)=0 at x=150; cos(Ka)=-1 at x=85; cos(Ka)=+1 at x=215 (scale 65px/unit) -->
+        <!-- y-axis: omega=0 at y=230 up to y=32 -->
+        <!-- Forbidden Band 1 (y: 155 down to 132) & Forbidden Band 2 (y: 72 down to 48) -->
+        <rect x="45" y="132" width="215" height="23" fill="#8a1c1c" fill-opacity="0.14"/>
+        <rect x="45" y="48" width="215" height="24" fill="#8a1c1c" fill-opacity="0.14"/>
+
+        <!-- -1 and +1 boundary lines -->
+        <line x1="85" y1="32" x2="85" y2="235" stroke="#6a6a6a" stroke-width="1.2" stroke-dasharray="4,3"/>
+        <line x1="215" y1="32" x2="215" y2="235" stroke="#6a6a6a" stroke-width="1.2" stroke-dasharray="4,3"/>
+        <!-- Central vertical omega-axis -->
+        <line x1="150" y1="235" x2="150" y2="26" stroke="#1b1b1b" stroke-width="1.5"/>
+        <line x1="45" y1="230" x2="260" y2="230" stroke="#1b1b1b" stroke-width="1.3"/>
+
+        <!-- Curve cos(Ka) vs omega -->
+        <path d="M 215 230 C 208 205, 180 185, 145 175 C 110 165, 85 160, 85 155 C 74 148, 74 139, 85 132 C 95 122, 130 112, 165 102 C 195 92, 215 80, 215 72 C 226 64, 226 55, 215 48 C 202 40, 175 34, 155 28" fill="none" stroke="#544eca" stroke-width="2.4"/>
+
+        <!-- Left Plot Labels -->
+        <foreignObject x="135" y="8" width="30" height="20" style="overflow:visible;">
+            <div xmlns="http://www.w3.org/1999/xhtml" style="color:#1b1b1b; font-size:12.5px; text-align:center;">
+            \(\omega\)
+            </div>
+        </foreignObject>
+        <foreignObject x="72" y="236" width="26" height="20" style="overflow:visible;">
+            <div xmlns="http://www.w3.org/1999/xhtml" style="color:#6a6a6a; font-size:11.5px; text-align:center;">
+            \(-1\)
+            </div>
+        </foreignObject>
+        <foreignObject x="204" y="236" width="24" height="20" style="overflow:visible;">
+            <div xmlns="http://www.w3.org/1999/xhtml" style="color:#6a6a6a; font-size:11.5px; text-align:center;">
+            \(+1\)
+            </div>
+        </foreignObject>
+        <foreignObject x="115" y="250" width="75" height="22" style="overflow:visible;">
+            <div xmlns="http://www.w3.org/1999/xhtml" style="color:#544eca; font-size:12px; text-align:center;">
+            \(\cos(Ka)\)
+            </div>
+        </foreignObject>
+        <foreignObject x="172" y="135" width="95" height="22" style="overflow:visible;">
+            <div xmlns="http://www.w3.org/1999/xhtml" style="color:#8a1c1c; font-size:11px;">
+            Forbidden band
+            </div>
+        </foreignObject>
+
+        <!-- RIGHT PLOT: Band Structure omega vs Ka (Reduced Brillouin Zone [0, pi]) -->
+        <!-- Axes: origin (345, 230), Ka = pi at x = 515 -->
+        <rect x="345" y="132" width="170" height="23" fill="#8a1c1c" fill-opacity="0.14"/>
+        <rect x="345" y="48" width="170" height="24" fill="#8a1c1c" fill-opacity="0.14"/>
+
+        <line x1="345" y1="235" x2="345" y2="26" stroke="#1b1b1b" stroke-width="1.5"/>
+        <line x1="340" y1="230" x2="535" y2="230" stroke="#1b1b1b" stroke-width="1.5"/>
+        <line x1="515" y1="230" x2="515" y2="28" stroke="#6a6a6a" stroke-width="1.2" stroke-dasharray="4,3"/>
+
+        <!-- Band 1: (0,0) -> (pi, omega_1) -->
+        <path d="M 345 230 Q 435 170 515 155" fill="none" stroke="#1b1b1b" stroke-width="2.4"/>
+        <!-- Band 2: (pi, omega_2) -> (0, omega_3) -->
+        <path d="M 515 132 Q 435 112 345 72" fill="none" stroke="#1b1b1b" stroke-width="2.4"/>
+        <!-- Band 3: (0, omega_4) -> (pi, top) -->
+        <path d="M 345 48 Q 425 36 515 28" fill="none" stroke="#1b1b1b" stroke-width="2.4"/>
+
+        <!-- Right Plot Labels -->
+        <foreignObject x="320" y="12" width="25" height="20" style="overflow:visible;">
+            <div xmlns="http://www.w3.org/1999/xhtml" style="color:#1b1b1b; font-size:12.5px; text-align:right;">
+            \(\omega\)
+            </div>
+        </foreignObject>
+        <foreignObject x="335" y="236" width="20" height="20" style="overflow:visible;">
+            <div xmlns="http://www.w3.org/1999/xhtml" style="color:#6a6a6a; font-size:11.5px; text-align:center;">
+            \(0\)
+            </div>
+        </foreignObject>
+        <foreignObject x="505" y="236" width="22" height="20" style="overflow:visible;">
+            <div xmlns="http://www.w3.org/1999/xhtml" style="color:#1b1b1b; font-size:12px; text-align:center;">
+            \(\pi\)
+            </div>
+        </foreignObject>
+        <foreignObject x="536" y="220" width="35" height="22" style="overflow:visible;">
+            <div xmlns="http://www.w3.org/1999/xhtml" style="color:#1b1b1b; font-size:12.5px;">
+            \(Ka\)
+            </div>
+        </foreignObject>
+        <foreignObject x="522" y="128" width="110" height="36" style="overflow:visible;">
+            <div xmlns="http://www.w3.org/1999/xhtml" style="color:#8a1c1c; font-size:11.5px; line-height:1.3;">
+            <strong>Photonic Band Gap</strong><br/>(Forbidden band)
+            </div>
+        </foreignObject>
+        <foreignObject x="522" y="45" width="110" height="36" style="overflow:visible;">
+            <div xmlns="http://www.w3.org/1999/xhtml" style="color:#8a1c1c; font-size:11.5px; line-height:1.3;">
+            <strong>2nd Band Gap</strong><br/>(Forbidden band)
+            </div>
+        </foreignObject>
+        </svg>
+
+        <p>The photonic band structure depends directly on the <strong>refractive index contrast</strong> \((n_H, n_L)\) and the <strong>layer thicknesses</strong> \((a_1, a_2)\): higher index contrast widens the forbidden bands.</p>
+
+        <hr/>
+
+        <h3>BRAGG'S REFLECTION / SCATTERING CONDITION</h3>
+
+        <p>Physically, the photonic band gap arises from <strong>Bragg diffraction</strong>—the constructive interference of partial reflections from periodic dielectric planes. When waves reflected from successive layers emerge in phase, destructive interference suppresses forward transmission and produces strong reflection.</p>
+
+        <svg viewBox="0 0 640 220" width="640" height="220" xmlns="http://www.w3.org/2000/svg" style="background:#ffffff; border:1px solid var(--rule, #d6d6d6); border-radius:6px; display:block; max-width:100%; height:auto; margin:1rem 0;">
+        <rect width="640" height="220" fill="#ffffff"/>
+        <defs>
+            <marker id="brg-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#8a1c1c"/>
+            </marker>
+            <marker id="brg-ref" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#544eca"/>
+            </marker>
+        </defs>
+
+        <!-- LEFT: Normal Incidence Multilayer Stack -->
+        <rect x="65" y="75" width="170" height="34" fill="#8a1c1c" fill-opacity="0.14" stroke="#1b1b1b" stroke-width="1.5"/>
+        <rect x="65" y="109" width="170" height="38" fill="#f5f4f0" stroke="#1b1b1b" stroke-width="1.5"/>
+        <rect x="65" y="147" width="170" height="34" fill="#8a1c1c" fill-opacity="0.14" stroke="#1b1b1b" stroke-width="1.5"/>
+
+        <!-- Normal Incident & Reflected Arrows -->
+        <line x1="138" y1="18" x2="138" y2="71" stroke="#8a1c1c" stroke-width="2" marker-end="url(#brg-arr)"/>
+        <line x1="162" y1="73" x2="162" y2="20" stroke="#544eca" stroke-width="2" marker-end="url(#brg-ref)"/>
+        <!-- Right angle symbol -->
+        <polyline points="138,65 148,65 148,75" fill="none" stroke="#1b1b1b" stroke-width="1.2"/>
+
+        <!-- Layer Thickness & Index Labels -->
+        <foreignObject x="35" y="81" width="26" height="22" style="overflow:visible;">
+            <div xmlns="http://www.w3.org/1999/xhtml" style="color:#1b1b1b; font-size:12px; text-align:right;">
+            \(a_1\)
+            </div>
+        </foreignObject>
+        <foreignObject x="35" y="117" width="26" height="22" style="overflow:visible;">
+            <div xmlns="http://www.w3.org/1999/xhtml" style="color:#1b1b1b; font-size:12px; text-align:right;">
+            \(a_2\)
+            </div>
+        </foreignObject>
+        <foreignObject x="242" y="81" width="30" height="22" style="overflow:visible;">
+            <div xmlns="http://www.w3.org/1999/xhtml" style="color:#8a1c1c; font-size:12px;">
+            \(n_1\)
+            </div>
+        </foreignObject>
+        <foreignObject x="242" y="117" width="30" height="22" style="overflow:visible;">
+            <div xmlns="http://www.w3.org/1999/xhtml" style="color:#544eca; font-size:12px;">
+            \(n_2\)
+            </div>
+        </foreignObject>
+        <foreignObject x="45" y="188" width="215" height="24" style="overflow:visible;">
+            <div xmlns="http://www.w3.org/1999/xhtml" style="color:#1b1b1b; font-size:12px; text-align:center;">
+            <strong>Normal:</strong> \(2(n_1 a_1 + n_2 a_2) = m\lambda\)
+            </div>
+        </foreignObject>
+
+        <!-- RIGHT: Oblique Bragg Diffraction -->
+        <line x1="350" y1="95" x2="590" y2="95" stroke="#1b1b1b" stroke-width="1.8"/>
+        <line x1="350" y1="145" x2="590" y2="145" stroke="#1b1b1b" stroke-width="1.8"/>
+
+        <!-- Spacing d -->
+        <line x1="365" y1="95" x2="365" y2="145" stroke="#6a6a6a" stroke-width="1.3" stroke-dasharray="3,2"/>
+        <foreignObject x="342" y="110" width="20" height="22" style="overflow:visible;">
+            <div xmlns="http://www.w3.org/1999/xhtml" style="color:#1b1b1b; font-size:12.5px; text-align:right;">
+            \(d\)
+            </div>
+        </foreignObject>
+
+        <!-- Ray 1 (upper plane at x=450, y=95) -->
+        <line x1="380" y1="38" x2="448" y2="93" stroke="#8a1c1c" stroke-width="1.9" marker-end="url(#brg-arr)"/>
+        <line x1="450" y1="95" x2="518" y2="40" stroke="#544eca" stroke-width="1.9" marker-end="url(#brg-ref)"/>
+
+        <!-- Ray 2 (lower plane at x=485, y=145) -->
+        <line x1="370" y1="53" x2="483" y2="143" stroke="#8a1c1c" stroke-width="1.9" marker-end="url(#brg-arr)"/>
+        <line x1="485" y1="145" x2="585" y2="65" stroke="#544eca" stroke-width="1.9" marker-end="url(#brg-ref)"/>
+
+        <!-- Path difference perpendiculars from (450, 95) -->
+        <line x1="450" y1="95" x2="426" y2="98" stroke="#6a6a6a" stroke-width="1.2" stroke-dasharray="3,2"/>
+        <line x1="450" y1="95" x2="512" y2="123" stroke="#6a6a6a" stroke-width="1.2" stroke-dasharray="3,2"/>
+
+        <!-- Glancing angle theta -->
+        <foreignObject x="405" y="75" width="24" height="20" style="overflow:visible;">
+            <div xmlns="http://www.w3.org/1999/xhtml" style="color:#1b1b1b; font-size:12px;">
+            \(\theta\)
+            </div>
+        </foreignObject>
+        <foreignObject x="375" y="188" width="205" height="24" style="overflow:visible;">
+            <div xmlns="http://www.w3.org/1999/xhtml" style="color:#1b1b1b; font-size:12px; text-align:center;">
+            <strong>Oblique:</strong> \(2 d \sin\theta = m\lambda\)
+            </div>
+        </foreignObject>
+        </svg>
+
+        <ul>
+        <li><strong>Oblique Incidence (Glancing Angle \(\theta\)):</strong> The extra path traveled by the lower ray is \(2 d \sin\theta\), giving the standard Bragg diffraction law:
+        \[
+        2 d \sin\theta = m \lambda \qquad (m = 1, 2, 3, \dots)
+        \]
+        </li>
+        <li><strong>Normal Incidence (\(\theta = 90^\circ\)):</strong> Geometrically \(2d = m\lambda\). Incorporating the refractive indices \(n_1, n_2\) and thicknesses \(a_1, a_2\) of one unit cell, constructive interference (maximum reflection) requires the round-trip <strong>optical path length</strong> to equal an integer multiple of the free-space wavelength \(\lambda\):
+        \[
+        2(n_1 a_1 + n_2 a_2) = m \lambda
+        \]
+        </li>
+        </ul>
+
+        <div class="problem">
+        <p class="problem-tag">Example 3</p>
+        <p>A 1D photonic crystal (dielectric Bragg mirror) is designed for normal-incidence reflection at a target wavelength \(\lambda_0 = 600\text{ nm}\) using alternating quarter-wave layers of \(\text{TiO}_2\) (\(n_H = 2.40\)) and \(\text{SiO}_2\) (\(n_L = 1.50\)). Find the required layer thicknesses \(a_1, a_2\) and evaluate \(\cos(K a)\) at \(\lambda_0 = 600\text{ nm}\) to verify that \(\lambda_0\) lies inside a photonic band gap.</p>
+
+        <details class="solution">
+        <summary>Solution</summary>
+        <div class="solution-body">
+        <p><strong>Idea:</strong> For a quarter-wave stack, each layer has optical thickness \(n_i a_i = \frac{\lambda_0}{4}\) so that the total round-trip optical path is \(2(n_H a_1 + n_L a_2) = \lambda_0\) and the single-pass phase shifts are \(\delta_H = \delta_L = \frac{\pi}{2}\).</p>
+
+        <p><strong>1. Layer thicknesses:</strong></p>
+        \[
+        a_1 = \frac{\lambda_0}{4 n_H} = \frac{600\text{ nm}}{4 \times 2.40} = 62.5\text{ nm}, \qquad a_2 = \frac{\lambda_0}{4 n_L} = \frac{600\text{ nm}}{4 \times 1.50} = 100.0\text{ nm}
+        \]
+
+        <p><strong>2. Evaluating \(\cos(K a)\) at \(\lambda_0 = 600\text{ nm}\) (\(\delta_H = \delta_L = \frac{\pi}{2}\)):</strong></p>
+        \[
+        \cos(K a) = \cos\left(\frac{\pi}{2}\right)\cos\left(\frac{\pi}{2}\right) - \frac{1}{2}\left(\frac{n_H}{n_L} + \frac{n_L}{n_H}\right)\sin\left(\frac{\pi}{2}\right)\sin\left(\frac{\pi}{2}\right)
+        \]
+        \[
+        \cos(K a) = 0 - \frac{1}{2}\left(\frac{2.40}{1.50} + \frac{1.50}{2.40}\right)(1)(1) = -\frac{1}{2}(1.600 + 0.625) = -1.1125
+        \]
+
+        <p class="answer"><strong>Answer:</strong> \(a_1 = 62.5\text{ nm}\), \(a_2 = 100.0\text{ nm}\), and \(\cos(K a) = -1.1125\). Because \(|\cos(K a)| = 1.1125 &gt; 1\), no real Bloch wavevector \(K\) exists and \(\lambda_0 = 600\text{ nm}\) sits at the center of the first photonic band gap.</p>
+        </div>
+        </details>
+        </div>
+
+        
+
+        <hr>
+    </div>
+</body>

@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Non-Adiabatic Nano Fabrications: Near Field Optical CVD</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        window.MathJax = {
+            options: { enableMenu: false }
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+    <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+    <div id="navigation">
+        <nav class="concept-nav" aria-label="Concept navigation">
+            <a class="nav-btn prev" href="11.html" rel="prev">\(\leftarrow\) Nano Photonics Fabrication</a>
+
+            <a class="nav-btn home" href="../index.html">Contents</a>
+
+            <a class="nav-btn next" href="13.html" rel="next">Near Field Photolithography \(\rightarrow\)</a>
+        </nav>
+    </div>
+    <div id="title">
+        <h2>Non-Adiabatic Nano Fabrications: Near Field Optical CVD</h2>
+        <hr>
+    </div>
+    <div id="chapter">
+        <h3>CHEMICAL VAPOUR DEPOSITION (CVD)</h3>
+
+<p><strong>Chemical Vapour Deposition (CVD)</strong> is a bottom-up thin-film fabrication technique in which volatile gas-phase precursors react and decompose on or near a heated substrate surface to deposit a solid, uniform thin film, while volatile reaction by-products are swept out of the chamber.</p>
+
+<ul>
+<li><strong>Mechanism:</strong> Precursor gases enter a controlled reaction chamber, adsorb onto the wafer surface, undergo chemical reactions (typically thermally activated), and nucleate a solid thin film.</li>
+<li><strong>Example Reaction (Silicon Dioxide Deposition):</strong> Silane gas reacts with oxygen to form a solid \(\text{SiO}_2\) dielectric layer and hydrogen gas by-product:
+\[
+\text{SiH}_4(g) + \text{O}_2(g) \longrightarrow \text{SiO}_2(s) + 2\text{H}_2(g)
+\]
+</li>
+</ul>
+
+<svg viewBox="0 0 640 235" width="640" height="235" xmlns="http://www.w3.org/2000/svg" style="background:#ffffff; border:1px solid var(--rule, #d6d6d6); border-radius:6px; display:block; max-width:100%; height:auto; margin:1rem 0;">
+  <rect width="640" height="235" fill="#ffffff"/>
+  <defs>
+    <marker id="cvd-in" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#544eca"/>
+    </marker>
+    <marker id="cvd-out" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#6a6a6a"/>
+    </marker>
+  </defs>
+
+  <!-- Reaction Chamber Walls with Inlet/Outlet Ports -->
+  <polyline points="25,95 175,95 175,42 465,42 465,95 615,95" fill="none" stroke="#1b1b1b" stroke-width="2"/>
+  <polyline points="25,135 175,135 175,188 465,188 465,135 615,135" fill="none" stroke="#1b1b1b" stroke-width="2"/>
+
+  <!-- Gas Inlet Arrow & Label -->
+  <line x1="35" y1="115" x2="162" y2="115" stroke="#544eca" stroke-width="2.2" marker-end="url(#cvd-in)"/>
+  <foreignObject x="15" y="50" width="155" height="40" style="overflow:visible;">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="color:#544eca; font-size:12px; text-align:center; line-height:1.3;">
+      <strong>Gas Inlet</strong><br/>\(\text{SiH}_4 + \text{O}_2\)
+    </div>
+  </foreignObject>
+
+  <!-- Gas Outlet Arrow & Label -->
+  <line x1="478" y1="115" x2="605" y2="115" stroke="#6a6a6a" stroke-width="2.2" marker-end="url(#cvd-out)"/>
+  <foreignObject x="470" y="50" width="155" height="40" style="overflow:visible;">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="color:#6a6a6a; font-size:12px; text-align:center; line-height:1.3;">
+      <strong>Gas Outlet</strong><br/>\(\text{H}_2\) &amp; exhaust
+    </div>
+  </foreignObject>
+
+  <!-- Chamber Title -->
+  <foreignObject x="220" y="48" width="200" height="24" style="overflow:visible;">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="color:#1b1b1b; font-size:12.5px; text-align:center;">
+      <strong>Reaction Chamber</strong>
+    </div>
+  </foreignObject>
+
+  <!-- Susceptor / Stage -->
+  <rect x="245" y="154" width="150" height="20" fill="#f5f4f0" stroke="#1b1b1b" stroke-width="1.4"/>
+  <!-- Substrate / Wafer -->
+  <rect x="255" y="140" width="130" height="14" fill="#ffffff" stroke="#1b1b1b" stroke-width="1.5"/>
+  <!-- Deposited Thin Film -->
+  <rect x="255" y="132" width="130" height="8" fill="#8a1c1c" fill-opacity="0.32" stroke="#8a1c1c" stroke-width="1.3"/>
+
+  <!-- Wafer & Thin Film Callout -->
+  <foreignObject x="215" y="88" width="210" height="40" style="overflow:visible;">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="color:#8a1c1c; font-size:12px; text-align:center; line-height:1.3;">
+      <strong>Deposited Thin Film (\(\text{SiO}_2\))</strong><br/><span style="color:#1b1b1b; font-size:11.5px;">Wafer / Substrate</span>
+    </div>
+  </foreignObject>
+</svg>
+
+<hr/>
+
+<h3>NEAR-FIELD OPTICAL CVD (NFCVD)</h3>
+
+<p>Conventional thermal or laser-assisted CVD is limited either by high substrate temperatures or by the optical diffraction limit (\(\sim \lambda/2\)). <strong>Near-Field Optical CVD (NFCVD)</strong> overcomes both barriers by using non-propagating optical near fields to drive localized photochemical deposition at the nanometer scale.</p>
+
+<ul>
+<li><strong>Evanescent Optical Field:</strong> Light is confined at a sub-wavelength aperture, sharp fiber tip, or total-internal-reflection interface in the form of an <strong>evanescent field</strong> whose intensity decays exponentially with distance \(z\) from the surface (\(I(z) = I_0 e^{-z/d_p}\)).</li>
+<li><strong>Nanoscale Spatial Localization:</strong> Because the optical field is tightly localized within a few tens of nanometers near the substrate, precursor molecules photodissociate <em>only</em> inside that tiny reaction volume—depositing nanostructures with sub-diffraction resolution without heating the bulk substrate.</li>
+</ul>
+
+<svg viewBox="0 0 640 250" width="640" height="250" xmlns="http://www.w3.org/2000/svg" style="background:#ffffff; border:1px solid var(--rule, #d6d6d6); border-radius:6px; display:block; max-width:100%; height:auto; margin:1rem 0;">
+  <rect width="640" height="250" fill="#ffffff"/>
+  <defs>
+    <marker id="nf-opt" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#544eca"/>
+    </marker>
+  </defs>
+
+  <!-- LEFT: NFCVD Near-Field Tip & Substrate Schematic -->
+  <!-- Substrate -->
+  <rect x="40" y="185" width="310" height="24" fill="#f5f4f0" stroke="#1b1b1b" stroke-width="1.6"/>
+  <foreignObject x="120" y="189" width="150" height="22" style="overflow:visible;">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="color:#1b1b1b; font-size:12px; text-align:center;">
+      <strong>Substrate</strong>
+    </div>
+  </foreignObject>
+
+  <!-- Tapered Near-Field Optical Fiber Probe -->
+  <polygon points="168,22 222,22 199,146 191,146" fill="#544eca" fill-opacity="0.14" stroke="#544eca" stroke-width="1.6"/>
+  <line x1="195" y1="36" x2="195" y2="124" stroke="#544eca" stroke-width="2" marker-end="url(#nf-opt)"/>
+  <foreignObject x="35" y="42" width="132" height="40" style="overflow:visible;">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="color:#544eca; font-size:12px; text-align:right; line-height:1.3;">
+      <strong>Optical Tip</strong><br/>Guided light (\(\lambda\))
+    </div>
+  </foreignObject>
+
+  <!-- Localized Evanescent Field Hotspot -->
+  <ellipse cx="195" cy="158" rx="30" ry="18" fill="#8a1c1c" fill-opacity="0.14" stroke="#8a1c1c" stroke-width="1.3" stroke-dasharray="3,2"/>
+  <ellipse cx="195" cy="155" rx="16" ry="10" fill="#8a1c1c" fill-opacity="0.28" stroke="#8a1c1c" stroke-width="1.2"/>
+  <foreignObject x="228" y="114" width="145" height="42" style="overflow:visible;">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="color:#8a1c1c; font-size:12px; line-height:1.3;">
+      <strong>Evanescent Field</strong><br/><span style="color:#1b1b1b; font-size:11px;">Localized reaction zone</span>
+    </div>
+  </foreignObject>
+
+  <!-- Localized Nanodeposit on Substrate -->
+  <path d="M 176 185 Q 195 171 214 185 Z" fill="#8a1c1c"/>
+  <foreignObject x="80" y="214" width="230" height="24" style="overflow:visible;">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="color:#8a1c1c; font-size:11.5px; text-align:center;">
+      Localized thin-film nanodeposit
+    </div>
+  </foreignObject>
+
+  <!-- RIGHT: Evanescent Intensity Decay Plot I(z) vs z -->
+  <line x1="425" y1="190" x2="425" y2="36" stroke="#1b1b1b" stroke-width="1.5"/>
+  <line x1="420" y1="185" x2="608" y2="185" stroke="#1b1b1b" stroke-width="1.5"/>
+
+  <!-- 1/e Penetration Depth Guide Lines -->
+  <line x1="425" y1="136" x2="468" y2="136" stroke="#6a6a6a" stroke-width="1.2" stroke-dasharray="3,3"/>
+  <line x1="468" y1="136" x2="468" y2="185" stroke="#6a6a6a" stroke-width="1.2" stroke-dasharray="3,3"/>
+
+  <!-- Exponential Decay Curve I(z) = I0 * exp(-z/dp) -->
+  <polyline points="425,52 435.8,79.9 446.5,102.3 457.3,120.2 468.0,136.0 489.5,154.6 511.0,166.5 532.5,173.8 554.0,178.2 575.5,180.9 597.0,182.5" fill="none" stroke="#8a1c1c" stroke-width="2.4"/>
+  <circle cx="468" cy="136" r="3.2" fill="#8a1c1c"/>
+
+  <!-- Plot Labels -->
+  <foreignObject x="385" y="18" width="42" height="22" style="overflow:visible;">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="color:#1b1b1b; font-size:12px; text-align:right;">
+      <strong>\(I(z)\)</strong>
+    </div>
+  </foreignObject>
+  <foreignObject x="394" y="43" width="26" height="20" style="overflow:visible;">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="color:#1b1b1b; font-size:11.5px; text-align:right;">
+      \(I_0\)
+    </div>
+  </foreignObject>
+  <foreignObject x="386" y="127" width="34" height="20" style="overflow:visible;">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="color:#6a6a6a; font-size:11px; text-align:right;">
+      \(I_0/e\)
+    </div>
+  </foreignObject>
+  <foreignObject x="456" y="190" width="24" height="20" style="overflow:visible;">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="color:#8a1c1c; font-size:11.5px; text-align:center;">
+      \(d_p\)
+    </div>
+  </foreignObject>
+  <foreignObject x="598" y="190" width="22" height="20" style="overflow:visible;">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="color:#1b1b1b; font-size:12px;">
+      \(z\)
+    </div>
+  </foreignObject>
+  <foreignObject x="476" y="64" width="140" height="42" style="overflow:visible;">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="color:#1b1b1b; font-size:11.5px; line-height:1.35;">
+      \(I(z) = I_0 e^{-z/d_p}\)<br/><span style="color:#6a6a6a; font-size:11px;">Decays within nm</span>
+    </div>
+  </foreignObject>
+</svg>
+
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Conventional Thermal CVD</th>
+<th>Near-Field Optical CVD (NFCVD)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Energy Source</strong></td>
+<td>Global thermal heating of chamber/wafer</td>
+<td>Localized optical evanescent field</td>
+</tr>
+<tr>
+<td><strong>Spatial Resolution</strong></td>
+<td>Blanket deposition (or lithography-limited)</td>
+<td>Sub-wavelength nanoscale localization (\(&lt; 100\text{ nm}\))</td>
+</tr>
+<tr>
+<td><strong>Thermal Budget</strong></td>
+<td>High substrate temperature required</td>
+<td>Room-temperature / low-thermal-budget deposition</td>
+</tr>
+</tbody>
+</table>
+
+<div class="problem">
+<p class="problem-tag">Example 6</p>
+<p>In a Near-Field Optical CVD setup, a UV laser (\(\lambda_0 = 325\text{ nm}\)) undergoes total internal reflection inside a fused-silica optical element (\(n_1 = 1.48\)) at an incidence angle \(\theta = 60^\circ\) adjacent to a gas-phase precursor ambient (\(n_2 = 1.00\)).<br/>
+(a) Calculate the evanescent intensity penetration depth \(d_p = \dfrac{\lambda_0}{4\pi \sqrt{n_1^2 \sin^2\theta - n_2^2}}\).<br/>
+(b) Determine the relative optical intensity \(I(z)/I_0 = e^{-z/d_p}\) at a distance \(z = 15\text{ nm}\) above the surface compared to \(z = 150\text{ nm}\) into the gas phase.</p>
+
+<details class="solution">
+<summary>Solution</summary>
+<div class="solution-body">
+<p><strong>Idea:</strong> Because optical intensity is proportional to \(|E|^2\), the intensity decay length \(d_p\) is half the field decay length, given by \(d_p = \dfrac{\lambda_0}{4\pi \sqrt{n_1^2 \sin^2\theta - n_2^2}}\).</p>
+
+<p><strong>(a) Evanescent intensity penetration depth \(d_p\):</strong></p>
+\[
+n_1 \sin\theta = 1.48 \sin(60^\circ) = 1.48 \times \frac{\sqrt{3}}{2} \approx 1.2817
+\]
+\[
+\sqrt{n_1^2 \sin^2\theta - n_2^2} = \sqrt{(1.2817)^2 - (1.00)^2} = \sqrt{1.6428 - 1.00} \approx 0.8017
+\]
+\[
+d_p = \frac{325\text{ nm}}{4\pi (0.8017)} \approx 32.3\text{ nm}
+\]
+
+<p><strong>(b) Relative intensity at \(z = 15\text{ nm}\) vs. \(z = 150\text{ nm}\):</strong></p>
+\[
+\frac{I(15\text{ nm})}{I_0} = e^{-15 / 32.3} = e^{-0.464} \approx 0.629 \quad (62.9\%)
+\]
+\[
+\frac{I(150\text{ nm})}{I_0} = e^{-150 / 32.3} = e^{-4.644} \approx 0.0096 \quad (0.96\%)
+\]
+
+<p class="answer"><strong>Answer:</strong> The evanescent intensity penetration depth is \(d_p \approx 32.3\text{ nm}\). Within \(15\text{ nm}\) of the surface, \(62.9\%\) of the surface intensity remains to drive precursor dissociation, whereas just \(150\text{ nm}\) away the intensity drops below \(1\%\), confining film growth strictly to the nanoscale near-field zone.</p>
+</div>
+</details>
+</div>
+
+        <hr>
+    </div>
+</body>

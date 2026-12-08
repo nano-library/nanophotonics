@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Problem Sheet 2</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        window.MathJax = {
+            options: { enableMenu: false }
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+    <link rel="stylesheet" href="../style.css"/>
+</head>
+<body>
+    <div id="navigation">
+        <nav class="concept-nav" aria-label="Concept navigation">
+            <a class="nav-btn home" href="../index.html">Contents</a>
+        </nav>
+    </div>
+    <div id="title">
+        <h2>Problem Sheet 2</h2>
+        <hr>
+    </div>
+    <div id="chapter">
+        <div class="problem">
+    <p class="problem-tag">Problem 1</p>
+    <p>What is plasmonics? Explain the role of collective conduction-electron response to an electromagnetic field.</p>
+
+    <details class="solution">
+        <summary>Solution</summary>
+        <div class="solution-body">
+
+            <style>
+                .kr{display:block;width:100%;height:auto;margin:1rem 0}
+                .kr text{fill:var(--text);font:14px serif}
+                .kr .ln{stroke:var(--text);stroke-width:1.5;fill:none}
+                .kr .ac{stroke:var(--accent);stroke-width:2.5;fill:none}
+                .kr .lk{stroke:var(--link);stroke-width:2;fill:none}
+                .kr .da{stroke:var(--muted);stroke-width:1;stroke-dasharray:5 4;fill:none}
+            </style>
+
+            <h3>1. Plasmonics</h3>
+            <p>Plasmonics is the study and use of the interaction between electromagnetic fields and the collective oscillations of free electrons, mainly in metals and heavily doped semiconductors. It allows light to be confined and enhanced at scales below the diffraction limit.</p>
+
+            <h3>2. Collective electron response</h3>
+            <p>An applied field displaces the conduction electrons together relative to the fixed positive ions. The separated charges produce a restoring force, so the electron gas can oscillate. The quantum of this oscillation is the <strong>plasmon</strong>.</p>
+
+            <svg class="kr" viewBox="0 0 500 220" role="img" aria-label="Displacement of the electron cloud relative to the ion background">
+                <defs><marker id="kr-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--text)"/></marker></defs>
+                <path class="ac" marker-end="url(#kr-a)" d="M190 25H310"/><text x="318" y="30">E</text>
+                <rect x="120" y="55" width="240" height="100" style="fill:var(--muted);fill-opacity:.2;stroke:var(--text)"/>
+                <rect x="90" y="55" width="240" height="100" style="fill:var(--link);fill-opacity:.2;stroke:var(--link);stroke-dasharray:5 4"/>
+                <text x="99" y="80">−</text><text x="99" y="108">−</text><text x="99" y="136">−</text>
+                <text x="340" y="80">+</text><text x="340" y="108">+</text><text x="340" y="136">+</text>
+                <text x="165" y="110">electrons + ion cores</text>
+                <path class="ln" marker-end="url(#kr-a)" d="M120 175H90"/><text x="130" y="180">displacement x</text>
+                <path class="lk" marker-end="url(#kr-a)" d="M310 175H230"/><text x="320" y="180">restoring field</text>
+                <text x="130" y="210">Electrons shift opposite to the applied field</text>
+            </svg>
+
+            <h3>3. Drude description</h3>
+            <p>For an electron of effective mass \(m^*\) with damping rate \(\gamma\), in a field \(E = E_0 e^{-i\omega t}\):</p>
+            \[
+            m^* \ddot{x} + m^* \gamma \dot{x} = -eE
+            \]
+            <p>The resulting polarisation \(P = -n e x\) gives the dielectric function</p>
+            \[
+            \varepsilon(\omega) = 1 - \frac{\omega_p^2}{\omega^2 + i\gamma\omega}, \qquad \omega_p = \sqrt{\frac{n e^2}{\varepsilon_0 m^*}}
+            \]
+            <p>where \(n\) is the electron density and \(\omega_p\) the plasma frequency. Real metals also have bound-electron (interband) contributions.</p>
+
+            <h3>4. Consequences</h3>
+            <ul>
+                <li><strong>Below \(\omega_p\):</strong> \(\mathrm{Re}\,\varepsilon < 0\), so light is largely reflected and decays inside the metal.</li>
+                <li><strong>Above \(\omega_p\):</strong> the ideal metal becomes transparent.</li>
+                <li><strong>At a flat interface:</strong> surface plasmon polaritons exist when \(\mathrm{Re}\,\varepsilon_m < -\varepsilon_d\).</li>
+                <li><strong>In a small sphere:</strong> localised surface plasmon resonance occurs near \(\mathrm{Re}\,\varepsilon_m = -2\varepsilon_d\).</li>
+            </ul>
+
+            <h3>5. Applications</h3>
+            <p>Biosensing, surface-enhanced Raman spectroscopy, photocatalysis, near-field microscopy, photothermal therapy and nanophotonic circuits.</p>
+
+        </div>
+    </details>
+</div>
+
+<div class="problem">
+    <p class="problem-tag">Problem 2</p>
+    <p>Distinguish volume (bulk) plasma oscillations from surface plasmon oscillations.</p>
+
+    <details class="solution">
+        <summary>Solution</summary>
+        <div class="solution-body">
+
+            <h3>1. Pictures</h3>
+            <p><strong>Volume plasmons</strong> are longitudinal oscillations of electron density throughout the bulk of a metal. <strong>Surface plasmons</strong> are oscillations of surface charge bound to a metal–dielectric interface, with fields decaying on both sides.</p>
+
+            <svg class="kr" viewBox="0 0 500 220" role="img" aria-label="Charge distribution in volume and surface plasma oscillations">
+                <rect x="30" y="40" width="200" height="130" style="fill:var(--muted);fill-opacity:.2;stroke:var(--text)"/>
+                <g style="fill:var(--link);fill-opacity:.3"><rect x="45" y="40" width="30" height="130"/><rect x="115" y="40" width="30" height="130"/><rect x="185" y="40" width="30" height="130"/></g>
+                <text x="55" y="110">−</text><text x="90" y="110">+</text><text x="125" y="110">−</text><text x="160" y="110">+</text><text x="195" y="110">−</text>
+                <path class="ln" marker-end="url(#kr-a)" d="M90 25H170"/><text x="178" y="30">k</text>
+                <text x="65" y="205">Volume plasmon</text>
+
+                <rect x="270" y="105" width="200" height="65" style="fill:var(--muted);fill-opacity:.2"/>
+                <path class="ln" d="M270 105H470"/>
+                <text x="285" y="119">+ +</text><text x="335" y="119">− −</text><text x="385" y="119">+ +</text><text x="435" y="119">− −</text>
+                <path class="ac" d="M295 100C300 60 340 60 345 100M395 100C390 60 350 60 345 100M395 100C400 60 440 60 445 100"/>
+                <path class="ac" d="M295 125C305 150 335 150 345 125M395 125C385 150 355 150 345 125M395 125C405 150 435 150 445 125"/>
+                <text x="280" y="55">Dielectric</text><text x="280" y="163">Metal</text>
+                <text x="310" y="205">Surface plasmon</text>
+            </svg>
+
+            <h3>2. Frequencies (lossless Drude metal)</h3>
+            <p>Volume plasmons occur where \(\varepsilon(\omega) = 0\):</p>
+            \[
+            \omega = \omega_p = \sqrt{\frac{n e^2}{\varepsilon_0 m^*}}
+            \]
+            <p>The non-retarded surface plasmon occurs where \(\varepsilon(\omega) = -\varepsilon_d\):</p>
+            \[
+            \omega_{sp} = \frac{\omega_p}{\sqrt{1 + \varepsilon_d}}
+            \]
+            <p>For a metal–vacuum interface, \(\omega_{sp} = \omega_p/\sqrt{2}\). For aluminium, \(\hbar\omega_p \approx 15\) eV and \(\hbar\omega_{sp} \approx 10.6\) eV.</p>
+
+            <h3>3. Comparison</h3>
+            <table>
+                <tr><th>Property</th><th>Volume plasmon</th><th>Surface plasmon</th></tr>
+                <tr><td>Location</td><td>Throughout the bulk</td><td>At the interface</td></tr>
+                <tr><td>Character</td><td>Longitudinal</td><td>Mixed longitudinal and transverse (TM)</td></tr>
+                <tr><td>Condition</td><td>\(\varepsilon_m = 0\)</td><td>\(\mathrm{Re}\,\varepsilon_m < -\varepsilon_d\) (SPP)</td></tr>
+                <tr><td>Frequency</td><td>About \(\omega_p\)</td><td>Up to \(\omega_{sp}\)</td></tr>
+                <tr><td>Dispersion</td><td>Weak, \(\omega^2 \approx \omega_p^2 + \tfrac{3}{5} v_F^2 k^2\)</td><td>Strong, approaching \(\omega_{sp}\) at large \(k\)</td></tr>
+                <tr><td>Optical excitation</td><td>Not by transverse light at normal incidence in bulk</td><td>By light with extra momentum (prism, grating)</td></tr>
+                <tr><td>Probe</td><td>Electron energy loss spectroscopy</td><td>SPR, EELS, NSOM</td></tr>
+            </table>
+
+        </div>
+    </details>
+</div>
+
+<div class="problem">
+    <p class="problem-tag">Problem 3</p>
+    <p>In the simple lossless Drude model, what does negative permittivity imply for a bulk plane electromagnetic wave?</p>
+
+    <details class="solution">
+        <summary>Solution</summary>
+        <div class="solution-body">
+
+            <h3>1. Wave vector</h3>
+            <p>For a lossless Drude metal:</p>
+            \[
+            \varepsilon(\omega) = 1 - \frac{\omega_p^2}{\omega^2} < 0 \quad \text{for } \omega < \omega_p
+            \]
+            <p>The dispersion relation \(k^2 = \varepsilon\,\omega^2/c^2\) then makes \(k\) purely imaginary:</p>
+            \[
+            k = i\kappa, \qquad \kappa = \frac{\sqrt{\omega_p^2 - \omega^2}}{c}
+            \]
+
+            <h3>2. Field behaviour</h3>
+            <p>For a wave entering a semi-infinite metal at \(z = 0\):</p>
+            \[
+            E(z,t) = E_0\, e^{-\kappa z} e^{-i\omega t}
+            \]
+            <p>There is no propagating bulk wave. The field oscillates in time and decays with depth, with no spatial oscillation.</p>
+
+            <svg class="kr" viewBox="0 0 500 220" role="img" aria-label="Standing wave outside a metal and evanescent decay inside">
+                <rect x="250" y="20" width="220" height="170" style="fill:var(--muted);fill-opacity:.2"/>
+                <path class="ln" d="M250 20V190"/><path class="da" d="M40 110H470"/>
+                <path class="ac" d="M50 110Q75 170 100 110T150 110T200 110Q225 50 250 70C275 90 310 108 460 110"/>
+                <text x="70" y="35">Vacuum, ε = 1</text><text x="320" y="35">Metal, ε &lt; 0</text>
+                <text x="285" y="75">e<tspan dy="-6" font-size="10">−κz</tspan></text>
+                <path class="ln" marker-end="url(#kr-a)" d="M380 190H470"/><text x="475" y="194">z</text>
+                <text x="35" y="210">Incident + reflected</text><text x="270" y="210">Evanescent</text>
+            </svg>
+
+            <h3>3. Implications</h3>
+            <ul>
+                <li><strong>Penetration:</strong> the field \(1/e\) depth is \(\delta = 1/\kappa\). For \(\omega \ll \omega_p\), \(\delta \approx c/\omega_p\), about 13 nm for \(\hbar\omega_p = 15\) eV.</li>
+                <li><strong>No net energy flow:</strong> the electric and magnetic fields are 90° out of phase, so the time-averaged Poynting flux into a semi-infinite metal is zero.</li>
+                <li><strong>Total reflection:</strong> \(|r|^2 = 1\) at the surface.</li>
+                <li><strong>No absorption:</strong> the decay is not dissipation, since the model is lossless. The energy is returned to the reflected wave.</li>
+            </ul>
+
+            <h3>4. Remarks</h3>
+            <p>A film comparable to \(\delta\) in thickness can transmit some light by evanescent tunnelling. For \(\omega > \omega_p\), \(\varepsilon > 0\) and the wave propagates, with \(\omega^2 = \omega_p^2 + c^2 k^2\).</p>
+
+        </div>
+    </details>
+</div>
+
+<div class="problem">
+    <p class="problem-tag">Problem 4</p>
+    <p>Derive the expression for the plasma frequency.</p>
+
+    <details class="solution">
+        <summary>Solution</summary>
+        <div class="solution-body">
+
+            <h3>1. Model</h3>
+            <p>Consider a metal slab with free electron density \(n\) in a fixed background of positive ions. Displace the whole electron gas by a small distance \(x\), and neglect damping and thermal motion.</p>
+
+            <svg class="kr" viewBox="0 0 500 230" role="img" aria-label="Slab with electron gas displaced, creating surface charges">
+                <rect x="100" y="55" width="270" height="110" style="fill:var(--muted);fill-opacity:.2;stroke:var(--text)"/>
+                <rect x="130" y="55" width="270" height="110" style="fill:var(--link);fill-opacity:.15;stroke:var(--link);stroke-dasharray:5 4"/>
+                <text x="110" y="82">+</text><text x="110" y="115">+</text><text x="110" y="148">+</text>
+                <text x="380" y="82">−</text><text x="380" y="115">−</text><text x="380" y="148">−</text>
+                <path class="ac" marker-end="url(#kr-a)" d="M160 110H340"/><text x="240" y="100">E</text>
+                <path class="ln" marker-end="url(#kr-a)" d="M100 35H130"/><text x="140" y="39">x</text>
+                <text x="70" y="190">σ = +nex</text><text x="360" y="190">σ = −nex</text>
+                <path class="ln" marker-end="url(#kr-a)" d="M290 215H210"/><text x="300" y="220">force on electrons</text>
+            </svg>
+
+            <h3>2. Restoring field</h3>
+            <p>The displacement leaves surface charge densities \(\pm\sigma = \pm nex\) on the two faces. As in a parallel plate capacitor, the field inside is</p>
+            \[
+            E = \frac{\sigma}{\varepsilon_0} = \frac{nex}{\varepsilon_0}
+            \]
+
+            <h3>3. Equation of motion</h3>
+            <p>Each electron feels a force \(F = -eE\):</p>
+            \[
+            m \frac{d^2x}{dt^2} = -\frac{ne^2}{\varepsilon_0}\, x
+            \]
+            \[
+            \frac{d^2x}{dt^2} + \omega_p^2\, x = 0
+            \]
+            <p>This is simple harmonic motion with angular frequency</p>
+            \[
+            \boxed{\omega_p = \sqrt{\frac{n e^2}{\varepsilon_0 m}}}
+            \]
+            <p>In a real solid, \(m\) is replaced by the effective mass \(m^*\), and a background permittivity \(\varepsilon_\infty\) changes \(\varepsilon_0\) to \(\varepsilon_0 \varepsilon_\infty\).</p>
+
+            <h3>4. Example</h3>
+            <p>For aluminium, \(n \approx 1.81 \times 10^{29}\ \text{m}^{-3}\) and \(m \approx m_e\):</p>
+            \[
+            \omega_p \approx 2.40 \times 10^{16}\ \text{rad s}^{-1}, \qquad \hbar\omega_p \approx 15.8\ \text{eV}
+            \]
+            <p>The corresponding wavelength, \(\lambda_p = 2\pi c/\omega_p \approx 78\) nm, lies in the ultraviolet.</p>
+
+        </div>
+    </details>
+</div>
+
+<div class="problem">
+    <p class="problem-tag">Problem 5</p>
+    <p>Use the bulk dispersion relation to explain why the ideal lossless Drude metal does not support an ordinary propagating bulk EM wave below \(\omega_p\).</p>
+
+    <details class="solution">
+        <summary>Solution</summary>
+        <div class="solution-body">
+
+            <h3>1. Dispersion relation</h3>
+            <p>For a transverse wave, with \(\varepsilon(\omega) = 1 - \omega_p^2/\omega^2\):</p>
+            \[
+            k^2 c^2 = \varepsilon(\omega)\,\omega^2 = \omega^2 - \omega_p^2
+            \]
+            \[
+            \boxed{\omega^2 = \omega_p^2 + c^2 k^2}
+            \]
+
+            <h3>2. Below the plasma frequency</h3>
+            <p>If \(\omega < \omega_p\), then \(k^2 < 0\):</p>
+            \[
+            k = \pm \frac{i}{c}\sqrt{\omega_p^2 - \omega^2}
+            \]
+            <p>The factor \(e^{ikz}\) becomes a real exponential. The physical solution in a semi-infinite metal, \(e^{-\kappa z}\), has no spatial phase advance and carries no time-averaged energy. No real \(k\) exists, so there is no propagating mode.</p>
+
+            <svg class="kr" viewBox="0 0 500 280" role="img" aria-label="Bulk dispersion of a lossless Drude metal showing the gap below the plasma frequency">
+                <rect x="60" y="150" width="400" height="80" style="fill:var(--accent);fill-opacity:.12"/>
+                <path class="ln" d="M60 15V230H480"/>
+                <path class="ln" d="M220 230v5M380 230v5M55 150h5M55 70h5"/>
+                <text x="56" y="248">0</text><text x="216" y="248">1</text><text x="376" y="248">2</text>
+                <text x="42" y="155">1</text><text x="42" y="75">2</text>
+                <text x="70" y="22">ω / ω<tspan dy="4" font-size="10">p</tspan></text>
+                <text x="240" y="272">ck / ω<tspan dy="4" font-size="10">p</tspan></text>
+                <path class="da" d="M60 230L460 30"/><text x="400" y="85">ω = ck</text>
+                <polyline class="ac" points="60,150 100,147.5 140,140.6 180,130 220,116.9 300,85.8 380,51.1 444,22"/>
+                <text x="280" y="55">ω² = ω<tspan dy="4" font-size="10">p</tspan><tspan dy="-4">² + c²k²</tspan></text>
+                <text x="230" y="205">no real k: evanescent only</text>
+            </svg>
+
+            <h3>3. Above the plasma frequency</h3>
+            <p>For \(\omega > \omega_p\), \(k\) is real and the wave propagates, with</p>
+            \[
+            v_{ph} = \frac{c}{\sqrt{1 - \omega_p^2/\omega^2}} > c, \qquad v_g = c\sqrt{1 - \omega_p^2/\omega^2} < c
+            \]
+            <p>As \(\omega \to \omega_p\), \(k \to 0\) and \(v_g \to 0\). At high frequencies the curve approaches the light line.</p>
+
+            <h3>4. Conclusion</h3>
+            <p>\(\omega_p\) acts as a cut-off frequency. Below it the ideal metal reflects light. This does not forbid surface plasmon polaritons, which propagate along an interface while decaying away from it.</p>
+
+        </div>
+    </details>
+</div>
+
+<div class="problem">
+    <p class="problem-tag">Problem 6</p>
+    <p>What is a surface plasmon polariton (SPP)? Explain why it is a coupled electromagnetic-field and surface-charge-density mode.</p>
+
+    <details class="solution">
+        <summary>Solution</summary>
+        <div class="solution-body">
+
+            <h3>1. Definition</h3>
+            <p>An SPP is an electromagnetic surface wave that travels along a metal–dielectric interface together with a collective oscillation of the metal's conduction electrons. Its fields decay exponentially on both sides. "Plasmon" refers to the electron oscillation and "polariton" to its coupling with the electromagnetic field.</p>
+
+            <svg class="kr" viewBox="0 0 500 260" role="img" aria-label="Surface charges, field lines and field decay of a surface plasmon polariton">
+                <rect x="20" y="130" width="340" height="100" style="fill:var(--muted);fill-opacity:.2"/>
+                <path class="ln" d="M20 130H360"/>
+                <text x="45" y="144">+ + +</text><text x="125" y="144">− − −</text><text x="205" y="144">+ + +</text><text x="285" y="144">− − −</text>
+                <path class="ac" marker-end="url(#kr-a)" d="M60 125C65 55 140 55 145 125"/>
+                <path class="ac" marker-end="url(#kr-a)" d="M220 125C215 55 150 55 148 125"/>
+                <path class="ac" marker-end="url(#kr-a)" d="M224 125C229 55 300 55 305 125"/>
+                <path class="ac" marker-end="url(#kr-a)" d="M60 150C65 195 140 195 145 150"/>
+                <path class="ac" marker-end="url(#kr-a)" d="M220 150C215 195 150 195 148 150"/>
+                <path class="ac" marker-end="url(#kr-a)" d="M224 150C229 195 300 195 305 150"/>
+                <path class="lk" marker-end="url(#kr-a)" d="M120 35H240"/><text x="150" y="25">propagation, x</text>
+                <text x="30" y="60">Dielectric, ε<tspan dy="4" font-size="10">d</tspan></text>
+                <text x="30" y="218">Metal, ε<tspan dy="4" font-size="10">m</tspan></text>
+                <path class="ln" d="M390 20V240M360 130H490"/><text x="396" y="25">z</text>
+                <path class="lk" d="M394 30C400 80 425 115 480 130C420 135 400 145 394 175"/>
+                <text x="435" y="95">|E|</text>
+            </svg>
+            <p><small>Schematic field lines and field decay.</small></p>
+
+            <h3>2. Why charge and field are coupled</h3>
+            <p>With \(z\) pointing from metal to dielectric and no external charge, the normal component of \(\mathbf{D}\) is continuous:</p>
+            \[
+            \varepsilon_d E_{z,d} = \varepsilon_m E_{z,m}
+            \]
+            <p>Since \(\mathrm{Re}\,\varepsilon_m < 0 < \varepsilon_d\), the normal field reverses (in the lossless case) across the interface. This discontinuity in \(\mathbf{E}\) means there is an induced surface charge:</p>
+            \[
+            \sigma = \varepsilon_0 \left( E_{z,d} - E_{z,m} \right) \ne 0
+            \]
+            <p>The oscillating charges produce the fields, and the fields drive the charges. Neither exists independently, so the mode is a hybrid.</p>
+
+            <h3>3. Properties</h3>
+            <ul>
+                <li><strong>TM polarisation:</strong> the components are \(E_x, E_z, H_y\). A normal electric field is needed to create the surface charge, so a TE surface mode does not exist for non-magnetic media.</li>
+                <li><strong>Existence:</strong> \(\mathrm{Re}\,\varepsilon_m < -\varepsilon_d\).</li>
+                <li><strong>Dispersion:</strong>
+                    \[
+                    k_{SPP} = \frac{\omega}{c}\sqrt{\frac{\varepsilon_m \varepsilon_d}{\varepsilon_m + \varepsilon_d}}
+                    \]
+                </li>
+                <li><strong>Loss:</strong> damping in the metal gives a finite propagation length, \(L = 1/(2\,\mathrm{Im}\,k_{SPP})\).</li>
+            </ul>
+
+        </div>
+    </details>
+</div>
+
+<div class="problem">
+    <p class="problem-tag">Problem 7</p>
+    <p>State the interface condition \(\kappa_d/\varepsilon_d + \kappa_m/\varepsilon_m = 0\) for a bound planar SPP and explain the symbols.</p>
+
+    <details class="solution">
+        <summary>Solution</summary>
+        <div class="solution-body">
+
+            <h3>1. Condition</h3>
+            \[
+            \boxed{\frac{\kappa_d}{\varepsilon_d} + \frac{\kappa_m}{\varepsilon_m} = 0}
+            \]
+
+            <h3>2. Symbols</h3>
+            <ul>
+                <li>\(\varepsilon_d, \varepsilon_m\): relative permittivities of the dielectric and metal at frequency \(\omega\)</li>
+                <li>\(\kappa_d, \kappa_m\): field decay constants normal to the interface, in the dielectric and metal (\(\mathrm{Re}\,\kappa > 0\))</li>
+                <li>\(\kappa_j^2 = \beta^2 - \varepsilon_j k_0^2\), for \(j = d, m\)</li>
+                <li>\(\beta = k_{SPP}\): propagation constant along the interface</li>
+                <li>\(k_0 = \omega/c\): free-space wavenumber</li>
+            </ul>
+
+            <svg class="kr" viewBox="0 0 500 240" role="img" aria-label="Magnetic field decaying on both sides of the interface">
+                <rect x="40" y="120" width="420" height="100" style="fill:var(--muted);fill-opacity:.2"/>
+                <path class="ln" d="M40 120H460"/>
+                <path class="ln" marker-end="url(#kr-a)" d="M120 220V15"/><text x="102" y="22">z</text>
+                <path class="ac" d="M125 20C135 75 190 112 330 120C220 128 140 150 128 220"/>
+                <text x="215" y="85">H<tspan dy="4" font-size="10">y</tspan><tspan dy="-4"> ∝ e</tspan><tspan dy="-6" font-size="10">−κd z</tspan></text>
+                <text x="210" y="165">H<tspan dy="4" font-size="10">y</tspan><tspan dy="-4"> ∝ e</tspan><tspan dy="-6" font-size="10">+κm z</tspan></text>
+                <text x="370" y="45">Dielectric, ε<tspan dy="4" font-size="10">d</tspan></text>
+                <text x="370" y="205">Metal, ε<tspan dy="4" font-size="10">m</tspan></text>
+                <text x="340" y="112">z = 0</text>
+                <path class="lk" marker-end="url(#kr-a)" d="M370 145H450"/><text x="400" y="165">β</text>
+            </svg>
+
+            <h3>3. Origin</h3>
+            <p>For a TM wave, \(E_x = -\dfrac{i}{\omega \varepsilon_0 \varepsilon}\dfrac{\partial H_y}{\partial z}\). Continuity of \(H_y\) and \(E_x\) at \(z = 0\) gives the condition above.</p>
+
+            <h3>4. Consequences</h3>
+            <p>With both \(\kappa\) positive and \(\varepsilon_d > 0\), the condition requires \(\varepsilon_m < 0\) (lossless case). Squaring and substituting for \(\kappa_j\) gives</p>
+            \[
+            \beta = k_0 \sqrt{\frac{\varepsilon_m \varepsilon_d}{\varepsilon_m + \varepsilon_d}}
+            \]
+            <p>A real, bound solution then also needs \(\varepsilon_m + \varepsilon_d < 0\), that is, \(\varepsilon_m < -\varepsilon_d\).</p>
+
+        </div>
+    </details>
+</div>
+
+<div class="problem">
+    <p class="problem-tag">Problem 8</p>
+    <p>Explain why a bound SPP in the ideal lossless model requires \(\varepsilon_m < -\varepsilon_d\).</p>
+
+    <details class="solution">
+        <summary>Solution</summary>
+        <div class="solution-body">
+
+            <h3>1. First requirement: \(\varepsilon_m < 0\)</h3>
+            <p>A bound mode needs \(\kappa_d > 0\) and \(\kappa_m > 0\). The boundary condition</p>
+            \[
+            \frac{\kappa_d}{\varepsilon_d} = -\frac{\kappa_m}{\varepsilon_m}
+            \]
+            <p>with \(\varepsilon_d > 0\) can then be satisfied only if \(\varepsilon_m < 0\).</p>
+
+            <h3>2. Second requirement: \(\varepsilon_m + \varepsilon_d < 0\)</h3>
+            <p>Solving the boundary condition with \(\kappa_j^2 = \beta^2 - \varepsilon_j k_0^2\) gives</p>
+            \[
+            \beta^2 = k_0^2\, \frac{\varepsilon_m \varepsilon_d}{\varepsilon_m + \varepsilon_d}, \qquad
+            \kappa_d^2 = -\frac{k_0^2\, \varepsilon_d^2}{\varepsilon_m + \varepsilon_d}, \qquad
+            \kappa_m^2 = -\frac{k_0^2\, \varepsilon_m^2}{\varepsilon_m + \varepsilon_d}
+            \]
+            <p>For real, positive \(\kappa_d\) and \(\kappa_m\), the denominator must be negative:</p>
+            \[
+            \boxed{\varepsilon_m < -\varepsilon_d}
+            \]
+            <p>Then \(\beta^2 > 0\) as well, so the wave propagates along the surface.</p>
+
+            <svg class="kr" viewBox="0 0 500 270" role="img" aria-label="Squared SPP wavenumber against the ratio of permittivities">
+                <rect x="60" y="20" width="300" height="200" style="fill:var(--link);fill-opacity:.1"/>
+                <path class="ln" d="M420 15V225M55 140H490"/>
+                <path class="da" d="M360 20V220M60 120H480"/>
+                <path class="ln" d="M60 136v8M180 136v8M300 136v8M360 136v8"/>
+                <text x="48" y="158">−6</text><text x="170" y="158">−4</text><text x="290" y="158">−2</text><text x="342" y="158">−1</text>
+                <text x="426" y="25">β² / (ε<tspan dy="4" font-size="10">d</tspan><tspan dy="-4">k</tspan><tspan dy="4" font-size="10">0</tspan><tspan dy="-4">²)</tspan></text>
+                <text x="445" y="175">ε<tspan dy="4" font-size="10">m</tspan><tspan dy="-4"> / ε</tspan><tspan dy="4" font-size="10">d</tspan></text>
+                <text x="66" y="112">1 (light line)</text>
+                <polyline class="ac" points="60,116 180,113.3 240,110 300,100 330,80 345,40"/>
+                <polyline class="ac" stroke-dasharray="7 4" points="372,220 375,200 390,160 405,146.7 420,140 480,130"/>
+                <text x="145" y="55">bound SPP allowed</text>
+                <text x="200" y="250">Shaded region: ε<tspan dy="4" font-size="10">m</tspan><tspan dy="-4"> &lt; −ε</tspan><tspan dy="4" font-size="10">d</tspan></text>
+            </svg>
+
+            <h3>3. Other cases</h3>
+            <ul>
+                <li>\(-\varepsilon_d < \varepsilon_m < 0\): \(\beta^2 < 0\), so there is no propagating surface wave.</li>
+                <li>\(\varepsilon_m > 0\): the boundary condition cannot be met with two decaying fields.</li>
+                <li>\(\varepsilon_m \to -\varepsilon_d\): \(\beta \to \infty\). For a Drude metal this is at \(\omega_{sp} = \omega_p/\sqrt{1 + \varepsilon_d}\).</li>
+            </ul>
+            <p>In the allowed region \(\beta > k_0 \sqrt{\varepsilon_d}\), so the SPP lies beyond the light line and cannot be excited directly by light from the dielectric.</p>
+
+        </div>
+    </details>
+</div>
+
+<div class="problem">
+    <p class="problem-tag">Problem 9</p>
+    <p>Use \(n = 8.0 \times 10^{28}\ \text{m}^{-3}\) to calculate the plasma angular frequency. Use \(e = 1.602 \times 10^{-19}\) C, \(\varepsilon_0 = 8.854 \times 10^{-12}\ \text{F m}^{-1}\) and \(m_e = 9.109 \times 10^{-31}\) kg.</p>
+
+    <details class="solution">
+        <summary>Solution</summary>
+        <div class="solution-body">
+
+            <h3>1. Formula</h3>
+            \[
+            \omega_p = \sqrt{\frac{n e^2}{\varepsilon_0 m_e}}
+            \]
+
+            <h3>2. Substitution</h3>
+            \[
+            \omega_p = \sqrt{\frac{(8.0 \times 10^{28})(1.602 \times 10^{-19})^2}{(8.854 \times 10^{-12})(9.109 \times 10^{-31})}}
+            \]
+            \[
+            \omega_p = \sqrt{\frac{2.053 \times 10^{-9}}{8.065 \times 10^{-42}}} = \sqrt{2.546 \times 10^{32}}
+            \]
+            \[
+            \boxed{\omega_p \approx 1.60 \times 10^{16}\ \text{rad s}^{-1}}
+            \]
+
+            <h3>3. Related quantities</h3>
+            \[
+            f_p = \frac{\omega_p}{2\pi} \approx 2.54 \times 10^{15}\ \text{Hz}
+            \]
+            \[
+            \lambda_p = \frac{2\pi c}{\omega_p} \approx 118\ \text{nm (ultraviolet)}
+            \]
+            \[
+            \hbar\omega_p \approx 10.5\ \text{eV}
+            \]
+            <p>In the ideal Drude model, light with \(\lambda > 118\) nm, including all visible light, is reflected.</p>
+
+        </div>
+    </details>
+</div>
+
+<div class="problem">
+    <p class="problem-tag">Problem 10</p>
+    <p>A lossless Drude metal has plasma frequency \(\omega_p = 1.5 \times 10^{16}\ \text{rad s}^{-1}\). Calculate the relative permittivity \(\varepsilon_r\) at \(\omega = 0.5\,\omega_p\) and at \(\omega = 2\,\omega_p\).</p>
+
+    <details class="solution">
+        <summary>Solution</summary>
+        <div class="solution-body">
+
+            <h3>1. Formula</h3>
+            \[
+            \varepsilon_r(\omega) = 1 - \frac{\omega_p^2}{\omega^2}
+            \]
+
+            <h3>2. At \(\omega = 0.5\,\omega_p = 7.5 \times 10^{15}\ \text{rad s}^{-1}\)</h3>
+            \[
+            \varepsilon_r = 1 - \frac{1}{(0.5)^2} = 1 - 4 = \boxed{-3}
+            \]
+            <p>Since \(\varepsilon_r < 0\), the wave is evanescent and the metal reflects it. The field decay length is</p>
+            \[
+            \delta = \frac{c}{\omega\sqrt{|\varepsilon_r|}} \approx 23\ \text{nm}
+            \]
+
+            <h3>3. At \(\omega = 2\,\omega_p = 3.0 \times 10^{16}\ \text{rad s}^{-1}\)</h3>
+            \[
+            \varepsilon_r = 1 - \frac{1}{2^2} = 1 - \frac{1}{4} = \boxed{0.75}
+            \]
+            <p>Since \(\varepsilon_r > 0\), the wave propagates with refractive index \(n = \sqrt{0.75} \approx 0.866\).</p>
+
+            <svg class="kr" viewBox="0 0 500 270" role="img" aria-label="Drude relative permittivity against frequency with the two calculated points">
+                <path class="ln" d="M60 25V225M60 75H485"/>
+                <path class="ln" d="M198 71v8M313 71v8M428 71v8M55 45h5M55 165h5"/>
+                <text x="194" y="95">1</text><text x="302" y="95">1.5</text><text x="424" y="95">2</text>
+                <text x="42" y="50">1</text><text x="42" y="80">0</text><text x="35" y="170">−3</text>
+                <text x="70" y="30">ε<tspan dy="4" font-size="10">r</tspan></text>
+                <text x="440" y="115">ω / ω<tspan dy="4" font-size="10">p</tspan></text>
+                <path class="da" d="M60 45H485M60 165H83V75M428 75V52.5"/>
+                <polyline class="ac" points="62.3,223.5 71.5,193.2 83,165 106,128.4 129,106.2 152,91.9 198,75 255.5,64.2 313,58.3 428,52.5 474,51.2"/>
+                <circle cx="83" cy="165" r="4.5" style="fill:var(--link)"/>
+                <circle cx="428" cy="52.5" r="4.5" style="fill:var(--link)"/>
+                <text x="95" y="170">(0.5, −3)</text>
+                <text x="390" y="40">(2, 0.75)</text>
+            </svg>
+
+        </div>
+    </details>
+</div>
+
+<div class="problem">
+    <p class="problem-tag">Problem 11</p>
+    <p>A dielectric has \(\varepsilon_d = 2.25\). State the required condition on real \(\varepsilon_m\) for a bound SPP in the ideal lossless model. At one frequency, \(\varepsilon_m = -5\) and \(\varepsilon_d = 2\). Is the ideal bound-SPP condition satisfied? Here \(\varepsilon_m\) and \(\varepsilon_d\) are the relative permittivities of the metal and dielectric, respectively.</p>
+
+    <details class="solution">
+        <summary>Solution</summary>
+        <div class="solution-body">
+
+            <h3>1. Condition for \(\varepsilon_d = 2.25\)</h3>
+            \[
+            \varepsilon_m < -\varepsilon_d \quad \Rightarrow \quad \boxed{\varepsilon_m < -2.25}
+            \]
+
+            <h3>2. Case \(\varepsilon_m = -5\), \(\varepsilon_d = 2\)</h3>
+            \[
+            -5 < -2 \quad (\text{equivalently } \varepsilon_m + \varepsilon_d = -3 < 0)
+            \]
+            <p><strong>Yes, the condition is satisfied</strong>, so a bound SPP can exist.</p>
+
+            <svg class="kr" viewBox="0 0 500 130" role="img" aria-label="Number line of metal permittivity showing the allowed region">
+                <rect x="60" y="45" width="252" height="30" style="fill:var(--link);fill-opacity:.15"/>
+                <path class="ln" marker-end="url(#kr-a)" d="M50 75H485"/>
+                <path class="ln" d="M186 70v10M312 70v10M396 70v10"/>
+                <text x="176" y="100">−5</text><text x="302" y="100">−2</text><text x="392" y="100">0</text>
+                <text x="465" y="100">ε<tspan dy="4" font-size="10">m</tspan></text>
+                <circle cx="186" cy="75" r="6" style="fill:var(--accent)"/>
+                <circle cx="312" cy="75" r="6" style="fill:var(--bg);stroke:var(--text);stroke-width:1.5"/>
+                <text x="90" y="30">allowed for ε<tspan dy="4" font-size="10">d</tspan><tspan dy="-4"> = 2: ε</tspan><tspan dy="4" font-size="10">m</tspan><tspan dy="-4"> &lt; −2</tspan></text>
+            </svg>
+
+            <h3>3. Check</h3>
+            \[
+            \frac{\beta}{k_0} = \sqrt{\frac{\varepsilon_m \varepsilon_d}{\varepsilon_m + \varepsilon_d}} = \sqrt{\frac{(-5)(2)}{-3}} \approx 1.83
+            \]
+            <p>This exceeds \(\sqrt{\varepsilon_d} \approx 1.41\), so the mode lies beyond the light line. The decay constants are real and positive:</p>
+            \[
+            \frac{\kappa_d}{k_0} = \frac{2}{\sqrt{3}} \approx 1.15, \qquad \frac{\kappa_m}{k_0} = \frac{5}{\sqrt{3}} \approx 2.89
+            \]
+
+        </div>
+    </details>
+</div>
+            
+
+                     
+        <hr>  
+    </div>
+</body>
+</html>

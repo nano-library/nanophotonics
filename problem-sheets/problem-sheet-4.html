@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Problem Sheet 4</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        window.MathJax = {
+            options: { enableMenu: false }
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+    <link rel="stylesheet" href="../style.css"/>
+</head>
+<body>
+    <div id="navigation">
+        <nav class="concept-nav" aria-label="Concept navigation">
+            <a class="nav-btn home" href="../index.html">Contents</a>
+        </nav>
+    </div>
+    <div id="title">
+        <h2>Problem Sheet 4</h2>
+        <hr>
+    </div>
+    <div id="chapter">
+        
+        <div class="problem">
+    <p class="problem-tag">Problem 1</p>
+    <p>a. Obtain the Drude model for a free electron plasma in metals.<br>
+    b. Describe the evanescent portion of the electric field in metals using an equivalent of Bouguer's law for light absorption.</p>
+
+    <details class="solution">
+        <summary>Solution</summary>
+        <div class="solution-body">
+
+            <style>
+                .kr{display:block;width:100%;height:auto;margin:1rem 0}
+                .kr text{fill:var(--text);font:14px serif}
+                .kr .ln{stroke:var(--text);stroke-width:1.5;fill:none}
+                .kr .ac{stroke:var(--accent);stroke-width:2.5;fill:none}
+                .kr .lk{stroke:var(--link);stroke-width:2;fill:none}
+                .kr .da{stroke:var(--muted);stroke-width:1;stroke-dasharray:5 4;fill:none}
+            </style>
+
+            <h3>(a) Drude model</h3>
+            <p>Conduction electrons (density \(n_e\), effective mass \(m\)) are treated as free particles with a mean collision time \(\tau = 1/\gamma\). In a field \(E = E_0 e^{-i\omega t}\):</p>
+            \[
+            m\ddot{x} + m\gamma\dot{x} = -eE
+            \]
+            <p>Substituting \(x = x_0 e^{-i\omega t}\):</p>
+            \[
+            x = \frac{eE}{m(\omega^2 + i\gamma\omega)}
+            \]
+            <p>The polarisation is</p>
+            \[
+            P = -n_e e x = -\frac{n_e e^2}{m(\omega^2 + i\gamma\omega)}E
+            \]
+            <p>Using \(D = \varepsilon_0 E + P = \varepsilon_0 \varepsilon(\omega) E\):</p>
+            \[
+            \boxed{\varepsilon(\omega) = 1 - \frac{\omega_p^2}{\omega^2 + i\gamma\omega}}, \qquad \omega_p^2 = \frac{n_e e^2}{\varepsilon_0 m}
+            \]
+            <p>Its real and imaginary parts are</p>
+            \[
+            \varepsilon' = 1 - \frac{\omega_p^2}{\omega^2 + \gamma^2}, \qquad \varepsilon'' = \frac{\omega_p^2\,\gamma}{\omega(\omega^2 + \gamma^2)}
+            \]
+
+            <h3>(b) Evanescent field and Bouguer's law</h3>
+            <p>Write the complex refractive index as \(\tilde{n} = \sqrt{\varepsilon} = n + i\kappa\). For a wave travelling into the metal along \(z\):</p>
+            \[
+            E(z,t) = E_0\, e^{i(\omega\tilde{n}z/c - \omega t)} = E_0\, e^{-\omega\kappa z/c}\, e^{i(\omega n z/c - \omega t)}
+            \]
+            <p>Since \(I \propto |E|^2\):</p>
+            \[
+            \boxed{I(z) = I_0\, e^{-\alpha z}}, \qquad \alpha = \frac{2\omega\kappa}{c} = \frac{4\pi\kappa}{\lambda}
+            \]
+            <p>This has the form of Bouguer's (Beer–Lambert) law. The field decays as</p>
+            \[
+            |E(z)| = E_0\, e^{-z/\delta}, \qquad \delta = \frac{c}{\omega\kappa} = \frac{2}{\alpha}
+            \]
+
+            <svg class="kr" viewBox="0 0 500 260" role="img" aria-label="Decay of field amplitude and intensity with depth in a metal">
+                <defs><marker id="kr-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--text)"/></marker></defs>
+                <path class="ln" d="M60 20V200H480"/>
+                <path class="ln" d="M190 200v5M320 200v5M450 200v5M55 30h5"/>
+                <text x="56" y="220">0</text><text x="186" y="220">1</text><text x="316" y="220">2</text><text x="446" y="220">3</text>
+                <text x="45" y="35">1</text><text x="240" y="248">Depth z / δ</text>
+                <polyline class="ac" points="60,30 92.5,67.6 125,96.8 190,137.4 255,162 320,177 450,191.5"/>
+                <polyline class="lk" stroke-dasharray="7 4" points="60,30 92.5,96.8 125,137.4 190,177 255,191.5 320,196.9 450,199.6"/>
+                <path class="da" d="M60 137.4H190V200"/><text x="196" y="132">1/e</text>
+                <path class="ac" d="M300 50h25"/><text x="333" y="55">|E| / E<tspan dy="4" font-size="10">0</tspan></text>
+                <path class="lk" stroke-dasharray="7 4" d="M300 75h25"/><text x="333" y="80">I / I<tspan dy="4" font-size="10">0</tspan></text>
+            </svg>
+
+            <h3>Lossless limit</h3>
+            <p>For \(\gamma = 0\) and \(\omega < \omega_p\): \(n = 0\) and \(\kappa = \sqrt{\omega_p^2/\omega^2 - 1}\), so</p>
+            \[
+            \delta = \frac{c}{\sqrt{\omega_p^2 - \omega^2}}
+            \]
+            <p>Here the exponential decay is evanescence with total reflection, not absorption. With damping, part of the energy is also absorbed.</p>
+
+            <h3>Example</h3>
+            <p>For gold at 633 nm (\(\varepsilon \approx -11.7 + 1.26i\)), \(\kappa \approx 3.43\), giving \(\delta \approx 29\) nm and an intensity depth \(1/\alpha \approx 15\) nm.</p>
+
+        </div>
+    </details>
+</div>
+
+<div class="problem">
+    <p class="problem-tag">Problem 2</p>
+    <p>Describe the optical response of a metal and obtain the relation for the dielectric permittivity \(\varepsilon(\omega)\) in terms of real and imaginary contributions, starting from the equation of motion.</p>
+
+    <details class="solution">
+        <summary>Solution</summary>
+        <div class="solution-body">
+
+            <h3>1. Equation of motion</h3>
+            <p>The optical response of a metal is dominated by its conduction electrons, which are driven by the field and damped by collisions at rate \(\gamma\):</p>
+            \[
+            m\frac{d^2x}{dt^2} + m\gamma\frac{dx}{dt} = -eE_0 e^{-i\omega t}
+            \]
+
+            <h3>2. Solution</h3>
+            <p>With \(x(t) = x_0 e^{-i\omega t}\):</p>
+            \[
+            x_0 = \frac{eE_0}{m(\omega^2 + i\gamma\omega)}
+            \]
+            <p>The polarisation \(P = -n_e e x\) and \(\varepsilon = 1 + P/(\varepsilon_0 E)\) give</p>
+            \[
+            \varepsilon(\omega) = 1 - \frac{\omega_p^2}{\omega^2 + i\gamma\omega}, \qquad \omega_p^2 = \frac{n_e e^2}{\varepsilon_0 m}
+            \]
+
+            <h3>3. Real and imaginary parts</h3>
+            <p>Multiply numerator and denominator by the complex conjugate:</p>
+            \[
+            \varepsilon(\omega) = 1 - \frac{\omega_p^2(\omega^2 - i\gamma\omega)}{\omega^4 + \gamma^2\omega^2}
+            \]
+            \[
+            \boxed{\varepsilon'(\omega) = 1 - \frac{\omega_p^2}{\omega^2 + \gamma^2}}, \qquad \boxed{\varepsilon''(\omega) = \frac{\omega_p^2\,\gamma}{\omega(\omega^2 + \gamma^2)}}
+            \]
+            <p>with \(\varepsilon = \varepsilon' + i\varepsilon''\). \(\varepsilon'\) describes polarisation (dispersion), and \(\varepsilon''\) describes absorption.</p>
+
+            <svg class="kr" viewBox="0 0 500 270" role="img" aria-label="Real and imaginary parts of the Drude permittivity">
+                <path class="ln" d="M60 15V235M60 80H485"/>
+                <path class="ln" d="M244 76v8M474 76v8M55 20h5M55 155h5M55 230h5"/>
+                <text x="240" y="100">1</text><text x="470" y="100">2</text>
+                <text x="45" y="25">4</text><text x="45" y="85">0</text><text x="37" y="160">−5</text><text x="30" y="235">−10</text>
+                <text x="420" y="125">ω / ω<tspan dy="4" font-size="10">p</tspan></text>
+                <polyline class="ac" points="83,215 106,153.2 129,122.8 152,105.5 198,88.1 244,79.8 301.5,74.5 359,71.6 474,68.7"/>
+                <polyline class="lk" stroke-dasharray="7 4" points="83,30 106,58 129,68.5 152,73.3 198,77.1 244,78.5 301.5,79.2 359,79.6 474,79.8"/>
+                <path class="ac" d="M300 180h25"/><text x="333" y="185">ε′</text>
+                <path class="lk" stroke-dasharray="7 4" d="M300 205h25"/><text x="333" y="210">ε″</text>
+            </svg>
+            <p><small>Plotted for \(\gamma = 0.1\,\omega_p\) (exaggerated damping for clarity).</small></p>
+
+            <h3>4. Optical response</h3>
+            <p>The complex index is \(\sqrt{\varepsilon} = n + i\kappa\), so</p>
+            \[
+            \varepsilon' = n^2 - \kappa^2, \qquad \varepsilon'' = 2n\kappa
+            \]
+            <p>The normal-incidence reflectivity from vacuum is</p>
+            \[
+            R = \frac{(n-1)^2 + \kappa^2}{(n+1)^2 + \kappa^2}
+            \]
+            <ul>
+                <li><strong>\(\omega \ll \gamma\):</strong> \(\varepsilon'' \gg |\varepsilon'|\), giving conduction-dominated, strongly absorbing behaviour inside a thin skin depth, with high reflectivity.</li>
+                <li><strong>\(\gamma \ll \omega < \omega_p\):</strong> \(\varepsilon' < 0\), and the metal is highly reflective.</li>
+                <li><strong>\(\omega > \omega_p\):</strong> \(\varepsilon' > 0\), and the metal becomes largely transparent.</li>
+            </ul>
+            <p>Real metals such as Au and Cu also absorb through interband transitions, which are often included as \(\varepsilon_\infty\) plus Lorentz oscillator terms.</p>
+
+        </div>
+    </details>
+</div>
+
+<div class="problem">
+    <p class="problem-tag">Problem 3</p>
+    <p>Obtain the absorption coefficient \(\alpha = \dfrac{\omega_p}{c}\sqrt{\dfrac{2\omega}{\Gamma}}\), where \(\omega_p\) is the plasma frequency and \(\Gamma\) is the damping coefficient of the metal.</p>
+
+    <details class="solution">
+        <summary>Solution</summary>
+        <div class="solution-body">
+
+            <h3>1. Drude permittivity</h3>
+            \[
+            \varepsilon(\omega) = \varepsilon' + i\varepsilon'' = 1 - \frac{\omega_p^2}{\omega^2 + i\Gamma\omega}
+            \]
+            \[
+            \varepsilon' = 1 - \frac{\omega_p^2}{\omega^2 + \Gamma^2}, \qquad \varepsilon'' = \frac{\omega_p^2\,\Gamma}{\omega(\omega^2 + \Gamma^2)}
+            \]
+
+            <h3>2. Low-frequency limit (\(\omega \ll \Gamma \ll \omega_p\))</h3>
+            \[
+            \varepsilon' \approx -\frac{\omega_p^2}{\Gamma^2}, \qquad \varepsilon'' \approx \frac{\omega_p^2}{\omega\Gamma}
+            \]
+            <p>Their ratio is</p>
+            \[
+            \frac{\varepsilon''}{|\varepsilon'|} = \frac{\Gamma}{\omega} \gg 1
+            \]
+            <p>so \(\varepsilon \approx i\varepsilon''\).</p>
+
+            <h3>3. Complex refractive index</h3>
+            <p>Using \(\sqrt{i} = (1 + i)/\sqrt{2}\):</p>
+            \[
+            n + i\kappa = \sqrt{i\varepsilon''} = (1 + i)\sqrt{\frac{\varepsilon''}{2}}
+            \]
+            \[
+            n \approx \kappa \approx \sqrt{\frac{\omega_p^2}{2\omega\Gamma}}
+            \]
+
+            <h3>4. Absorption coefficient</h3>
+            <p>From \(I(z) = I_0 e^{-\alpha z}\), with \(\alpha = 2\omega\kappa/c\):</p>
+            \[
+            \alpha = \frac{2\omega}{c}\cdot\frac{\omega_p}{\sqrt{2\omega\Gamma}}
+            \]
+            \[
+            \boxed{\alpha = \frac{\omega_p}{c}\sqrt{\frac{2\omega}{\Gamma}}}
+            \]
+
+            <h3>5. Skin depth</h3>
+            <p>The field skin depth is</p>
+            \[
+            \delta = \frac{2}{\alpha} = \frac{c}{\omega_p}\sqrt{\frac{2\Gamma}{\omega}} = \sqrt{\frac{2}{\mu_0 \sigma_0 \omega}}
+            \]
+            <p>where \(\sigma_0 = \varepsilon_0\omega_p^2/\Gamma\) is the DC conductivity. This is the classical skin depth. The result applies only for \(\omega \ll \Gamma\), typically far-infrared and lower frequencies, not visible light.</p>
+
+        </div>
+    </details>
+</div>
+
+<div class="problem">
+    <p class="problem-tag">Problem 4</p>
+    <p>Show that surface plasmon polariton (SPP) modes exist only for TM polarisation at a metal–dielectric interface.</p>
+
+    <details class="solution">
+        <summary>Solution</summary>
+        <div class="solution-body">
+
+            <h3>1. Setup</h3>
+            <p>Take the interface at \(z = 0\), with dielectric for \(z > 0\) and metal for \(z < 0\), both non-magnetic. The wave travels along \(x\), is uniform in \(y\), and decays away from the interface:</p>
+            \[
+            \text{fields} \propto e^{i(\beta x - \omega t)}\, e^{\mp\kappa_j z}, \qquad \kappa_j^2 = \beta^2 - \varepsilon_j \frac{\omega^2}{c^2}, \quad \mathrm{Re}\,\kappa_j > 0
+            \]
+
+            <svg class="kr" viewBox="0 0 500 230" role="img" aria-label="Field orientations for TM and TE polarisation at the interface">
+                <rect x="20" y="115" width="210" height="80" style="fill:var(--muted);fill-opacity:.2"/>
+                <rect x="270" y="115" width="210" height="80" style="fill:var(--muted);fill-opacity:.2"/>
+                <path class="ln" d="M20 115H230M270 115H480"/>
+                <path class="lk" marker-end="url(#kr-a)" d="M75 80H135"/><text x="140" y="84">E<tspan dy="4" font-size="10">x</tspan></text>
+                <path class="lk" marker-end="url(#kr-a)" d="M75 80V30"/><text x="80" y="35">E<tspan dy="4" font-size="10">z</tspan></text>
+                <circle cx="180" cy="55" r="9" class="ac"/><circle cx="180" cy="55" r="2.5" style="fill:var(--accent)"/><text x="194" y="60">H<tspan dy="4" font-size="10">y</tspan></text>
+                <text x="95" y="108">+ + + +</text>
+                <path class="ac" marker-end="url(#kr-a)" d="M325 80H385"/><text x="390" y="84">H<tspan dy="4" font-size="10">x</tspan></text>
+                <path class="ac" marker-end="url(#kr-a)" d="M325 80V30"/><text x="330" y="35">H<tspan dy="4" font-size="10">z</tspan></text>
+                <circle cx="430" cy="55" r="9" class="lk"/><circle cx="430" cy="55" r="2.5" style="fill:var(--link)"/><text x="444" y="60">E<tspan dy="4" font-size="10">y</tspan></text>
+                <text x="30" y="185">Metal</text><text x="280" y="185">Metal</text>
+                <text x="55" y="218">TM: surface charge</text><text x="300" y="218">TE: no surface charge</text>
+            </svg>
+
+            <h3>2. TE polarisation (\(E_y, H_x, H_z\))</h3>
+            \[
+            E_y = \begin{cases} A\, e^{-\kappa_d z} & z > 0 \\ B\, e^{+\kappa_m z} & z < 0 \end{cases}
+            \qquad (\text{factor } e^{i(\beta x - \omega t)} \text{ omitted})
+            \]
+            <p>Faraday's law gives \(H_x = \dfrac{i}{\omega\mu_0}\dfrac{\partial E_y}{\partial z}\). Continuity at \(z = 0\) requires:</p>
+            <ul>
+                <li>\(E_y\) continuous: \(A = B\)</li>
+                <li>\(H_x\) continuous: \(-\kappa_d A = \kappa_m B\)</li>
+            </ul>
+            <p>Hence</p>
+            \[
+            A(\kappa_d + \kappa_m) = 0
+            \]
+            <p>Since \(\mathrm{Re}\,\kappa_d, \mathrm{Re}\,\kappa_m > 0\), we get \(A = B = 0\). <strong>No TE surface mode exists.</strong></p>
+
+            <h3>3. TM polarisation (\(H_y, E_x, E_z\))</h3>
+            \[
+            H_y = \begin{cases} A\, e^{-\kappa_d z} & z > 0 \\ B\, e^{+\kappa_m z} & z < 0 \end{cases}
+            \]
+            <p>The Ampère–Maxwell law gives</p>
+            \[
+            E_x = -\frac{i}{\omega\varepsilon_0\varepsilon_j}\frac{\partial H_y}{\partial z}, \qquad E_z = -\frac{\beta}{\omega\varepsilon_0\varepsilon_j}H_y
+            \]
+            <p>Continuity of \(H_y\) gives \(A = B\), and continuity of \(E_x\) gives</p>
+            \[
+            \frac{\kappa_d}{\varepsilon_d} = -\frac{\kappa_m}{\varepsilon_m}
+            \]
+            <p>This has a non-trivial solution when \(\mathrm{Re}\,\varepsilon_m < 0\), as in a metal. It leads to</p>
+            \[
+            \boxed{\beta = \frac{\omega}{c}\sqrt{\frac{\varepsilon_d\,\varepsilon_m}{\varepsilon_d + \varepsilon_m}}}
+            \]
+            <p>A bound propagating mode requires \(\mathrm{Re}\,\varepsilon_m < -\varepsilon_d\).</p>
+
+            <h3>4. Conclusion</h3>
+            <p>Only TM waves have an electric field normal to the interface, which can create the oscillating surface charge. <strong>SPPs are therefore TM-polarised only.</strong></p>
+
+        </div>
+    </details>
+</div>
+
+<div class="problem">
+    <p class="problem-tag">Problem 5</p>
+    <p>a. Define quasi-particles. Give two examples of quasi-particles studied in the course and explain them.<br>
+    b. Explain Anderson localisation using illustrations.</p>
+
+    <details class="solution">
+        <summary>Solution</summary>
+        <div class="solution-body">
+
+            <h3>(a) Quasi-particles</h3>
+            <p>A quasi-particle is an elementary excitation of an interacting many-body system that behaves like a particle, with its own energy, momentum (or crystal momentum) and a finite lifetime. It exists only within the medium.</p>
+
+            <p><strong>1. Surface plasmon polariton.</strong> A collective oscillation of conduction electrons coupled to light at a metal–dielectric interface. It is TM-polarised, confined to the surface and decays as it propagates:</p>
+            \[
+            E = \hbar\omega, \qquad k_{SPP} = \frac{\omega}{c}\sqrt{\frac{\varepsilon_m\varepsilon_d}{\varepsilon_m + \varepsilon_d}}
+            \]
+
+            <p><strong>2. Exciton.</strong> A bound electron–hole pair in a semiconductor or insulator, held together by Coulomb attraction. It is electrically neutral and can transport energy. For a Wannier–Mott exciton in a bulk semiconductor, at zero centre-of-mass momentum:</p>
+            \[
+            E_n = E_g - \frac{\mu e^4}{32\pi^2\varepsilon_0^2\varepsilon_r^2\hbar^2 n^2}
+            \]
+            <p>where \(\mu\) is the reduced mass. Wannier–Mott excitons are large and weakly bound. Frenkel excitons are tightly bound and localised, as in molecular crystals.</p>
+
+            <h3>(b) Anderson localisation</h3>
+            <p>Anderson localisation is the absence of diffusion of waves in a sufficiently disordered medium, caused by interference between multiply scattered paths. States change from extended to exponentially localised:</p>
+            \[
+            |\psi(\mathbf{r})| \sim e^{-|\mathbf{r} - \mathbf{r}_0|/\xi}
+            \]
+            <p>where \(\xi\) is the localisation length.</p>
+
+            <svg class="kr" viewBox="0 0 500 250" role="img" aria-label="Extended state in an ordered lattice and localised state in a disordered lattice">
+                <path class="ac" d="M40 50Q50 16 60 50T80 50T100 50T120 50T140 50T160 50T180 50T200 50T220 50T240 50T260 50T280 50T300 50T320 50T340 50T360 50T380 50T400 50T420 50T440 50T460 50"/>
+                <g style="fill:var(--text)"><circle cx="60" cy="85" r="4"/><circle cx="110" cy="85" r="4"/><circle cx="160" cy="85" r="4"/><circle cx="210" cy="85" r="4"/><circle cx="260" cy="85" r="4"/><circle cx="310" cy="85" r="4"/><circle cx="360" cy="85" r="4"/><circle cx="410" cy="85" r="4"/></g>
+                <text x="40" y="18">Ordered: extended (Bloch) state</text>
+
+                <path class="ac" d="M40 160H140Q150 170 160 160Q170 142 180 160Q190 190 200 160Q210 116 220 160Q230 224 240 160Q250 70 260 160Q270 224 280 160Q290 116 300 160Q310 190 320 160Q330 142 340 160Q350 170 360 160H460"/>
+                <path class="da" d="M140 156C190 150 225 125 250 115C275 125 310 150 360 156"/>
+                <g style="fill:var(--text)"><circle cx="55" cy="210" r="4"/><circle cx="92" cy="203" r="4"/><circle cx="158" cy="214" r="4"/><circle cx="187" cy="205" r="4"/><circle cx="262" cy="212" r="4"/><circle cx="337" cy="202" r="4"/><circle cx="361" cy="213" r="4"/><circle cx="442" cy="206" r="4"/></g>
+                <text x="40" y="115">Disordered: localised state</text>
+                <text x="300" y="130">envelope e<tspan dy="-6" font-size="10">−|x−x₀|/ξ</tspan></text>
+                <text x="160" y="242">dots: scattering sites</text>
+            </svg>
+
+            <p><strong>Origin: coherent backscattering.</strong> A closed scattering loop can be traversed in two opposite directions. In a time-reversal-symmetric medium both paths acquire the same phase and interfere constructively at the origin:</p>
+            \[
+            |A_1 + A_2|^2 = 4|A|^2 \quad \text{instead of } 2|A|^2 \quad (|A_1| = |A_2| = |A|)
+            \]
+            <p>The enhanced probability of return suppresses transport.</p>
+
+            <svg class="kr" viewBox="0 0 500 220" role="img" aria-label="Two time-reversed scattering paths around a closed loop">
+                <path class="ac" marker-end="url(#kr-a)" d="M40 105L150 105"/>
+                <path class="ac" d="M150 105L230 40L350 65L370 155L250 180L150 105"/>
+                <path class="lk" stroke-dasharray="7 4" d="M150 117L250 192L380 163L358 55L228 28L142 98"/>
+                <path class="ac" marker-end="url(#kr-a)" d="M230 40L295 53.5"/>
+                <path class="lk" marker-end="url(#kr-a)" d="M250 192L315 177.5"/>
+                <path class="lk" marker-end="url(#kr-a)" d="M142 118L40 118"/>
+                <g style="fill:var(--text)"><circle cx="148" cy="108" r="6"/><circle cx="229" cy="35" r="6"/><circle cx="354" cy="60" r="6"/><circle cx="375" cy="159" r="6"/><circle cx="250" cy="186" r="6"/></g>
+                <text x="40" y="95">incident</text><text x="40" y="138">backscattered</text>
+                <text x="270" y="105">path 1 (solid)</text><text x="270" y="130">path 2 (dashed)</text>
+            </svg>
+
+            <p><strong>Conditions and signatures</strong></p>
+            <ul>
+                <li>Ioffe–Regel criterion for strong scattering in 3D: \(k\,\ell^* \lesssim 1\), where \(\ell^*\) is the transport mean free path.</li>
+                <li>In scaling theory (non-interacting, time-reversal and spin-rotation symmetric systems), all states are localised in 1D and 2D, although \(\xi\) can be very large. In 3D a mobility edge separates localised and extended states.</li>
+                <li>Transmission falls exponentially with sample length, \(T \sim e^{-L/\xi}\), instead of as \(1/L\) for diffusion.</li>
+                <li>It is a general wave effect, seen with electrons, light, microwaves, ultrasound and cold atoms. Its observation with light in 3D has been especially difficult.</li>
+            </ul>
+
+        </div>
+    </details>
+</div>
+
+        <hr>  
+    </div>
+</body>
+</html>

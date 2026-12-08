@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Band Gap and Cooperative Effects for Photons & Nanoscale Optical Interactions</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        window.MathJax = {
+            options: { enableMenu: false }
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+    <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+    <div id="navigation">
+        <nav class="concept-nav" aria-label="Concept navigation">
+            <a class="nav-btn prev" href="1.html" rel="prev">\(\leftarrow\) Basics for Nano Photonics</a>
+
+            <a class="nav-btn home" href="../index.html">Contents</a>
+
+            <a class="nav-btn next" href="3.html" rel="next">Nanoscale Confinement of Electronic Interactions & Co-operative Emissions \(\rightarrow\)</a>
+        </nav>
+    </div>
+    <div id="title">
+        <h2>Band Gap and Cooperative Effects for Photons & Nanoscale Optical Interactions</h2>
+        <hr>
+    </div>
+    <div id="chapter">
+
+		<h3>ELECTRON INSIDE A CRYSTAL</h3>
+
+<p>The atoms of a crystal are arranged periodically, so the potential seen by an electron can be approximated by a <strong>periodic potential</strong> of period \(a\). A simple version is a row of square wells and barriers, the <strong>Bloch (Kronig–Penney) model</strong>.</p>
+
+<svg viewBox="0 0 640 180" width="100%" style="max-width:640px;display:block;margin:1rem auto;" fill="none" stroke="currentColor" stroke-width="1.5" role="img" aria-label="Periodic square potential of period a: narrow barriers of height U0 separated by wells, repeating along x">
+  <defs>
+    <marker id="arr12" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="currentColor" stroke="none"/>
+    </marker>
+  </defs>
+
+  <!-- axes -->
+  <line x1="25" y1="150" x2="25" y2="30" marker-end="url(#arr12)"/>
+  <line x1="25" y1="110" x2="615" y2="110" marker-end="url(#arr12)" opacity=".6"/>
+  <line x1="25" y1="60" x2="600" y2="60" stroke-dasharray="3 5" opacity=".35"/>
+
+  <!-- periodic potential -->
+  <path d="M40 110 V60 H60 V110 H100 V60 H120 V110 H160 V60 H180 V110 H220 V60 H240 V110 H280 V60 H300 V110 H340 V60 H360 V110 H400 V60 H420 V110 H460 V60 H480 V110 H520 V60 H540 V110 H580" stroke="#2563eb" stroke-width="2.5" stroke-linejoin="miter"/>
+
+  <!-- period a -->
+  <line x1="100" y1="140" x2="160" y2="140" marker-start="url(#arr12)" marker-end="url(#arr12)"/>
+  <line x1="100" y1="118" x2="100" y2="146" stroke-dasharray="2 3" opacity=".5"/>
+  <line x1="160" y1="118" x2="160" y2="146" stroke-dasharray="2 3" opacity=".5"/>
+
+  <g fill="currentColor" stroke="none" font-size="14" font-family="inherit">
+    <text x="25" y="22" text-anchor="middle">U</text>
+    <text x="612" y="130" text-anchor="end">x</text>
+    <text x="18" y="64" text-anchor="end">U₀</text>
+    <text x="18" y="114" text-anchor="end">0</text>
+    <text x="130" y="162" text-anchor="middle">a</text>
+    <text x="440" y="162" text-anchor="middle" font-size="13">U(x) = U(x + a)</text>
+  </g>
+</svg>
+<p><em>Periodic potential: the same pattern repeats every distance \(a\).</em></p>
+
+<p>The electron obeys the time-independent Schrödinger equation:</p>
+\[
+\frac{d^2\psi}{dx^2} + \frac{2m(E - U)}{\hbar^2}\,\psi = 0, \qquad U(x) = U(x + a)
+\]
+
+<h4>Bloch's theorem</h4>
+<p>Because the potential repeats, the wave function can only change by a phase factor when shifted by one period:</p>
+\[
+\psi(x + a) = e^{ika}\,\psi(x)
+\]
+
+<p>The phase factor has magnitude 1, so the probability density is the same in every cell:</p>
+\[
+|\psi(x + a)|^2 = |\psi(x)|^2
+\]
+
+<ul>
+<li>This makes physical sense: all unit cells are identical, so the electron is equally likely to be found in any of them.</li>
+<li>An equivalent form is \(\psi(x) = e^{ikx}u(x)\), where \(u(x + a) = u(x)\): a plane wave modulated by the periodic crystal pattern.</li>
+</ul>
+
+<h3>RECAP: PARTICLE IN A 1D BOX</h3>
+
+<p>A particle between infinite potential walls a distance \(L\) apart:</p>
+
+<svg viewBox="0 0 640 190" width="100%" style="max-width:640px;display:block;margin:1rem auto;" fill="none" stroke="currentColor" stroke-width="1.5" role="img" aria-label="Infinite potential well of width L with V equal to zero inside and V equal to infinity outside the walls">
+  <defs>
+    <marker id="arr13" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="currentColor" stroke="none"/>
+    </marker>
+  </defs>
+
+  <rect x="250" y="30" width="140" height="100" fill="#2563eb" stroke="none" opacity=".08"/>
+  <line x1="250" y1="25" x2="250" y2="130" stroke-width="3.5"/>
+  <line x1="390" y1="25" x2="390" y2="130" stroke-width="3.5"/>
+  <line x1="250" y1="130" x2="390" y2="130" stroke-width="3.5"/>
+
+  <line x1="250" y1="158" x2="390" y2="158" marker-start="url(#arr13)" marker-end="url(#arr13)"/>
+
+  <g fill="currentColor" stroke="none" font-size="14" font-family="inherit">
+    <text x="236" y="82" text-anchor="end">V = ∞</text>
+    <text x="404" y="82">V = ∞</text>
+    <text x="320" y="85" text-anchor="middle">V = 0</text>
+    <text x="320" y="178" text-anchor="middle">L</text>
+  </g>
+</svg>
+<p><em>Infinite potential walls: the particle is confined to \(0 < x < L\).</em></p>
+
+\[
+E_n = \frac{n^2h^2}{8mL^2} = \frac{\hbar^2k^2}{2m}, \qquad k = \frac{n\pi}{L}, \quad n = 1, 2, 3, \dots
+\]
+
+<h3>DISPERSION RELATION FOR A PARTICLE IN A 1D BOX</h3>
+
+<p>A free particle has a continuous parabola \(E = \hbar^2k^2/2m\). In the box, \(k\) can only take the values \(n\pi/L\), so the \(E\)–\(k\) relation is a set of <strong>discrete points</strong> that lie on that parabola:</p>
+
+<svg viewBox="0 0 640 270" width="100%" style="max-width:640px;display:block;margin:1rem auto;" fill="none" stroke="currentColor" stroke-width="1.5" role="img" aria-label="Energy versus wave number for a particle in a 1D box: discrete points at k equal to n pi over L lying on a dashed parabola; hollow points at negative k are the same states">
+  <defs>
+    <marker id="arr14" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="currentColor" stroke="none"/>
+    </marker>
+  </defs>
+
+  <!-- axes -->
+  <line x1="320" y1="230" x2="320" y2="12" marker-end="url(#arr14)"/>
+  <line x1="25" y1="230" x2="618" y2="230" marker-end="url(#arr14)"/>
+
+  <!-- free-particle parabola (reference) -->
+  <polyline stroke-dasharray="5 4" opacity=".5" stroke-linejoin="round" points="40,38 75,83 110,122 145,155 180,182 215,203 250,218 285,227 320,230 355,227 390,218 425,203 460,182 495,155 530,122 565,83 600,38"/>
+
+  <!-- ticks -->
+  <g stroke-width="1.2">
+    <line x1="390" y1="226" x2="390" y2="234"/>
+    <line x1="460" y1="226" x2="460" y2="234"/>
+    <line x1="530" y1="226" x2="530" y2="234"/>
+    <line x1="600" y1="226" x2="600" y2="234"/>
+    <line x1="250" y1="226" x2="250" y2="234"/>
+    <line x1="180" y1="226" x2="180" y2="234"/>
+    <line x1="110" y1="226" x2="110" y2="234"/>
+    <line x1="40" y1="226" x2="40" y2="234"/>
+  </g>
+
+  <!-- allowed states -->
+  <g fill="#2563eb" stroke="none">
+    <circle cx="390" cy="218" r="5.5"/>
+    <circle cx="460" cy="182" r="5.5"/>
+    <circle cx="530" cy="122" r="5.5"/>
+    <circle cx="600" cy="38" r="5.5"/>
+  </g>
+
+  <!-- negative-k counterparts (same states) -->
+  <g stroke-dasharray="2 2" opacity=".6">
+    <circle cx="250" cy="218" r="5.5"/>
+    <circle cx="180" cy="182" r="5.5"/>
+    <circle cx="110" cy="122" r="5.5"/>
+    <circle cx="40" cy="38" r="5.5"/>
+  </g>
+
+  <g fill="currentColor" stroke="none" font-size="12" font-family="inherit">
+    <text x="332" y="16" font-size="14">E</text>
+    <text x="612" y="216" font-size="14" text-anchor="end">k</text>
+    <text x="390" y="248" text-anchor="middle">π/L</text>
+    <text x="460" y="248" text-anchor="middle">2π/L</text>
+    <text x="530" y="248" text-anchor="middle">3π/L</text>
+    <text x="600" y="248" text-anchor="middle">4π/L</text>
+    <text x="250" y="248" text-anchor="middle">−π/L</text>
+    <text x="180" y="248" text-anchor="middle">−2π/L</text>
+    <text x="110" y="248" text-anchor="middle">−3π/L</text>
+    <text x="40" y="248" text-anchor="middle">−4π/L</text>
+    <text x="408" y="208">n = 1</text>
+    <text x="478" y="172">n = 2</text>
+    <text x="548" y="112">n = 3</text>
+    <text x="545" y="40">n = 4</text>
+    <text x="215" y="140" text-anchor="middle">n &lt; 0: same states</text>
+    <text x="430" y="62" text-anchor="middle">dashed: free particle</text>
+    <text x="430" y="78" text-anchor="middle">E = ħ²k²/2m</text>
+  </g>
+</svg>
+<p><em>Only the points \(k = n\pi/L\) are allowed. The spacing in \(k\) is \(\pi/L\), so a longer box gives more closely spaced points.</em></p>
+
+<p><strong>Can \(k\) be negative here?</strong> The wave function \(\sin(n\pi x/L)\) is a standing wave, a superposition of a \(+k\) and a \(-k\) travelling wave. Replacing \(n\) by \(-n\) only flips the sign of \(\psi\), which is the same state. So only \(n = 1, 2, 3, \dots\) count as distinct states (the filled points).</p>
+
+<div class="problem">
+
+<p class="problem-tag">Example 1</p>
+
+<p>An electron is in a 1D box of width \(L = 1.0\ \text{nm}\). Find \(k\) and \(E\) for \(n = 1, 2, 3\). Take \(\hbar = 1.05\times10^{-34}\ \text{J·s}\), \(m_e = 9.1\times10^{-31}\ \text{kg}\), \(1\ \text{eV} = 1.6\times10^{-19}\ \text{J}\).</p>
+
+<details class="solution">
+
+<summary>Solution</summary>
+
+<div class="solution-body">
+
+<p><strong>Idea:</strong> Use \(k_n = n\pi/L\) and \(E_n = \hbar^2k_n^2/2m\). Since \(E_n \propto n^2\), find \(E_1\) and scale.</p>
+\[
+k_1 = \frac{\pi}{L} = 3.14\times10^{9}\ \text{m}^{-1}, \quad k_2 = 6.28\times10^{9}\ \text{m}^{-1}, \quad k_3 = 9.42\times10^{9}\ \text{m}^{-1}
+\]
+\[
+E_1 = \frac{\hbar^2k_1^2}{2m} = \frac{(1.05\times10^{-34})^2(3.14\times10^{9})^2}{2(9.1\times10^{-31})} \approx 6.0\times10^{-20}\ \text{J} \approx 0.37\ \text{eV}
+\]
+\[
+E_2 = 4E_1 \approx 1.5\ \text{eV}, \qquad E_3 = 9E_1 \approx 3.4\ \text{eV}
+\]
+
+<p class="answer"><strong>Answer:</strong> \((k, E)\) = \((3.14\times10^{9}\ \text{m}^{-1},\ 0.37\ \text{eV})\), \((6.28\times10^{9}\ \text{m}^{-1},\ 1.5\ \text{eV})\), \((9.42\times10^{9}\ \text{m}^{-1},\ 3.4\ \text{eV})\). These are the first three points on the dispersion plot.</p>
+
+</div>
+
+</details>
+
+</div>
+
+<h3>DISPERSION RELATION OF AN ELECTRON INSIDE A CRYSTAL</h3>
+
+<p>In the periodic potential, the \(E\)–\(k\) curve is parabola-like near \(k = 0\), but it breaks at the dashed lines \(k = \pm\dfrac{\pi}{a},\ \pm\dfrac{2\pi}{a},\dots\), leaving gaps in energy:</p>
+
+<svg viewBox="0 0 640 300" width="100%" style="max-width:640px;display:block;margin:1rem auto;" fill="none" stroke="currentColor" stroke-width="1.5" role="img" aria-label="Electron dispersion in a crystal: E versus k is parabola-like near zero and breaks at k equal to plus or minus pi over a and plus or minus 2 pi over a, with band gaps (forbidden energies) at these points">
+  <defs>
+    <marker id="arr15" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="currentColor" stroke="none"/>
+    </marker>
+  </defs>
+
+  <!-- gap strips -->
+  <rect x="40" y="201" width="560" height="30" fill="#d97706" stroke="none" opacity=".14"/>
+  <rect x="40" y="97.5" width="560" height="30" fill="#d97706" stroke="none" opacity=".14"/>
+
+  <!-- Brillouin-zone boundaries -->
+  <g stroke-dasharray="4 5" opacity=".45">
+    <line x1="100" y1="30" x2="100" y2="266"/>
+    <line x1="210" y1="30" x2="210" y2="266"/>
+    <line x1="430" y1="30" x2="430" y2="266"/>
+    <line x1="540" y1="30" x2="540" y2="266"/>
+  </g>
+
+  <!-- axes -->
+  <line x1="320" y1="266" x2="320" y2="14" marker-end="url(#arr15)"/>
+  <line x1="30" y1="260" x2="615" y2="260" marker-end="url(#arr15)"/>
+
+  <!-- bands (right side) -->
+  <g stroke="#2563eb" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+    <polyline points="320,260 340,258.8 360,255.2 380,249.3 400,241 415,235.5 425,232 430,231"/>
+    <polyline points="430,201 440,198 460,180 480,160 500,143 520,132 535,128 540,127.5"/>
+    <polyline points="540,97.5 548,95 560,87 575,72 590,55"/>
+    <!-- bands (left side, mirror) -->
+    <polyline points="320,260 300,258.8 280,255.2 260,249.3 240,241 225,235.5 215,232 210,231"/>
+    <polyline points="210,201 200,198 180,180 160,160 140,143 120,132 105,128 100,127.5"/>
+    <polyline points="100,97.5 92,95 80,87 65,72 50,55"/>
+  </g>
+
+  <g fill="currentColor" stroke="none" font-size="13" font-family="inherit">
+    <text x="332" y="18" font-size="14">E</text>
+    <text x="612" y="278" font-size="14" text-anchor="end">k</text>
+    <text x="100" y="282" text-anchor="middle">−2π/a</text>
+    <text x="210" y="282" text-anchor="middle">−π/a</text>
+    <text x="320" y="282" text-anchor="middle">0</text>
+    <text x="430" y="282" text-anchor="middle">π/a</text>
+    <text x="540" y="282" text-anchor="middle">2π/a</text>
+    <text x="320" y="220" text-anchor="middle" fill="#b45309">band gap (forbidden energies)</text>
+    <text x="320" y="116" text-anchor="middle" fill="#b45309">band gap</text>
+  </g>
+</svg>
+<p><em>Within each allowed band, \(E\) varies with \(k\). Between bands there are no allowed states.</em></p>
+
+<ul>
+<li><strong>Band gap:</strong> a range of <strong>forbidden energies</strong>, i.e. energies for which the Schrödinger equation has no allowed solution in the crystal.</li>
+<li>The gaps open at \(k = n\pi/a\), where the electron wavelength is \(\lambda = 2a/n\). There the periodic lattice strongly reflects the wave (Bragg reflection), forming standing waves with two different energies, and so a gap appears between them.</li>
+<li>Far from these points the curve follows the free-electron parabola closely.</li>
+</ul>
+
+<div class="problem">
+
+<p class="problem-tag">Problem 1</p>
+
+<p>An electron in a crystal with lattice constant \(a = 0.40\ \text{nm}\) has Bloch wave vector \(k = 1.0\times10^{9}\ \text{m}^{-1}\). Find the phase change between neighbouring cells, and show that \(|\psi(x + a)|^2 = |\psi(x)|^2\).</p>
+
+<details class="solution">
+
+<summary>Solution</summary>
+
+<div class="solution-body">
+
+<p><strong>Idea:</strong> Bloch's theorem gives \(\psi(x+a) = e^{ika}\psi(x)\), so the phase change per cell is \(ka\).</p>
+\[
+ka = (1.0\times10^{9})(0.40\times10^{-9}) = 0.40\ \text{rad} \approx 23^\circ
+\]
+\[
+|\psi(x + a)|^2 = |e^{ika}|^2\,|\psi(x)|^2 = (1)\,|\psi(x)|^2
+\]
+<p>since \(|e^{i\theta}| = 1\) for real \(\theta\).</p>
+
+<p class="answer"><strong>Answer:</strong> The phase changes by \(0.40\ \text{rad}\) per cell, but the probability density is identical in every cell.</p>
+
+</div>
+
+</details>
+
+</div>
+
+<div class="problem">
+
+<p class="problem-tag">Problem 2</p>
+
+<p>For the same crystal (\(a = 0.40\ \text{nm}\)), find the wave number \(k\) of the first band gap, the corresponding electron wavelength, and the free-electron energy at that \(k\). Take \(h = 6.6\times10^{-34}\ \text{J·s}\), \(m_e = 9.1\times10^{-31}\ \text{kg}\), \(1\ \text{eV} = 1.6\times10^{-19}\ \text{J}\).</p>
+
+<details class="solution">
+
+<summary>Solution</summary>
+
+<div class="solution-body">
+
+<p><strong>Idea:</strong> The first gap is at \(k = \pi/a\). Use \(\lambda = 2\pi/k\) and \(E = \hbar^2k^2/2m\).</p>
+\[
+k = \frac{\pi}{a} = \frac{\pi}{0.40\times10^{-9}} \approx 7.9\times10^{9}\ \text{m}^{-1}, \qquad
+\lambda = \frac{2\pi}{k} = 2a = 0.80\ \text{nm}
+\]
+\[
+E = \frac{\hbar^2k^2}{2m} = \frac{h^2}{8ma^2} = \frac{(6.6\times10^{-34})^2}{8(9.1\times10^{-31})(0.40\times10^{-9})^2} \approx 3.7\times10^{-19}\ \text{J} \approx 2.3\ \text{eV}
+\]
+
+<p class="answer"><strong>Answer:</strong> \(k = \pi/a \approx 7.9\times10^{9}\ \text{m}^{-1}\) with \(\lambda = 2a = 0.80\ \text{nm}\). The gap opens near \(E \approx 2.3\ \text{eV}\).</p>
+
+</div>
+
+</details>
+
+</div>
+
+<h3>BAND THEORY (KRONIG–PENNEY MODEL)</h3>
+
+<p>An electron in a periodic potential of period \(a\) has \(\psi(x+a) = e^{ika}\psi(x)\). Shifting \(k\) by \(2\pi/a\) gives the same state, so it is enough to plot \(E(k)\) for \(-\dfrac{\pi}{a} < k \le \dfrac{\pi}{a}\) (the first Brillouin zone).</p>
+
+<h3>DISPERSION RELATION OF AN ELECTRON IN A PERIODIC POTENTIAL</h3>
+
+<svg viewBox="0 0 640 300" width="100%" style="max-width:640px;display:block;margin:1rem auto;" fill="none" stroke="currentColor" stroke-width="1.5" role="img" aria-label="Energy bands of an electron in a periodic potential between k equals minus pi over a and plus pi over a: three allowed bands separated by band gaps">
+  <defs>
+    <marker id="arr16" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="currentColor" stroke="none"/>
+    </marker>
+  </defs>
+
+  <!-- band gaps -->
+  <rect x="130" y="150" width="400" height="40" fill="#d97706" stroke="none" opacity=".14"/>
+  <rect x="130" y="50" width="400" height="20" fill="#d97706" stroke="none" opacity=".14"/>
+
+  <!-- zone edges -->
+  <g stroke-dasharray="4 5" opacity=".5">
+    <line x1="130" y1="15" x2="130" y2="268"/>
+    <line x1="530" y1="15" x2="530" y2="268"/>
+  </g>
+
+  <!-- axes -->
+  <line x1="330" y1="262" x2="330" y2="10" marker-end="url(#arr16)"/>
+  <line x1="60" y1="260" x2="615" y2="260" marker-end="url(#arr16)"/>
+
+  <!-- bands -->
+  <g stroke="#2563eb" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+    <polyline points="130,190 155,192.7 180,200.2 205,211.6 230,225 255,238.4 280,249.8 305,257.3 330,260 355,257.3 380,249.8 405,238.4 430,225 455,211.6 480,200.2 505,192.7 530,190"/>
+    <polyline points="130,150 155,147 180,138.3 205,125.3 230,110 255,94.7 280,81.7 305,73 330,70 355,73 380,81.7 405,94.7 430,110 455,125.3 480,138.3 505,147 530,150"/>
+    <polyline points="130,25 155,26 180,28.7 205,32.7 230,37.5 255,42.3 280,46.3 305,49 330,50 355,49 380,46.3 405,42.3 430,37.5 455,32.7 480,28.7 505,26 530,25"/>
+  </g>
+
+  <g fill="currentColor" stroke="none" font-size="13" font-family="inherit">
+    <text x="342" y="16" font-size="14">E</text>
+    <text x="612" y="278" font-size="14" text-anchor="end">k</text>
+    <text x="130" y="284" text-anchor="middle">−π/a</text>
+    <text x="330" y="284" text-anchor="middle">0</text>
+    <text x="530" y="284" text-anchor="middle">π/a</text>
+    <text x="545" y="195" font-size="12">band 1</text>
+    <text x="545" y="154" font-size="12">band 2</text>
+    <text x="545" y="29" font-size="12">band 3</text>
+    <text x="230" y="174" text-anchor="middle" fill="#b45309">band gap</text>
+    <text x="430" y="65" text-anchor="middle" font-size="11" fill="#b45309">band gap</text>
+  </g>
+</svg>
+<p><em>Reduced-zone plot. Each curve is an allowed band. The shaded strips are band gaps, where no energy levels exist.</em></p>
+
+<ul>
+<li>Near the bottom of the lowest band, \(E\) rises like a parabola, much like a free electron.</li>
+<li>Each band flattens out at the zone edges \(k = \pm\pi/a\) (slope \(dE/dk = 0\)).</li>
+<li>Between bands there are <strong>forbidden energies</strong> (band gaps).</li>
+</ul>
+
+<h3>EFFECTIVE MASS</h3>
+
+<p>For a free electron, \(F = ma\). Inside a crystal, the force on the electron has two parts:</p>
+\[
+F = F_{\text{external}} + F_{\text{internal}}
+\]
+
+<ul>
+<li>\(F_{\text{external}}\) is the applied force, e.g. from an electric field \(\mathcal{E}\): \(F = -e\mathcal{E}\).</li>
+<li>\(F_{\text{internal}}\) is the force from the periodic potential of the lattice. It is complicated, so we avoid computing it.</li>
+</ul>
+
+<p>Instead, we let the electron respond to the external force alone, \(F_{\text{external}} = m^{*}a\), with an <strong>effective mass</strong> \(m^{*}\) that hides the lattice effects. It is set by the curvature of the \(E\)–\(k\) curve:</p>
+\[
+m^{*} = \left(\frac{1}{\hbar^2}\frac{d^2E}{dk^2}\right)^{-1}
+\]
+
+<p><strong>Where it comes from:</strong> the group velocity is \(v = \dfrac{1}{\hbar}\dfrac{dE}{dk}\) and an external force changes \(k\) as \(\hbar\dfrac{dk}{dt} = F_{\text{external}}\). Then</p>
+\[
+a = \frac{dv}{dt} = \frac{1}{\hbar}\frac{d^2E}{dk^2}\frac{dk}{dt} = \frac{1}{\hbar^2}\frac{d^2E}{dk^2}\,F_{\text{external}}
+\]
+
+<h4>Check: free electron</h4>
+<p>For \(E = \dfrac{\hbar^2k^2}{2m}\):</p>
+\[
+\frac{dE}{dk} = \frac{2\hbar^2k}{2m} = \frac{\hbar^2k}{m}, \qquad
+\frac{d^2E}{dk^2} = \frac{2\hbar^2}{2m} = \frac{\hbar^2}{m}
+\quad\Rightarrow\quad
+\boxed{m^{*} = m}
+\]
+
+<p>A free electron has no lattice force, so its effective mass is just its ordinary mass.</p>
+
+<h4>Curvature and sign of \(m^{*}\)</h4>
+
+<svg viewBox="0 0 640 280" width="100%" style="max-width:640px;display:block;margin:1rem auto;" fill="none" stroke="currentColor" stroke-width="1.5" role="img" aria-label="Two bands: an upper band curving upward with positive effective mass and a lower band curving downward with negative effective mass at k equals zero; a dashed vertical line joins a state in the lower band to a state in the upper band at the same k">
+  <defs>
+    <marker id="arr17" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="currentColor" stroke="none"/>
+    </marker>
+  </defs>
+
+  <!-- axes -->
+  <line x1="250" y1="245" x2="250" y2="10" marker-end="url(#arr17)"/>
+  <line x1="30" y1="245" x2="455" y2="245" marker-end="url(#arr17)"/>
+
+  <!-- upper band (curves up) -->
+  <polyline stroke="#2563eb" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="50,25 100,51.3 150,70 200,81.3 250,85 300,81.3 350,70 400,51.3 450,25"/>
+  <!-- lower band (curves down) -->
+  <polyline stroke="#d97706" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="50,230 100,181.9 150,147.5 200,126.9 250,120 300,126.9 350,147.5 400,181.9 450,230"/>
+
+  <!-- transition at fixed k -->
+  <line x1="350" y1="74" x2="350" y2="143" stroke-dasharray="4 4"/>
+  <circle cx="350" cy="70" r="4.5" fill="#2563eb" stroke="none"/>
+  <circle cx="350" cy="147.5" r="4.5" fill="#d97706" stroke="none"/>
+
+  <g fill="currentColor" stroke="none" font-size="13" font-family="inherit">
+    <text x="262" y="16" font-size="14">E</text>
+    <text x="452" y="262" font-size="14" text-anchor="end">k</text>
+    <text x="250" y="262" text-anchor="middle" font-size="12">0</text>
+    <text x="362" y="112" font-size="12">same k</text>
+
+    <text x="470" y="42" font-size="12">upper band:</text>
+    <text x="470" y="58" font-size="12">d²E/dk² &gt; 0</text>
+    <text x="470" y="74" font-size="12">m* &gt; 0</text>
+
+    <text x="470" y="128" font-size="12">lower band</text>
+    <text x="470" y="144" font-size="12">(near k = 0):</text>
+    <text x="470" y="160" font-size="12">d²E/dk² &lt; 0</text>
+    <text x="470" y="176" font-size="12">m* &lt; 0</text>
+  </g>
+</svg>
+<p><em>The upper band curves up and the lower band curves down at \(k = 0\). The dashed line joins two states with the same \(k\) in different bands.</em></p>
+
+<ul>
+<li><strong>Strong curvature</strong> (large \(d^2E/dk^2\)) gives a <strong>small</strong> \(m^{*}\): the electron responds easily to a force.</li>
+<li><strong>Flat band</strong> (small curvature) gives a <strong>large</strong> \(m^{*}\): a heavy, sluggish electron.</li>
+<li>At the bottom of a band the curvature is positive, so \(m^{*} > 0\). Near the top of a band it is negative, so \(m^{*} < 0\), and the electron accelerates opposite to the force, like a positively charged particle.</li>
+</ul>
+
+<div class="problem">
+
+<p class="problem-tag">Example 1</p>
+
+<p>Near the bottom of a band the energy is \(E = Ak^2\) with \(A = 3.0\times10^{-39}\ \text{J·m}^2\). Find the effective mass in units of the free-electron mass. Take \(\hbar = 1.05\times10^{-34}\ \text{J·s}\), \(m = 9.1\times10^{-31}\ \text{kg}\).</p>
+
+<details class="solution">
+
+<summary>Solution</summary>
+
+<div class="solution-body">
+
+<p><strong>Idea:</strong> Find the curvature \(d^2E/dk^2\), then use \(m^{*} = \hbar^2\big/\dfrac{d^2E}{dk^2}\).</p>
+\[
+\frac{d^2E}{dk^2} = 2A = 6.0\times10^{-39}\ \text{J·m}^2
+\]
+\[
+m^{*} = \frac{\hbar^2}{2A} = \frac{(1.05\times10^{-34})^2}{6.0\times10^{-39}} \approx 1.84\times10^{-30}\ \text{kg} \approx 2.0\,m
+\]
+
+<p class="answer"><strong>Answer:</strong> \(m^{*} \approx 2.0\,m\). The band is flatter than the free-electron parabola (which has \(A = \hbar^2/2m \approx 6.1\times10^{-39}\ \text{J·m}^2\)), so the electron is heavier.</p>
+
+</div>
+
+</details>
+
+</div>
+
+<div class="problem">
+
+<p class="problem-tag">Problem 1</p>
+
+<p>Near the top of a band the energy is \(E = E_{\text{top}} - Bk^2\) with \(B = 6.0\times10^{-39}\ \text{J·m}^2\). Find \(m^{*}\) and say what the sign means.</p>
+
+<details class="solution">
+
+<summary>Solution</summary>
+
+<div class="solution-body">
+
+<p><strong>Idea:</strong> The curvature is now negative, so \(m^{*}\) will be negative.</p>
+\[
+\frac{d^2E}{dk^2} = -2B = -1.2\times10^{-38}\ \text{J·m}^2
+\]
+\[
+m^{*} = \frac{\hbar^2}{-2B} = -\frac{(1.05\times10^{-34})^2}{1.2\times10^{-38}} \approx -9.2\times10^{-31}\ \text{kg} \approx -1.0\,m
+\]
+
+<p class="answer"><strong>Answer:</strong> \(m^{*} \approx -1.0\,m\). With a negative effective mass, \(a = F_{\text{external}}/m^{*}\) points opposite to the force. A force that pushes the electron one way makes it accelerate the other way, as if it were a positive charge (a "hole").</p>
+
+</div>
+
+</details>
+
+</div>
+
+<div class="problem">
+
+<p class="problem-tag">Problem 2</p>
+
+<p>An electric field \(\mathcal{E} = 1.0\times10^{3}\ \text{V/m}\) acts on an electron in a band with \(m^{*} = 0.50\,m\). Find the magnitude of its acceleration and compare it with a free electron. Take \(e = 1.6\times10^{-19}\ \text{C}\), \(m = 9.1\times10^{-31}\ \text{kg}\).</p>
+
+<details class="solution">
+
+<summary>Solution</summary>
+
+<div class="solution-body">
+
+<p><strong>Idea:</strong> The external force is \(F = -e\mathcal{E}\), and \(a = F/m^{*}\).</p>
+\[
+|F| = e\mathcal{E} = (1.6\times10^{-19})(1.0\times10^{3}) = 1.6\times10^{-16}\ \text{N}
+\]
+\[
+a = \frac{|F|}{m^{*}} = \frac{1.6\times10^{-16}}{0.50\times9.1\times10^{-31}} \approx 3.5\times10^{14}\ \text{m/s}^2
+\]
+\[
+a_{\text{free}} = \frac{|F|}{m} = \frac{1.6\times10^{-16}}{9.1\times10^{-31}} \approx 1.8\times10^{14}\ \text{m/s}^2
+\]
+
+<p class="answer"><strong>Answer:</strong> \(a \approx 3.5\times10^{14}\ \text{m/s}^2\), twice the free-electron value, because \(m^{*} = 0.5\,m\).</p>
+
+</div>
+
+</details>
+
+</div>
+
+<h3>EFFECTIVE MASS (\(m^*\)) IN CRYSTALLINE SOLIDS</h3>
+
+<p>Inside a crystal, an electron does not move through empty space; instead, it experiences a periodic electrostatic potential \(V(x)\) created by the regular array of positively charged ion cores separated by lattice constant \(a\):</p>
+
+\[
+V(x + a) = V(x)
+\]
+
+<p>By <strong>Bloch's theorem</strong>, the stationary eigenstates of an electron in a periodic potential take the form of a plane wave \(e^{ikx}\) modulated by a function \(u_k(x)\) that shares the exact periodicity of the crystal lattice:</p>
+
+\[
+\psi_k(x) = e^{ikx} u_k(x), \qquad u_k(x + a) = u_k(x)
+\]
+
+<svg viewBox="0 0 640 230" width="640" height="230" xmlns="http://www.w3.org/2000/svg" style="background:#ffffff; border:1px solid var(--rule, #d6d6d6); border-radius:6px; display:block; max-width:100%; height:auto; margin:1rem 0;">
+  <rect width="640" height="230" fill="#ffffff"/>
+  <defs>
+    <marker id="em-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1b1b1b"/>
+    </marker>
+  </defs>
+
+  <!-- LEFT PANEL: Periodic Crystal Potential V(x) -->
+  <foreignObject x="25" y="12" width="280" height="24" style="overflow:visible;">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="color:#1b1b1b; font-size:12px; text-align:center;">
+      <strong>Periodic Potential \(V(x + a) = V(x)\)</strong>
+    </div>
+  </foreignObject>
+
+  <!-- Periodic Potential Wells (Period a = 50 px, centers at 65, 115, 165, 215, 265) -->
+  <polyline points="35,62 53,62 55,156 75,156 77,62 103,62 105,156 125,156 127,62 153,62 155,156 175,156 177,62 203,62 205,156 225,156 227,62 253,62 255,156 275,156 277,62 298,62" fill="none" stroke="#1b1b1b" stroke-width="1.8"/>
+
+  <!-- Positive Ion Cores at Bottom of Wells -->
+  <circle cx="65" cy="170" r="6" fill="#8a1c1c" fill-opacity="0.18" stroke="#8a1c1c" stroke-width="1.2"/>
+  <circle cx="115" cy="170" r="6" fill="#8a1c1c" fill-opacity="0.18" stroke="#8a1c1c" stroke-width="1.2"/>
+  <circle cx="165" cy="170" r="6" fill="#8a1c1c" fill-opacity="0.18" stroke="#8a1c1c" stroke-width="1.2"/>
+  <circle cx="215" cy="170" r="6" fill="#8a1c1c" fill-opacity="0.18" stroke="#8a1c1c" stroke-width="1.2"/>
+  <circle cx="265" cy="170" r="6" fill="#8a1c1c" fill-opacity="0.18" stroke="#8a1c1c" stroke-width="1.2"/>
+
+  <!-- Lattice Periodicity Dimension a -->
+  <line x1="115" y1="182" x2="115" y2="198" stroke="#6a6a6a" stroke-width="1.1"/>
+  <line x1="165" y1="182" x2="165" y2="198" stroke="#6a6a6a" stroke-width="1.1"/>
+  <line x1="119" y1="193" x2="161" y2="193" stroke="#1b1b1b" stroke-width="1.4" marker-start="url(#em-arr)" marker-end="url(#em-arr)"/>
+  <foreignObject x="105" y="198" width="70" height="22" style="overflow:visible;">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="color:#1b1b1b; font-size:11.5px; text-align:center;">
+      Period \(a\)
+    </div>
+  </foreignObject>
+
+  <!-- Vertical Divider -->
+  <line x1="320" y1="20" x2="320" y2="212" stroke="#d6d6d6" stroke-width="1.2"/>
+
+  <!-- RIGHT PANEL: Bloch Wavefunction psi_k(x) = e^{ikx} u_k(x) -->
+  <foreignObject x="345" y="12" width="275" height="24" style="overflow:visible;">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="color:#1b1b1b; font-size:12px; text-align:center;">
+      <strong>Bloch Wave \(\psi_k(x) = e^{ikx} u_k(x)\)</strong>
+    </div>
+  </foreignObject>
+
+  <!-- Central Axis -->
+  <line x1="345" y1="118" x2="615" y2="118" stroke="#6a6a6a" stroke-width="1.2"/>
+
+  <!-- Plane Wave Envelope +/- cos(kx) -->
+  <path d="M 350 66 Q 415 66, 480 118 T 610 170" fill="none" stroke="#544eca" stroke-width="1.4" stroke-dasharray="4,3"/>
+  <path d="M 350 170 Q 415 170, 480 118 T 610 66" fill="none" stroke="#544eca" stroke-width="1.4" stroke-dasharray="4,3"/>
+
+  <!-- Modulated Bloch Wave -->
+  <path d="M 350 66 C 362 66, 368 158, 380 158 C 392 158, 398 76, 410 76 C 422 76, 428 144, 440 144 C 452 144, 458 98, 470 98 C 476 98, 480 118, 480 118 C 480 118, 484 138, 490 138 C 502 138, 508 92, 520 92 C 532 92, 538 160, 550 160 C 562 160, 568 78, 580 78 C 592 78, 598 170, 610 170" fill="none" stroke="#8a1c1c" stroke-width="2.1"/>
+
+  <!-- Legend / Annotations Right Panel -->
+  <foreignObject x="350" y="182" width="260" height="36" style="overflow:visible;">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="color:#1b1b1b; font-size:11.5px; text-align:center; line-height:1.3;">
+      <span style="color:#544eca;">--- Envelope \(e^{ikx}\)</span> &nbsp;|&nbsp; <span style="color:#8a1c1c;"><strong>— \(\psi_k(x)\)</strong></span><br/>
+      Lattice-periodic part: \(u_k(x) = u_k(x + a)\)
+    </div>
+  </foreignObject>
+</svg>
+
+<hr/>
+
+<h4>Derivation of the Effective Mass Formula</h4>
+
+<p>Because the periodic crystal potential exerts internal forces on the electron, its acceleration under an external electric field differs from that of a free electron in vacuum. Grouping all internal lattice interactions into an <strong>effective mass</strong> \(m^*\) allows us to treat the electron semiclassically as a free-like particle obeying \(F_{\text{ext}} = m^* a\):</p>
+
+<ol>
+<li><strong>Wave-Packet Group Velocity:</strong> An electron in a Bloch state moves with group velocity \(v_g = \dfrac{d\omega}{dk} = \dfrac{1}{\hbar}\dfrac{dE}{dk}\).</li>
+<li><strong>Acceleration Under an External Force:</strong> Differentiating \(v_g\) with respect to time and applying \(\hbar \dfrac{dk}{dt} = F_{\text{ext}}\) gives:
+\[
+a = \frac{dv_g}{dt} = \frac{1}{\hbar}\frac{d^2 E}{dk^2}\frac{dk}{dt} = \left(\frac{1}{\hbar^2}\frac{d^2 E}{dk^2}\right) F_{\text{ext}}
+\]
+</li>
+<li><strong>Effective Mass Definition:</strong> Comparing \(a = \dfrac{F_{\text{ext}}}{m^*}\) directly yields the <strong>effective mass</strong> in terms of the energy band curvature \(\dfrac{d^2E}{dk^2}\):
+\[
+m^* = \left(\frac{1}{\hbar^2}\frac{d^2 E}{dk^2}\right)^{-1} = \frac{\hbar^2}{d^2E / dk^2}
+\]
+</li>
+</ol>
+
+<p>Thus, \(m^*\) is inversely proportional to the curvature of the \(E(k)\) dispersion curve: strongly curved (wide) bands give a small effective mass (high carrier mobility), whereas flat (narrow) bands give a large effective mass.</p>
+
+<hr/>
+
+<h4>Band Curvature, Negative Effective Mass &amp; Holes (Quasiparticles)</h4>
+
+<p>Examining the \(E(k)\) diagram across the first Brillouin zone (\(-\frac{\pi}{a} \le k \le +\frac{\pi}{a}\)) explains how both positive and negative effective masses arise—and why vacant states in the valence band behave as positively charged particles:</p>
+
+<svg viewBox="0 0 640 275" width="640" height="275" xmlns="http://www.w3.org/2000/svg" style="background:#ffffff; border:1px solid var(--rule, #d6d6d6); border-radius:6px; display:block; max-width:100%; height:auto; margin:1rem 0;">
+  <rect width="640" height="275" fill="#ffffff"/>
+  <defs>
+    <marker id="bg-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1b1b1b"/>
+    </marker>
+  </defs>
+
+  <!-- LEFT PANEL: E(k) Band Diagram across First Brillouin Zone -->
+  <!-- Zone boundary guides at x = 60 (-pi/a) and x = 300 (+pi/a) -->
+  <line x1="60" y1="36" x2="60" y2="232" stroke="#d6d6d6" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <line x1="300" y1="36" x2="300" y2="232" stroke="#d6d6d6" stroke-width="1.2" stroke-dasharray="4,3"/>
+
+  <!-- Axes: k-axis (y = 232), E-axis at k = 0 (x = 180) -->
+  <line x1="42" y1="232" x2="322" y2="232" stroke="#1b1b1b" stroke-width="1.5"/>
+  <line x1="180" y1="236" x2="180" y2="26" stroke="#1b1b1b" stroke-width="1.5"/>
+
+  <!-- Conduction Band (C.B.): y = 83 + 29*cos(pi*(x-180)/120) -->
+  <polyline points="60,54.0 70,55.0 80,57.9 90,62.5 100,68.5 110,75.5 120,83.0 130,90.5 140,97.5 150,103.5 160,108.1 170,111.0 180,112.0 190,111.0 200,108.1 210,103.5 220,97.5 230,90.5 240,83.0 250,75.5 260,68.5 270,62.5 280,57.9 290,55.0 300,54.0" fill="none" stroke="#8a1c1c" stroke-width="2.4"/>
+
+  <!-- Valence Band (V.B.): y = 179 - 29*cos(pi*(x-180)/120) -->
+  <polyline points="60,208.0 70,207.0 80,204.1 90,199.5 100,193.5 110,186.5 120,179.0 130,171.5 140,164.5 150,158.5 160,153.9 170,151.0 180,150.0 190,151.0 200,153.9 210,158.5 220,164.5 230,171.5 240,179.0 250,186.5 260,193.5 270,199.5 280,204.1 290,207.0 300,208.0" fill="none" stroke="#544eca" stroke-width="2.4"/>
+
+  <!-- Band Gap Eg Arrows at x = 202 -->
+  <line x1="180" y1="112" x2="214" y2="112" stroke="#6a6a6a" stroke-width="1" stroke-dasharray="3,2"/>
+  <line x1="180" y1="150" x2="214" y2="150" stroke="#6a6a6a" stroke-width="1" stroke-dasharray="3,2"/>
+  <line x1="206" y1="115" x2="206" y2="147" stroke="#1b1b1b" stroke-width="1.3" marker-start="url(#bg-arr)" marker-end="url(#bg-arr)"/>
+
+  <!-- Labels Left Panel -->
+  <foreignObject x="155" y="10" width="24" height="22" style="overflow:visible;">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="color:#1b1b1b; font-size:12.5px; text-align:right;">
+      <strong>\(E\)</strong>
+    </div>
+  </foreignObject>
+  <foreignObject x="284" y="34" width="42" height="22" style="overflow:visible;">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="color:#8a1c1c; font-size:12px;">
+      <strong>C.B.</strong>
+    </div>
+  </foreignObject>
+  <foreignObject x="284" y="206" width="42" height="22" style="overflow:visible;">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="color:#544eca; font-size:12px;">
+      <strong>V.B.</strong>
+    </div>
+  </foreignObject>
+  <foreignObject x="212" y="120" width="32" height="22" style="overflow:visible;">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="color:#1b1b1b; font-size:12px;">
+      \(E_g\)
+    </div>
+  </foreignObject>
+  <foreignObject x="42" y="64" width="68" height="34" style="overflow:visible;">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="color:#6a6a6a; font-size:11px; line-height:1.25;">
+      \(-ve\) mass<br/>(zone edge)
+    </div>
+  </foreignObject>
+  <foreignObject x="40" y="236" width="42" height="22" style="overflow:visible;">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="color:#1b1b1b; font-size:11.5px; text-align:center;">
+      \(-\pi/a\)
+    </div>
+  </foreignObject>
+  <foreignObject x="172" y="236" width="16" height="20" style="overflow:visible;">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="color:#1b1b1b; font-size:11.5px; text-align:center;">
+      \(0\)
+    </div>
+  </foreignObject>
+  <foreignObject x="280" y="236" width="42" height="22" style="overflow:visible;">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="color:#1b1b1b; font-size:11.5px; text-align:center;">
+      \(+\pi/a\)
+    </div>
+  </foreignObject>
+  <foreignObject x="322" y="222" width="20" height="20" style="overflow:visible;">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="color:#1b1b1b; font-size:12px;">
+      \(k\)
+    </div>
+  </foreignObject>
+
+  <!-- Vertical Divider -->
+  <line x1="344" y1="22" x2="344" y2="255" stroke="#d6d6d6" stroke-width="1.2"/>
+
+  <!-- RIGHT PANEL: Electron vs. Hole Effective Mass near k = 0 -->
+  <foreignObject x="355" y="12" width="270" height="24" style="overflow:visible;">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="color:#1b1b1b; font-size:12px; text-align:center;">
+      <strong>Band Extremes Near \(k = 0\)</strong>
+    </div>
+  </foreignObject>
+
+  <!-- Upper Parabola (Conduction Band Bottom): y = 104 - 0.015*(x-455)^2 -->
+  <path d="M 395 50 Q 455 158 515 50" fill="none" stroke="#8a1c1c" stroke-width="2.3"/>
+  <!-- Conduction Electron (filled circle) -->
+  <circle cx="455" cy="98" r="5" fill="#8a1c1c"/>
+
+  <!-- Lower Parabola (Valence Band Top): y = 158 + 0.015*(x-455)^2 -->
+  <path d="M 395 212 Q 455 104 515 212" fill="none" stroke="#544eca" stroke-width="2.3"/>
+  <!-- Created Hole (hollow circle at top of V.B.) -->
+  <circle cx="455" cy="164" r="5.5" fill="#ffffff" stroke="#544eca" stroke-width="2"/>
+
+  <!-- Callouts Right Panel -->
+  <foreignObject x="515" y="56" width="120" height="44" style="overflow:visible;">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="color:#8a1c1c; font-size:11.5px; line-height:1.3;">
+      <strong>Electron (C.B.)</strong><br/>\(\frac{d^2E}{dk^2} &gt; 0 \implies +m_e^*\)
+    </div>
+  </foreignObject>
+
+  <foreignObject x="515" y="142" width="122" height="62" style="overflow:visible;">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="color:#544eca; font-size:11.5px; line-height:1.3;">
+      <strong>Hole Created (V.B.)</strong><br/>Electron: \(-m_e^* &lt; 0\)<br/><strong>Hole: \(+m_h^* &gt; 0\)</strong>
+    </div>
+  </foreignObject>
+
+  <foreignObject x="358" y="224" width="265" height="36" style="overflow:visible;">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="color:#1b1b1b; font-size:11.5px; text-align:center; line-height:1.3;">
+      <strong>Quasiparticle:</strong> collective crystal excitation behaving as a single particle
+    </div>
+  </foreignObject>
+</svg>
+
+<ul>
+<li><strong>Conduction Band Bottom (\(k \approx 0\)):</strong> The band curves upward (\(\frac{d^2E}{dk^2} &gt; 0\)), giving electrons a <strong>positive effective mass</strong> (\(+m_e^* &gt; 0\)). Near the Brillouin zone boundaries (\(k \approx \pm\frac{\pi}{a}\)), the band bends downward (\(\frac{d^2E}{dk^2} &lt; 0\)), yielding a <strong>negative effective mass</strong> due to Bragg reflection from the lattice.</li>
+<li><strong>Valence Band Top &amp; Hole Creation:</strong> Near \(k = 0\), the valence band curves downward (\(\frac{d^2E}{dk^2} &lt; 0\)), so an electron occupying a state near the valence band maximum has a negative effective mass (\(m_e^* &lt; 0\)). When an electron is excited across the band gap \(E_g\) into the conduction band, the missing electron leaves behind an empty state called a <strong>hole</strong>, which carries positive charge (\(+e\)) and a <strong>positive effective mass</strong> (\(m_h^* = -m_e^* &gt; 0\)).</li>
+<li><strong>Quasiparticles:</strong> Electrons in conduction bands and holes in valence bands are <strong>quasiparticles</strong>—collective excitations of the electron–lattice system that behave dynamically like individual particles with renormalized mass \(m^*\) and charge \(\mp e\).</li>
+</ul>
+
+<table>
+<thead>
+<tr>
+<th>Carrier Type in Silicon (\(\text{Si}\))</th>
+<th>Relative Effective Mass (\(m^* / m_0\))</th>
+<th>Absolute Effective Mass (\(\text{kg}\))</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Conduction Electron (\(m_e^*\))</strong> (longitudinal valley mass)</td>
+<td>\(0.98\,m_0\)</td>
+<td>\(0.98 \times (9.11 \times 10^{-31}\text{ kg}) \approx 8.93 \times 10^{-31}\text{ kg}\)</td>
+</tr>
+<tr>
+<td><strong>Valence Hole (\(m_h^*\))</strong> (heavy-hole mass)</td>
+<td>\(0.49\,m_0\)</td>
+<td>\(0.49 \times (9.11 \times 10^{-31}\text{ kg}) \approx 4.46 \times 10^{-31}\text{ kg}\)</td>
+</tr>
+</tbody>
+</table>
+
+<div class="problem">
+<p class="problem-tag">Example 9</p>
+<p>Near the bottom of the conduction band (\(k \approx 0\)), a semiconductor has a parabolic energy dispersion \(E(k) = E_c + \alpha k^2\), where \(\alpha = 3.81 \times 10^{-38}\text{ J}\cdot\text{m}^2\).<br/>
+(a) Calculate the electron effective mass \(m_e^*\) and express it as a multiple of the free-electron rest mass \(m_0 = 9.11 \times 10^{-31}\text{ kg}\) (take \(\hbar = 1.055 \times 10^{-34}\text{ J}\cdot\text{s}\)).<br/>
+(b) In silicon, where \(m_e^* = 0.98\,m_0\) and \(m_h^* = 0.49\,m_0\), compute the ratio of hole acceleration to electron acceleration under the same uniform electric field \(\mathcal{E}\).</p>
+
+<details class="solution">
+<summary>Solution</summary>
+<div class="solution-body">
+<p><strong>Idea:</strong> Differentiate \(E(k)\) twice with respect to \(k\) to evaluate \(m^* = \dfrac{\hbar^2}{d^2E/dk^2}\), then apply Newton's second law \(a = \dfrac{q\mathcal{E}}{m^*}\).</p>
+
+<p><strong>(a) Electron effective mass from band curvature:</strong></p>
+\[
+\frac{dE}{dk} = 2\alpha k \implies \frac{d^2 E}{dk^2} = 2\alpha = 2 \left(3.81 \times 10^{-38}\text{ J}\cdot\text{m}^2\right) = 7.62 \times 10^{-38}\text{ J}\cdot\text{m}^2
+\]
+\[
+m_e^* = \frac{\hbar^2}{d^2E/dk^2} = \frac{\left(1.055 \times 10^{-34}\text{ J}\cdot\text{s}\right)^2}{7.62 \times 10^{-38}\text{ J}\cdot\text{m}^2} = \frac{1.113 \times 10^{-68}}{7.62 \times 10^{-38}} \approx 1.46 \times 10^{-31}\text{ kg}
+\]
+\[
+\frac{m_e^*}{m_0} = \frac{1.461 \times 10^{-31}\text{ kg}}{9.11 \times 10^{-31}\text{ kg}} \approx 0.160 \implies m_e^* \approx 0.16\,m_0
+\]
+
+<p><strong>(b) Acceleration ratio in Silicon (\(m_e^* = 0.98\,m_0\), \(m_h^* = 0.49\,m_0\)):</strong></p>
+<p>Both electrons and holes carry elementary charge magnitude \(|q| = e\), so the magnitude of acceleration \(|a| = \dfrac{e\mathcal{E}}{m^*}\) is inversely proportional to effective mass:</p>
+\[
+\frac{|a_h|}{|a_e|} = \frac{e\mathcal{E} / m_h^*}{e\mathcal{E} / m_e^*} = \frac{m_e^*}{m_h^*} = \frac{0.98\,m_0}{0.49\,m_0} = 2.0
+\]
+
+<p class="answer"><strong>Answer:</strong> (a) The electron effective mass is \(m_e^* \approx 1.46 \times 10^{-31}\text{ kg} = 0.16\,m_0\). (b) Because \(m_h^*\) is half of \(m_e^*\), the hole accelerates twice as fast (\(|a_h| / |a_e| = 2.0\)) in the direction opposite to the electron.</p>
+</div>
+</details>
+</div>
+
+
+<h3>QUASI-PARTICLES</h3>
+
+<p>An electron in a crystal feels the whole lattice and all the other electrons. Instead of tracking all of that, we describe the combined behaviour as a simple particle-like excitation with an effective mass and charge. Such an excitation is called a <strong>quasi-particle</strong>.</p>
+
+<h4>Example: the hole</h4>
+
+<svg viewBox="0 0 640 290" width="100%" style="max-width:640px;display:block;margin:1rem auto;" fill="none" stroke="currentColor" stroke-width="1.5" role="img" aria-label="Two bands in an E versus k plot: an upper band with a minimum at k equals zero and a lower band with a maximum at k equals zero. A vertical arrow lifts an electron from a state in the lower band to the upper band, leaving a hole of negative mass state behind.">
+  <defs>
+    <marker id="arr18" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="currentColor" stroke="none"/>
+    </marker>
+  </defs>
+
+  <!-- axes -->
+  <line x1="250" y1="262" x2="250" y2="14" marker-end="url(#arr18)"/>
+  <line x1="60" y1="262" x2="455" y2="262" marker-end="url(#arr18)"/>
+
+  <!-- band edge guides -->
+  <g stroke-dasharray="4 5" opacity=".4">
+    <line x1="100" y1="90" x2="400" y2="90"/>
+    <line x1="100" y1="150" x2="400" y2="150"/>
+  </g>
+
+  <!-- bands -->
+  <g stroke="#2563eb" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+    <polyline points="100,54 125,65 150,74 175,81 200,86 225,89 250,90 275,89 300,86 325,81 350,74 375,65 400,54"/>
+  </g>
+  <g stroke="#d97706" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+    <polyline points="100,240 125,212.5 150,190 175,172.5 200,160 225,152.5 250,150 275,152.5 300,160 325,172.5 350,190 375,212.5 400,240"/>
+  </g>
+
+  <!-- emphasised band edges -->
+  <polyline stroke="#2563eb" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" points="225,89 250,90 275,89"/>
+  <polyline stroke="#d97706" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" points="225,152.5 250,150 275,152.5"/>
+
+  <!-- transition -->
+  <line x1="325" y1="167" x2="325" y2="88" stroke-width="2" marker-end="url(#arr18)"/>
+  <circle cx="325" cy="81" r="5" fill="#2563eb" stroke="none"/>
+  <circle cx="325" cy="172.5" r="5" stroke="#d97706" stroke-width="2"/>
+
+  <g fill="currentColor" stroke="none" font-size="13" font-family="inherit">
+    <text x="262" y="18" font-size="14">E</text>
+    <text x="452" y="280" font-size="14" text-anchor="end">k</text>
+    <text x="250" y="280" text-anchor="middle" font-size="12">0</text>
+
+    <text x="415" y="58">conduction band</text>
+    <text x="415" y="244">valence band</text>
+    <text x="180" y="125" text-anchor="middle">band gap</text>
+
+    <text x="313" y="68" text-anchor="end" font-size="12">electron</text>
+    <text x="338" y="128" font-size="12">photon absorbed, k unchanged</text>
+    <text x="313" y="196" text-anchor="end" font-size="12">hole (negative-mass state)</text>
+  </g>
+</svg>
+<p><em>An electron is lifted from the lower band to the upper band. The empty state it leaves behind acts as a hole.</em></p>
+
+<ul>
+<li>Near the top of the lower (valence) band the curvature is negative, so electrons there have <strong>negative effective mass</strong>.</li>
+<li>When an electron is lifted to the upper (conduction) band, it leaves an empty state in the valence band.</li>
+<li>Describing all the remaining valence electrons one by one is awkward. It is simpler to track the single missing electron as a <strong>hole</strong>: a quasi-particle with <strong>positive charge \(+e\)</strong> and <strong>positive mass \(|m^{*}|\)</strong>.</li>
+<li>The lifted electron (in the conduction band) and the hole (in the valence band) are two quasi-particles created together.</li>
+</ul>
+
+<h3>MOMENTUM OF A PHOTON</h3>
+
+<p>Why is the arrow in the figure vertical, with no change in \(k\)? Compare the momentum of the photon with the momentum scale of an electron in a crystal. For light of wavelength \(\lambda = 500\ \text{nm}\):</p>
+\[
+p_{\text{photon}} = \hbar k = \hbar\times\frac{2\pi}{\lambda}
+\approx 10^{-34}\times\frac{2\pi}{500\ \text{nm}} \approx 10^{-27}\ \text{kg·m/s}
+\]
+
+<p>For an electron in a crystal, the relevant wavelength is of the order of the lattice spacing, about \(1\ \text{nm}\):</p>
+\[
+p_{\text{electron}} = \hbar k \approx 10^{-34}\times\frac{2\pi}{10^{-9}\ \text{m}} \approx 10^{-25}\ \text{kg·m/s}
+\]
+
+<ul>
+<li>The photon's momentum is about two orders of magnitude smaller than the crystal momentum scale (exactly \(500\times\) smaller for these two wavelengths).</li>
+<li>So absorbing a photon barely changes \(k\) on the scale of the band diagram. The transition is drawn as a <strong>vertical line</strong>.</li>
+</ul>
+
+<div class="problem">
+
+<p class="problem-tag">Example 1</p>
+
+<p>Find the momentum of a photon of wavelength \(500\ \text{nm}\), and compare it with \(\hbar k\) for \(k = 2\pi/(1\ \text{nm})\). Take \(\hbar = 1.05\times10^{-34}\ \text{J·s}\).</p>
+
+<details class="solution">
+
+<summary>Solution</summary>
+
+<div class="solution-body">
+
+<p><strong>Idea:</strong> Use \(p = \hbar k\) with \(k = 2\pi/\lambda\) for each wavelength.</p>
+\[
+p_{\text{photon}} = \hbar\,\frac{2\pi}{\lambda} = (1.05\times10^{-34})\frac{2\pi}{500\times10^{-9}} \approx 1.3\times10^{-27}\ \text{kg·m/s}
+\]
+\[
+p_{\text{crystal}} = \hbar\,\frac{2\pi}{1\times10^{-9}} = (1.05\times10^{-34})(6.28\times10^{9}) \approx 6.6\times10^{-25}\ \text{kg·m/s}
+\]
+\[
+\frac{p_{\text{crystal}}}{p_{\text{photon}}} = \frac{500\ \text{nm}}{1\ \text{nm}} = 500
+\]
+
+<p class="answer"><strong>Answer:</strong> \(p_{\text{photon}} \approx 1.3\times10^{-27}\ \text{kg·m/s}\) (order \(10^{-27}\)) and \(p_{\text{crystal}} \approx 6.6\times10^{-25}\ \text{kg·m/s}\) (order \(10^{-25}\)). The photon carries about \(1/500\) of the crystal momentum.</p>
+
+</div>
+
+</details>
+
+</div>
+
+<div class="problem">
+
+<p class="problem-tag">Problem 1</p>
+
+<p>A crystal has lattice constant \(a = 0.50\ \text{nm}\). What fraction of the Brillouin-zone edge \(k = \pi/a\) is the wave number of a \(500\ \text{nm}\) photon?</p>
+
+<details class="solution">
+
+<summary>Solution</summary>
+
+<div class="solution-body">
+
+<p><strong>Idea:</strong> Compare \(k_{\text{photon}} = 2\pi/\lambda\) with \(\pi/a\).</p>
+\[
+k_{\text{photon}} = \frac{2\pi}{500\times10^{-9}} \approx 1.3\times10^{7}\ \text{m}^{-1}, \qquad
+\frac{\pi}{a} = \frac{\pi}{0.50\times10^{-9}} \approx 6.3\times10^{9}\ \text{m}^{-1}
+\]
+\[
+\frac{k_{\text{photon}}}{\pi/a} = \frac{1.3\times10^{7}}{6.3\times10^{9}} \approx 2\times10^{-3}
+\]
+
+<p class="answer"><strong>Answer:</strong> About \(0.2\%\) of the zone edge, so the photon shifts \(k\) by almost nothing and the transition is vertical on the band diagram.</p>
+
+</div>
+
+</details>
+
+</div>
+
+<div class="problem">
+
+<p class="problem-tag">Problem 2</p>
+
+<p>An electron state at the top of the valence band has \(m^{*} = -0.50\,m\). A field \(\mathcal{E} = 1.0\times10^{3}\ \text{V/m}\) points along \(+x\). Find the acceleration of this electron, and show it equals the acceleration of a hole of charge \(+e\) and mass \(0.50\,m\). Take \(e = 1.6\times10^{-19}\ \text{C}\), \(m = 9.1\times10^{-31}\ \text{kg}\).</p>
+
+<details class="solution">
+
+<summary>Solution</summary>
+
+<div class="solution-body">
+
+<p><strong>Idea:</strong> Use \(a = F/m^{*}\) for the electron, and \(a = F/|m^{*}|\) with the opposite charge for the hole.</p>
+\[
+a_{\text{electron}} = \frac{-e\mathcal{E}}{m^{*}} = \frac{-(1.6\times10^{-19})(1.0\times10^{3})}{-0.50\,(9.1\times10^{-31})} \approx +3.5\times10^{14}\ \text{m/s}^2
+\]
+\[
+a_{\text{hole}} = \frac{+e\mathcal{E}}{|m^{*}|} = \frac{(1.6\times10^{-19})(1.0\times10^{3})}{0.50\,(9.1\times10^{-31})} \approx +3.5\times10^{14}\ \text{m/s}^2
+\]
+
+<p class="answer"><strong>Answer:</strong> Both give \(a \approx 3.5\times10^{14}\ \text{m/s}^2\) along \(+x\). A negative charge with negative mass moves exactly like a positive charge with positive mass, which is why the hole is a useful description.</p>
+
+</div>
+
+</details>
+
+</div>
+
+
+
+
+      	<hr>
+    </div>
+</body>

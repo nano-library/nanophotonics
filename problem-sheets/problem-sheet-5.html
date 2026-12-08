@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Problem Sheet 5</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        window.MathJax = {
+            options: { enableMenu: false }
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+    <link rel="stylesheet" href="../style.css"/>
+</head>
+<body>
+    <div id="navigation">
+        <nav class="concept-nav" aria-label="Concept navigation">
+            <a class="nav-btn home" href="../index.html">Contents</a>
+        </nav>
+    </div>
+    <div id="title">
+        <h2>Problem Sheet 5</h2>
+        <hr>
+    </div>
+    <div id="chapter">
+
+            <div class="problem">
+    <p class="problem-tag">Problem 1</p>
+    <p>(a) What is a dispersion relation? Write the dispersion relation for the following cases:</p>
+    <p>(i) Light travelling in air/vacuum<br>
+    (ii) Light travelling in a homogeneous medium of refractive index \(n\)<br>
+    (iii) Light travelling inside a metal<br>
+    (iv) Light travelling in a 1D periodic structure of refractive index<br>
+    (v) A free particle moving with speed \(v\)</p>
+    <p>Also show the qualitative plot of the dispersion for each case.<br>
+    (b) What is the role of metal nanoparticles in making stained glass?</p>
+
+    <details class="solution">
+        <summary>Solution</summary>
+        <div class="solution-body">
+
+            <style>
+                .kr{display:block;width:100%;height:auto;margin:1rem 0}
+                .kr text{fill:var(--text);font:14px serif}
+                .kr .ln{stroke:var(--text);stroke-width:1.5;fill:none}
+                .kr .ac{stroke:var(--accent);stroke-width:2.5;fill:none}
+                .kr .lk{stroke:var(--link);stroke-width:2;fill:none}
+                .kr .da{stroke:var(--muted);stroke-width:1;stroke-dasharray:5 4;fill:none}
+            </style>
+
+            <h3>(a) Dispersion relation</h3>
+            <p>A dispersion relation, \(\omega = \omega(k)\), connects a wave's angular frequency to its wave vector (equivalently, energy to momentum). It gives the phase velocity \(v_p = \omega/k\) and group velocity \(v_g = d\omega/dk\).</p>
+
+            <p><strong>(i) Vacuum</strong> (air is very nearly the same):</p>
+            \[
+            \omega = ck
+            \]
+
+            <p><strong>(ii) Homogeneous medium</strong> (constant, lossless \(n\)):</p>
+            \[
+            \omega = \frac{ck}{n}
+            \]
+
+            <p><strong>(iii) Metal</strong> (lossless Drude model):</p>
+            \[
+            \omega^2 = \omega_p^2 + c^2k^2
+            \]
+            <p>There is no propagating wave for \(\omega < \omega_p\).</p>
+
+            <p><strong>(iv) 1D periodic structure</strong> with alternating layers \((n_1, d_1)\) and \((n_2, d_2)\), period \(\Lambda = d_1 + d_2\), at normal incidence:</p>
+            \[
+            \cos(K\Lambda) = \cos(k_1d_1)\cos(k_2d_2) - \frac{1}{2}\left(\frac{n_1}{n_2} + \frac{n_2}{n_1}\right)\sin(k_1d_1)\sin(k_2d_2)
+            \]
+            <p>where \(k_i = n_i\omega/c\) and \(K\) is the Bloch wave number. Where the right-hand side exceeds 1 in magnitude, \(K\) is complex, giving a photonic band gap.</p>
+
+            <p><strong>(v) Free particle</strong> (non-relativistic):</p>
+            \[
+            E = \frac{p^2}{2m} \quad \Rightarrow \quad \omega = \frac{\hbar k^2}{2m}
+            \]
+            <p>Here \(v_g = \hbar k/m = v\). Relativistically, \(E^2 = p^2c^2 + m^2c^4\).</p>
+
+            <svg class="kr" viewBox="0 0 500 380" role="img" aria-label="Qualitative dispersion plots for the five cases">
+                <defs><marker id="kr-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--text)"/></marker></defs>
+
+                <path class="ln" d="M25 20V140H155"/><text x="8" y="28">ω</text><text x="145" y="156">k</text>
+                <path class="ac" d="M25 140L125 30"/>
+                <text x="45" y="172">(i) vacuum</text>
+
+                <path class="ln" d="M190 20V140H320"/><text x="173" y="28">ω</text><text x="310" y="156">k</text>
+                <path class="da" d="M190 140L290 30"/>
+                <path class="ac" d="M190 140L315 65"/>
+                <text x="205" y="172">(ii) medium, n</text>
+
+                <path class="ln" d="M355 20V140H485"/><text x="338" y="28">ω</text><text x="475" y="156">k</text>
+                <path class="da" d="M355 140L460 35M355 95H485"/>
+                <path class="ac" d="M355 95Q377.5 95 400 76.4L445 39.4L460 26.6"/>
+                <text x="335" y="99">ω<tspan dy="4" font-size="10">p</tspan></text>
+                <text x="385" y="172">(iii) metal</text>
+
+                <rect x="50" y="255" width="160" height="20" style="fill:var(--link);fill-opacity:.18"/>
+                <rect x="50" y="205" width="160" height="20" style="fill:var(--link);fill-opacity:.18"/>
+                <path class="ln" d="M130 190V330M45 330H225"/>
+                <path class="da" d="M50 190V330M210 190V330"/>
+                <path class="ac" d="M50 275C80 275 105 305 130 330C155 305 180 275 210 275"/>
+                <path class="ac" d="M50 255C70 255 105 225 130 225C155 225 190 255 210 255"/>
+                <path class="ac" d="M50 195C70 200 105 205 130 205C155 205 190 200 210 195"/>
+                <text x="135" y="196">ω</text><text x="228" y="334">K</text>
+                <text x="33" y="348">−π/Λ</text><text x="195" y="348">π/Λ</text>
+                <text x="215" y="269">gap</text>
+                <text x="70" y="372">(iv) periodic structure</text>
+
+                <path class="ln" d="M320 210V330H470"/><text x="303" y="218">ω</text><text x="460" y="348">k</text>
+                <path class="ac" d="M320 330Q385 330 450 220"/>
+                <text x="345" y="372">(v) free particle</text>
+            </svg>
+            <p><small>Qualitative sketches. Dashed lines show the vacuum light line (and \(\omega_p\) for the metal).</small></p>
+
+            <h3>(b) Metal nanoparticles in stained glass</h3>
+            <p>Metal nanoparticles dispersed in glass act as colourants through <strong>localised surface plasmon resonance</strong>. Their conduction electrons oscillate resonantly with light of particular wavelengths. For a small sphere the condition is</p>
+            \[
+            \mathrm{Re}\,\varepsilon_m(\omega) \approx -2\,\varepsilon_d
+            \]
+            <p>The resonant wavelengths are strongly absorbed and scattered, and the glass shows the remaining colours.</p>
+            <ul>
+                <li><strong>Gold:</strong> small spheres resonate near 520–550 nm (green), giving ruby red glass.</li>
+                <li><strong>Silver:</strong> small spheres resonate near 400–430 nm (violet-blue), giving yellow glass.</li>
+            </ul>
+            <p>The colour depends on particle size, shape, composition, concentration and the glass index. The Lycurgus cup, containing Au–Ag alloy nanoparticles, looks green in reflected light and red in transmitted light. The colour is durable because it does not rely on an organic dye.</p>
+
+        </div>
+    </details>
+</div>
+
+<div class="problem">
+    <p class="problem-tag">Problem 2</p>
+    <p>(a) Write down Maxwell's four equations in vacuum and in matter. Explain the meaning of each symbol used. What is the wave equation governing the electromagnetic wave in matter?</p>
+    <p>(b) Show the isomorphism of Schrödinger's time-independent equation and the Helmholtz equation.</p>
+    <p>(c) Given the surface plasmon frequency at a metal–dielectric interface as \(\omega_s = \omega_p/\sqrt{1 + \varepsilon_d}\), where \(\omega_p\) and \(\varepsilon_d\) are the plasma frequency and relative dielectric permittivity: if a metal has \(\omega_p = 10^{16}\) rad/s and is surrounded by water (\(n = 1.33\)), calculate \(\omega_s\).</p>
+
+    <details class="solution">
+        <summary>Solution</summary>
+        <div class="solution-body">
+
+            <h3>(a) Maxwell's equations</h3>
+            <table>
+                <tr><th>Law</th><th>Vacuum</th><th>Matter</th></tr>
+                <tr><td>Gauss (electric)</td><td>\(\nabla\cdot\mathbf{E} = \rho/\varepsilon_0\)</td><td>\(\nabla\cdot\mathbf{D} = \rho_f\)</td></tr>
+                <tr><td>Gauss (magnetic)</td><td>\(\nabla\cdot\mathbf{B} = 0\)</td><td>\(\nabla\cdot\mathbf{B} = 0\)</td></tr>
+                <tr><td>Faraday</td><td>\(\nabla\times\mathbf{E} = -\partial\mathbf{B}/\partial t\)</td><td>\(\nabla\times\mathbf{E} = -\partial\mathbf{B}/\partial t\)</td></tr>
+                <tr><td>Ampère–Maxwell</td><td>\(\nabla\times\mathbf{B} = \mu_0\mathbf{J} + \mu_0\varepsilon_0\,\partial\mathbf{E}/\partial t\)</td><td>\(\nabla\times\mathbf{H} = \mathbf{J}_f + \partial\mathbf{D}/\partial t\)</td></tr>
+            </table>
+            <p>In empty space, \(\rho = 0\) and \(\mathbf{J} = 0\).</p>
+            <ul>
+                <li>\(\mathbf{E}\): electric field; \(\mathbf{B}\): magnetic flux density</li>
+                <li>\(\mathbf{D}\): electric displacement; \(\mathbf{H}\): magnetic field strength</li>
+                <li>\(\rho\): total charge density; \(\rho_f\): free charge density</li>
+                <li>\(\mathbf{J}\): total current density; \(\mathbf{J}_f\): free current density</li>
+                <li>\(\varepsilon_0, \mu_0\): permittivity and permeability of free space</li>
+                <li>\(\mathbf{P}, \mathbf{M}\): polarisation and magnetisation</li>
+            </ul>
+            <p>The constitutive relations are</p>
+            \[
+            \mathbf{D} = \varepsilon_0\mathbf{E} + \mathbf{P}, \qquad \mathbf{H} = \frac{\mathbf{B}}{\mu_0} - \mathbf{M}
+            \]
+            <p>For a linear, isotropic medium, \(\mathbf{D} = \varepsilon_0\varepsilon_r\mathbf{E}\), \(\mathbf{B} = \mu_0\mu_r\mathbf{H}\) and \(\mathbf{J}_f = \sigma\mathbf{E}\).</p>
+
+            <h3>Wave equation in matter</h3>
+            <p>For a homogeneous, linear medium with \(\rho_f = 0\) and frequency-independent \(\varepsilon, \mu, \sigma\), take the curl of Faraday's law:</p>
+            \[
+            \boxed{\nabla^2\mathbf{E} = \mu\varepsilon\frac{\partial^2\mathbf{E}}{\partial t^2} + \mu\sigma\frac{\partial\mathbf{E}}{\partial t}}
+            \]
+            <p>where \(\varepsilon = \varepsilon_0\varepsilon_r\) and \(\mu = \mu_0\mu_r\). For a non-magnetic, lossless dielectric:</p>
+            \[
+            \nabla^2\mathbf{E} - \frac{n^2}{c^2}\frac{\partial^2\mathbf{E}}{\partial t^2} = 0
+            \]
+
+            <h3>(b) Isomorphism</h3>
+            <p>For a monochromatic field, in the scalar approximation (exact, for example, for TE waves in a layered medium):</p>
+            \[
+            \nabla^2 E(\mathbf{r}) + \frac{\omega^2}{c^2}\varepsilon_r(\mathbf{r})E(\mathbf{r}) = 0
+            \]
+            <p>Write \(\varepsilon_r(\mathbf{r}) = \bar{\varepsilon} + \Delta\varepsilon(\mathbf{r})\) and rearrange:</p>
+            \[
+            \left[-\nabla^2 - \frac{\omega^2}{c^2}\Delta\varepsilon(\mathbf{r})\right]E = \frac{\omega^2}{c^2}\bar{\varepsilon}\,E
+            \]
+            <p>The time-independent Schrödinger equation (energy \(\mathcal{E}\)) is</p>
+            \[
+            \left[-\nabla^2 + \frac{2m}{\hbar^2}V(\mathbf{r})\right]\psi = \frac{2m}{\hbar^2}\mathcal{E}\,\psi
+            \]
+            <p>Both have the form \(\nabla^2 f + k^2(\mathbf{r})f = 0\).</p>
+            <table>
+                <tr><th>Quantum</th><th>Optical</th></tr>
+                <tr><td>\(\psi(\mathbf{r})\)</td><td>\(E(\mathbf{r})\)</td></tr>
+                <tr><td>\(2m\mathcal{E}/\hbar^2\)</td><td>\(\bar{\varepsilon}\,\omega^2/c^2\)</td></tr>
+                <tr><td>\(2mV(\mathbf{r})/\hbar^2\)</td><td>\(-\Delta\varepsilon(\mathbf{r})\,\omega^2/c^2\)</td></tr>
+                <tr><td>\(k^2 = 2m(\mathcal{E} - V)/\hbar^2\)</td><td>\(k^2 = \varepsilon_r(\mathbf{r})\,\omega^2/c^2\)</td></tr>
+                <tr><td>Tunnelling (\(\mathcal{E} < V\))</td><td>Evanescent wave</td></tr>
+                <tr><td>Crystal band gap</td><td>Photonic band gap</td></tr>
+            </table>
+
+            <svg class="kr" viewBox="0 0 500 170" role="img" aria-label="Potential barrier and its optical analogue, a low permittivity region">
+                <path class="ln" d="M20 120H230M270 120H480"/>
+                <path class="ac" d="M20 110H95V40H155V110H230"/>
+                <path class="lk" d="M270 40H345V110H405V40H480"/>
+                <text x="105" y="30">V(x)</text><text x="360" y="130">ε(x)</text>
+                <text x="45" y="155">Potential barrier</text><text x="305" y="155">Low-permittivity layer</text>
+                <text x="243" y="80">↔</text>
+            </svg>
+
+            <p>The differences are that light is a vector field, the optical "potential" depends on \(\omega\), and the time-dependent equations differ (first order for matter waves, second order for light).</p>
+
+            <h3>(c) Surface plasmon frequency</h3>
+            \[
+            \varepsilon_d = n^2 = (1.33)^2 = 1.769
+            \]
+            \[
+            \omega_s = \frac{10^{16}}{\sqrt{1 + 1.769}} = \frac{10^{16}}{1.664}
+            \]
+            \[
+            \boxed{\omega_s \approx 6.01 \times 10^{15}\ \text{rad s}^{-1}}
+            \]
+            <p>This corresponds to \(\hbar\omega_s \approx 3.96\) eV, or a free-space wavelength of about 313 nm.</p>
+
+        </div>
+    </details>
+</div>
+
+<div class="problem">
+    <p class="problem-tag">Problem 3</p>
+    <p>(a) Explain the photonic crystal (PhC) and its importance in detail. Give two examples each of naturally occurring and man-made photonic crystals.</p>
+    <p>(b) What is the quarter-wave condition? A photonic crystal consists of alternating layers of \(n_1 = 1.5\) and \(n_2 = 3.5\). Find the thicknesses of layers 1 and 2 to get a stop band centred at 1 µm.</p>
+    <p>(c) Explain the mechanism of light guiding in a hollow-core photonic crystal fibre.</p>
+
+    <details class="solution">
+        <summary>Solution</summary>
+        <div class="solution-body">
+
+            <h3>(a) Photonic crystals</h3>
+            <p>A photonic crystal is a material whose refractive index varies periodically on the scale of the wavelength of light, in one, two or three dimensions. Waves scattered from successive periods interfere, producing <strong>photonic bands</strong> and <strong>photonic band gaps</strong>, frequency ranges in which light cannot propagate (for certain directions, or for all directions in a complete gap). This is analogous to electronic band gaps in solids. Bragg reflection in a layered structure at normal incidence is centred near</p>
+            \[
+            m\lambda_B = 2(n_1d_1 + n_2d_2)
+            \]
+
+            <svg class="kr" viewBox="0 0 500 160" role="img" aria-label="One, two and three dimensional photonic crystals">
+                <g style="fill:var(--accent);fill-opacity:.55"><rect x="40" y="35" width="12" height="80"/><rect x="64" y="35" width="12" height="80"/><rect x="88" y="35" width="12" height="80"/><rect x="112" y="35" width="12" height="80"/></g>
+                <path class="ln" d="M40 35H136V115H40Z"/>
+                <g style="fill:var(--link);fill-opacity:.6"><circle cx="215" cy="50" r="9"/><circle cx="245" cy="50" r="9"/><circle cx="275" cy="50" r="9"/><circle cx="215" cy="80" r="9"/><circle cx="245" cy="80" r="9"/><circle cx="275" cy="80" r="9"/><circle cx="215" cy="110" r="9"/><circle cx="245" cy="110" r="9"/><circle cx="275" cy="110" r="9"/></g>
+                <path class="ln" d="M200 35H290V125H200Z"/>
+                <path class="ln" d="M360 55H440V135H360ZM360 55L385 30H465L440 55M465 30V110L440 135"/>
+                <g style="fill:var(--accent)"><circle cx="375" cy="70" r="9"/><circle cx="400" cy="70" r="9"/><circle cx="425" cy="70" r="9"/><circle cx="375" cy="95" r="9"/><circle cx="400" cy="95" r="9"/><circle cx="425" cy="95" r="9"/><circle cx="375" cy="120" r="9"/><circle cx="400" cy="120" r="9"/><circle cx="425" cy="120" r="9"/></g>
+                <text x="75" y="155">1D</text><text x="235" y="155">2D</text><text x="390" y="155">3D</text>
+            </svg>
+
+            <p><strong>Importance</strong></p>
+            <ul>
+                <li>Highly reflective, low-loss dielectric mirrors.</li>
+                <li>Defects in the lattice create cavities and waveguides that trap and steer light.</li>
+                <li>Control of spontaneous emission, useful for LEDs and low-threshold lasers.</li>
+                <li>Slow light and enhanced light–matter interaction.</li>
+                <li>Sensors, filters, optical fibres and integrated photonic circuits.</li>
+            </ul>
+            <p><strong>Natural:</strong> opal, and the wings of <em>Morpho</em> butterflies. Peacock feathers are another example.<br>
+            <strong>Man-made:</strong> distributed Bragg reflectors, and photonic crystal fibres. Inverse opals are another example.</p>
+
+            <h3>(b) Quarter-wave condition</h3>
+            <p>Each layer has an optical thickness of one quarter of the design wavelength:</p>
+            \[
+            n_1d_1 = n_2d_2 = \frac{\lambda_0}{4}
+            \]
+            <p>Reflections from successive interfaces then add in phase.</p>
+            \[
+            d_1 = \frac{1000}{4 \times 1.5} \approx \boxed{166.7\ \text{nm}}, \qquad d_2 = \frac{1000}{4 \times 3.5} \approx \boxed{71.4\ \text{nm}}
+            \]
+            <p>The period is \(\Lambda \approx 238\) nm.</p>
+
+            <svg class="kr" viewBox="0 0 500 180" role="img" aria-label="Quarter-wave stack with two layer thicknesses">
+                <g style="fill:var(--link);fill-opacity:.2;stroke:var(--text)"><rect x="150" y="30" width="40" height="95"/><rect x="207" y="30" width="40" height="95"/><rect x="264" y="30" width="40" height="95"/><rect x="321" y="30" width="40" height="95"/></g>
+                <g style="fill:var(--accent);fill-opacity:.55;stroke:var(--text)"><rect x="190" y="30" width="17" height="95"/><rect x="247" y="30" width="17" height="95"/><rect x="304" y="30" width="17" height="95"/><rect x="361" y="30" width="17" height="95"/></g>
+                <path class="ac" marker-end="url(#kr-a)" d="M40 60H140"/><text x="45" y="50">1 µm light</text>
+                <path class="ac" marker-end="url(#kr-a)" d="M140 100H40"/><text x="45" y="118">reflected</text>
+                <path class="ln" d="M150 140H190M150 135v10M190 135v10M190 140H207M207 135v10"/>
+                <text x="162" y="160">d<tspan dy="4" font-size="10">1</tspan></text><text x="193" y="160">d<tspan dy="4" font-size="10">2</tspan></text>
+                <text x="390" y="60">n<tspan dy="4" font-size="10">1</tspan><tspan dy="-4"> = 1.5</tspan></text>
+                <text x="390" y="90">n<tspan dy="4" font-size="10">2</tspan><tspan dy="-4"> = 3.5</tspan></text>
+            </svg>
+
+            <p>The fractional width of the first stop band (many periods, normal incidence) is</p>
+            \[
+            \frac{\Delta\omega}{\omega_0} = \frac{4}{\pi}\sin^{-1}\left(\frac{n_2 - n_1}{n_2 + n_1}\right) \approx 0.524
+            \]
+            <p>which spans about 0.79 to 1.36 µm.</p>
+
+            <h3>(c) Hollow-core photonic crystal fibre</h3>
+            <p>The fibre has a central air core surrounded by silica containing a periodic array of air holes running along its length.</p>
+            <ul>
+                <li>Ordinary total internal reflection cannot work, because the core index (\(\approx 1\)) is lower than that of the cladding.</li>
+                <li>The periodic cladding has a <strong>2D photonic band gap</strong> for certain combinations of frequency \(\omega\) and axial propagation constant \(\beta\).</li>
+                <li>A core mode with \(\beta < \omega/c\) falling inside this gap cannot propagate through the cladding. It is reflected back by interference and guided along the core.</li>
+                <li>The core acts as a defect in the periodic lattice, and guidance occurs only in particular wavelength windows.</li>
+            </ul>
+
+            <svg class="kr" viewBox="0 0 500 220" role="img" aria-label="Cross section and side view of a hollow-core photonic crystal fibre">
+                <circle cx="130" cy="105" r="88" style="fill:var(--muted);fill-opacity:.25;stroke:var(--text)"/>
+                <circle cx="130" cy="105" r="30" style="fill:var(--bg);stroke:var(--accent);stroke-width:2"/>
+                <g style="fill:var(--bg);stroke:var(--text)">
+                    <circle cx="58" cy="105" r="8"/><circle cx="82" cy="105" r="8"/><circle cx="178" cy="105" r="8"/><circle cx="202" cy="105" r="8"/>
+                    <circle cx="70" cy="84.2" r="8"/><circle cx="94" cy="84.2" r="8"/><circle cx="166" cy="84.2" r="8"/><circle cx="190" cy="84.2" r="8"/>
+                    <circle cx="70" cy="125.8" r="8"/><circle cx="94" cy="125.8" r="8"/><circle cx="166" cy="125.8" r="8"/><circle cx="190" cy="125.8" r="8"/>
+                    <circle cx="82" cy="63.4" r="8"/><circle cx="106" cy="63.4" r="8"/><circle cx="130" cy="63.4" r="8"/><circle cx="154" cy="63.4" r="8"/><circle cx="178" cy="63.4" r="8"/>
+                    <circle cx="82" cy="146.6" r="8"/><circle cx="106" cy="146.6" r="8"/><circle cx="130" cy="146.6" r="8"/><circle cx="154" cy="146.6" r="8"/><circle cx="178" cy="146.6" r="8"/>
+                    <circle cx="94" cy="42.6" r="8"/><circle cx="118" cy="42.6" r="8"/><circle cx="142" cy="42.6" r="8"/><circle cx="166" cy="42.6" r="8"/>
+                    <circle cx="94" cy="167.4" r="8"/><circle cx="118" cy="167.4" r="8"/><circle cx="142" cy="167.4" r="8"/><circle cx="166" cy="167.4" r="8"/>
+                </g>
+                <text x="108" y="110">air core</text>
+                <g style="fill:var(--muted);fill-opacity:.25"><rect x="260" y="40" width="220" height="40"/><rect x="260" y="130" width="220" height="40"/></g>
+                <path class="da" d="M260 50H480M260 60H480M260 70H480M260 140H480M260 150H480M260 160H480"/>
+                <polyline class="ac" points="260,105 285,80 335,130 385,80 435,130"/>
+                <path class="ac" marker-end="url(#kr-a)" d="M435 130L470 95"/>
+                <text x="300" y="30">periodic cladding</text><text x="365" y="110">air</text>
+                <text x="90" y="212">Cross-section</text><text x="340" y="212">Side view</text>
+            </svg>
+
+            <p><strong>Advantages:</strong> low nonlinearity, high damage threshold, low latency, and long interaction length with gases for sensing.</p>
+            <p><strong>Note:</strong> anti-resonant hollow-core fibres guide by a different mechanism (anti-resonant reflection and inhibited coupling), not a true photonic band gap.</p>
+
+        </div>
+    </details>
+</div>
+
+<div class="problem">
+    <p class="problem-tag">Problem 4</p>
+    <p>(a) What is Abbe's limit for the resolution? Explain each term. Explain how NSOM is not limited by it.</p>
+    <p>(b) What is a transfer matrix? Describe how it connects the \(E\) and \(H\) fields at the input and output of a thin film. Light of wavelength \(\lambda = 400\) nm enters a film normally, with \(n = 2.0\) and \(d = 100\) nm. If \(E_{in} = 1\) V/m and \(H_{in} = 3 \times 10^{-3}\) A/m, what is the output \(E\) field?</p>
+
+    <details class="solution">
+        <summary>Solution</summary>
+        <div class="solution-body">
+
+            <h3>(a) Abbe's resolution limit</h3>
+            <p>The smallest separation resolvable by a conventional (far-field) microscope is</p>
+            \[
+            d_{min} = \frac{\lambda}{2\,n\sin\theta} = \frac{\lambda}{2\,\mathrm{NA}}
+            \]
+            <ul>
+                <li>\(d_{min}\): minimum resolvable separation</li>
+                <li>\(\lambda\): wavelength of light in vacuum</li>
+                <li>\(n\): refractive index of the medium between object and objective</li>
+                <li>\(\theta\): half-angle of the cone of light collected by the objective</li>
+                <li>\(\mathrm{NA} = n\sin\theta\): numerical aperture</li>
+            </ul>
+
+            <svg class="kr" viewBox="0 0 500 220" role="img" aria-label="Collection angle of a lens compared with an NSOM aperture">
+                <ellipse cx="125" cy="55" rx="85" ry="13" style="fill:var(--link);fill-opacity:.15;stroke:var(--text);stroke-width:1.5"/>
+                <path class="ac" d="M42 57L125 170L208 57"/>
+                <path class="da" d="M125 40V170"/>
+                <path class="ln" d="M125 135A35 35 0 0 1 145.7 141.8"/><text x="130" y="128">θ</text>
+                <path class="ln" d="M60 170H190"/><text x="140" y="187">object</text>
+                <text x="60" y="30">Objective lens</text>
+
+                <path d="M335 35L368 160H382L415 35Z" style="fill:var(--link);fill-opacity:.12;stroke:var(--text);stroke-width:1.5"/>
+                <path d="M320 35L361 160H368L335 35ZM430 35L389 160H382L415 35Z" style="fill:var(--accent);fill-opacity:.55"/>
+                <ellipse cx="375" cy="165" rx="10" ry="4" style="fill:var(--accent)"/>
+                <path class="ln" d="M300 170H450"/><text x="395" y="187">sample</text>
+                <text x="390" y="158">a, h ≪ λ</text>
+                <text x="75" y="212">Far field</text><text x="355" y="212">NSOM</text>
+            </svg>
+
+            <p><strong>Why NSOM is not limited:</strong> Abbe's limit assumes that only propagating waves reach the lens. Sub-wavelength detail is carried by evanescent waves, which decay before getting there. NSOM places a probe with aperture or tip size \(a\) at a distance \(h\) (both \(\ll \lambda\)) from the sample, interacts with this near field, and scans point by point. Its resolution is set mainly by \(a\) and \(h\), not by \(\lambda\), typically 50–100 nm for aperture probes and 10–20 nm for scattering tips.</p>
+
+            <h3>(b) Transfer matrix</h3>
+            <p>A transfer matrix is a \(2\times 2\) matrix that relates the tangential \(E\) and \(H\) fields on one side of a layer to those on the other. Since these fields are continuous at interfaces, a multilayer is described by the product of the layer matrices.</p>
+
+            <svg class="kr" viewBox="0 0 500 190" role="img" aria-label="Fields at the input and output faces of a thin film">
+                <rect x="110" y="75" width="280" height="55" style="fill:var(--link);fill-opacity:.18;stroke:var(--text)"/>
+                <path class="ac" marker-end="url(#kr-a)" d="M250 12V73"/>
+                <path class="ac" marker-end="url(#kr-a)" d="M250 132V182"/>
+                <text x="265" y="55">E<tspan dy="4" font-size="10">in</tspan><tspan dy="-4">, H</tspan><tspan dy="4" font-size="10">in</tspan></text>
+                <text x="265" y="165">E<tspan dy="4" font-size="10">out</tspan><tspan dy="-4">, H</tspan><tspan dy="4" font-size="10">out</tspan></text>
+                <text x="235" y="108">n</text>
+                <path class="ln" marker-start="url(#kr-a)" marker-end="url(#kr-a)" d="M90 75V130"/><text x="70" y="108">d</text>
+                <path class="ln" marker-end="url(#kr-a)" d="M425 30H470"/><path class="ln" marker-end="url(#kr-a)" d="M425 30V75"/>
+                <text x="475" y="34">x</text><text x="430" y="85">z</text>
+            </svg>
+
+            <p>Inside the film there are forward and backward waves. For time dependence \(e^{-i\omega t}\):</p>
+            \[
+            E(z) = Ae^{ikz} + Be^{-ikz}, \qquad H(z) = \frac{1}{Z}\left(Ae^{ikz} - Be^{-ikz}\right)
+            \]
+            <p>with \(k = 2\pi n/\lambda\) and \(Z = Z_0/n\). Eliminating \(A\) and \(B\):</p>
+            \[
+            \begin{pmatrix} E_{out} \\ H_{out} \end{pmatrix} =
+            \begin{pmatrix} \cos\delta & iZ\sin\delta \\ \dfrac{i}{Z}\sin\delta & \cos\delta \end{pmatrix}
+            \begin{pmatrix} E_{in} \\ H_{in} \end{pmatrix}, \qquad \delta = \frac{2\pi n d}{\lambda}
+            \]
+
+            <h3>Numerical part</h3>
+            \[
+            \delta = \frac{2\pi \times 2.0 \times 100}{400} = \pi
+            \]
+            <p>So \(\cos\delta = -1\) and \(\sin\delta = 0\):</p>
+            \[
+            M = \begin{pmatrix} -1 & 0 \\ 0 & -1 \end{pmatrix}
+            \]
+            \[
+            \boxed{E_{out} = -1\ \text{V/m}}, \qquad H_{out} = -3 \times 10^{-3}\ \text{A/m}
+            \]
+            <p>The output amplitude equals the input amplitude, with a phase change of \(\pi\). The film is a <strong>half-wave layer</strong> (\(nd = \lambda/2\)).</p>
+
+        </div>
+    </details>
+</div>
+
+<div class="problem">
+    <p class="problem-tag">Problem 5</p>
+    <p>(a) Explain the mechanism of near-field photolithography.</p>
+    <p>(b) What is an optical nanofibre? How are they fabricated? Explain two applications where optical nanofibres are used.</p>
+    <p>(c) Explain top-down vs. bottom-up nanoparticle fabrication briefly. Give an example of each.</p>
+
+    <details class="solution">
+        <summary>Solution</summary>
+        <div class="solution-body">
+
+            <h3>(a) Near-field photolithography</h3>
+            <p>A mask with sub-wavelength openings (or a probe) is held in contact with, or very close to, a thin photoresist and illuminated.</p>
+            <ol>
+                <li>Each opening of size \(a \ll \lambda\) produces a localised, largely evanescent field.</li>
+                <li>This field is absorbed by the resist before it decays or spreads, changing its solubility.</li>
+                <li>Development removes the exposed (positive) or unexposed (negative) resist.</li>
+                <li>Etching or lift-off transfers the pattern.</li>
+            </ol>
+            <p>Resolution is set mainly by the feature size, gap and resist thickness rather than the far-field diffraction limit.</p>
+
+            <svg class="kr" viewBox="0 0 500 180" role="img" aria-label="Near-field exposure of resist beneath a contact mask">
+                <path class="ac" marker-end="url(#kr-a)" d="M150 10V55M250 10V55M350 10V55"/>
+                <text x="370" y="30">Light</text>
+                <rect x="80" y="62" width="340" height="22" style="fill:var(--link);fill-opacity:.12;stroke:var(--text)"/>
+                <path d="M80 84H185V97H80ZM215 84H285V97H215ZM315 84H420V97H315Z" style="fill:var(--muted)"/>
+                <rect x="80" y="97" width="340" height="35" style="fill:var(--accent);fill-opacity:.15;stroke:var(--text)"/>
+                <path d="M181 97Q200 137 219 97ZM281 97Q300 137 319 97Z" style="fill:var(--accent);fill-opacity:.7"/>
+                <rect x="80" y="132" width="340" height="25" style="fill:var(--muted);fill-opacity:.35;stroke:var(--text)"/>
+                <text x="430" y="95">Mask</text><text x="430" y="119">Resist</text><text x="430" y="150">Substrate</text>
+                <text x="185" y="175">near-field exposure</text>
+            </svg>
+
+            <h3>(b) Optical nanofibre</h3>
+            <p>An optical nanofibre is an optical fibre waveguide with a diameter below about 1 µm, comparable to or smaller than the wavelength. The core–cladding structure effectively disappears at the waist, the surrounding medium acts as the cladding, and a large part of the guided power travels as an evanescent field outside the glass. For single-mode operation:</p>
+            \[
+            V = \frac{\pi D}{\lambda}\sqrt{n_1^2 - n_2^2} < 2.405
+            \]
+            <p>where \(D\) is the diameter. For silica in air at 633 nm, \(D \lesssim 457\) nm.</p>
+
+            <svg class="kr" viewBox="0 0 500 190" role="img" aria-label="Tapered optical nanofibre drawn by heating and pulling">
+                <path d="M30 55H100C160 55 170 86 215 86H285C330 86 340 55 400 55H470V105H400C340 105 330 94 285 94H215C170 94 160 105 100 105H30Z" style="fill:var(--link);fill-opacity:.18;stroke:var(--text);stroke-width:1.5"/>
+                <ellipse cx="250" cy="90" rx="55" ry="16" style="fill:var(--accent);fill-opacity:.25"/>
+                <path d="M250 125C230 145 238 155 250 160C262 155 270 145 250 125Z" style="fill:var(--accent)"/>
+                <path class="ln" marker-end="url(#kr-a)" d="M90 130H30"/><path class="ln" marker-end="url(#kr-a)" d="M410 130H470"/>
+                <text x="45" y="148">pull</text><text x="425" y="148">pull</text>
+                <text x="220" y="180">flame / heater</text>
+                <text x="190" y="60">nanofibre waist</text>
+                <text x="115" y="40">taper</text><text x="350" y="40">taper</text>
+            </svg>
+
+            <p><strong>Fabrication</strong></p>
+            <ul>
+                <li><strong>Heat-and-pull (flame brushing):</strong> a standard fibre is softened with a hydrogen–oxygen flame, microheater or CO<sub>2</sub> laser while two stages stretch it. A gradual (adiabatic) taper keeps transmission high. For a fixed hot zone of length \(L_0\) and elongation \(x\), volume conservation gives \(D(x) = D_0\,e^{-x/2L_0}\).</li>
+                <li><strong>Chemical etching:</strong> hydrofluoric acid reduces the diameter. It is simple, but the surface is usually rougher.</li>
+            </ul>
+            <p><strong>Applications</strong></p>
+            <ul>
+                <li><strong>Evanescent-field sensing:</strong> molecules near the surface absorb light or change the refractive index. This alters the transmitted intensity or phase (or a resonance wavelength), allowing sensitive chemical and biological detection.</li>
+                <li><strong>Atom trapping and quantum optics:</strong> red- and blue-detuned evanescent fields form a trap for cold atoms just outside the fibre. The tightly confined guided mode couples efficiently to atoms or quantum emitters, useful for single-photon sources and quantum networks.</li>
+            </ul>
+
+            <h3>(c) Top-down vs. bottom-up</h3>
+            <p><strong>Top-down</strong> starts from bulk material and removes or breaks it down to nanoscale pieces. <strong>Bottom-up</strong> builds particles from atoms or molecules through reaction, nucleation and growth.</p>
+
+            <svg class="kr" viewBox="0 0 500 160" role="img" aria-label="Top-down and bottom-up routes to nanoparticles">
+                <rect x="25" y="35" width="75" height="75" style="fill:var(--muted);fill-opacity:.5;stroke:var(--text)"/>
+                <path class="ln" marker-end="url(#kr-a)" d="M110 72H185"/>
+                <g style="fill:var(--accent)"><circle cx="225" cy="58" r="12"/><circle cx="270" cy="52" r="12"/><circle cx="247" cy="88" r="12"/></g>
+                <path class="ln" marker-end="url(#kr-a)" d="M390 72H310"/>
+                <g style="fill:var(--link)"><circle cx="410" cy="40" r="4"/><circle cx="445" cy="55" r="4"/><circle cx="420" cy="72" r="4"/><circle cx="465" cy="85" r="4"/><circle cx="405" cy="100" r="4"/><circle cx="445" cy="110" r="4"/><circle cx="470" cy="42" r="4"/></g>
+                <text x="35" y="135">Bulk</text><text x="215" y="135">Nanoparticles</text><text x="400" y="135">Atoms / ions</text>
+                <text x="110" y="62">top-down</text><text x="315" y="62">bottom-up</text>
+            </svg>
+
+            <table>
+                <tr><th>Feature</th><th>Top-down</th><th>Bottom-up</th></tr>
+                <tr><td>Example</td><td>Ball milling (also lithography)</td><td>Citrate reduction of HAuCl<sub>4</sub> to gold nanoparticles (Turkevich)</td></tr>
+                <tr><td>Size control</td><td>Often broad distribution (milling)</td><td>Can be narrow, with fine control</td></tr>
+                <tr><td>Defects</td><td>Surface damage, contamination</td><td>Fewer structural defects, possible chemical residues</td></tr>
+                <tr><td>Material use</td><td>Can be wasteful, especially etching</td><td>Generally efficient</td></tr>
+            </table>
+
+        </div>
+    </details>
+</div>
+
+
+        <hr>  
+    </div>
+</body>
+</html>
