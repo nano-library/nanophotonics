@@ -27,7 +27,236 @@
         <hr>
     </div>
     <div id="chapter">
-       
+        <h3>NEAR FIELD PHOTOLITHOGRAPHY</h3>
+
+<p><strong>Photolithography</strong> copies a pattern from a mask into a light-sensitive layer (<strong>photoresist</strong>) by exposing it to light. The smallest feature that conventional (far-field) optics can print is set by diffraction:</p>
+
+\[
+R = k_1\,\frac{\lambda}{NA}
+\]
+
+<ul>
+<li>\(\lambda\) is the exposure wavelength, \(NA\) is the numerical aperture of the projection lens, and \(k_1\) is a process factor (about \(0.6\) for a simple process).</li>
+<li>To print smaller features you need a smaller \(\lambda\) or a larger \(NA\), and both get expensive quickly.</li>
+</ul>
+
+<p><strong>Near-field photolithography</strong> avoids this limit by placing the mask in the <strong>near field</strong>, within a distance \(d \ll \lambda\) of the resist. The light has no room to spread by diffraction, so the exposed region is about as wide as the opening, not as wide as \(\lambda\).</p>
+
+<svg viewBox="0 0 770 262" width="100%" style="max-width:48rem;display:block;margin:1.2rem auto;" role="img" aria-label="Far-field exposure with a large gap gives a blurred spot, near-field exposure with a tiny gap gives a spot as wide as the slit">
+<defs>
+<marker id="nf1-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8a1c1c"/></marker>
+<marker id="nf1-d" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6a6a6a"/></marker>
+</defs>
+<rect width="770" height="262" fill="#ffffff" stroke="#d6d6d6"/>
+
+<!-- (a) far field -->
+<g font-family="Georgia, serif" font-size="13" fill="#1b1b1b">
+<text x="30" y="16" font-weight="bold">(a) Far field</text>
+<g stroke="#8a1c1c" stroke-width="1.6" marker-end="url(#nf1-a)">
+<line x1="70" y1="26" x2="70" y2="56"/><line x1="110" y1="26" x2="110" y2="56"/><line x1="160" y1="26" x2="160" y2="56"/><line x1="210" y1="26" x2="210" y2="56"/><line x1="250" y1="26" x2="250" y2="56"/>
+</g>
+<rect x="40" y="60" width="105" height="10" fill="#1b1b1b"/>
+<rect x="175" y="60" width="105" height="10" fill="#1b1b1b"/>
+<polygon points="145,70 175,70 245,210 75,210" fill="#8a1c1c" fill-opacity="0.12" stroke="#8a1c1c" stroke-dasharray="4 3"/>
+<rect x="30" y="210" width="260" height="14" fill="#f5f4f0" stroke="#6a6a6a"/>
+<rect x="30" y="224" width="260" height="10" fill="#d6d6d6" stroke="#6a6a6a"/>
+<line x1="75" y1="210" x2="245" y2="210" stroke="#8a1c1c" stroke-width="3"/>
+<text x="44" y="90" font-size="12" fill="#6a6a6a">mask</text>
+<text x="296" y="221" font-size="12" fill="#6a6a6a">resist</text>
+<text x="296" y="233" font-size="12" fill="#6a6a6a">substrate</text>
+<line x1="304" y1="72" x2="304" y2="208" stroke="#6a6a6a" marker-start="url(#nf1-d)" marker-end="url(#nf1-d)"/>
+<foreignObject x="312" y="128" width="66" height="26"><div style="font-size:15px;color:#1b1b1b;line-height:1.2;">\(d \gg \lambda\)</div></foreignObject>
+<foreignObject x="50" y="238" width="220" height="22"><div style="font-size:14px;color:#8a1c1c;text-align:center;line-height:1.2;">blurred spot \(\gtrsim \lambda\)</div></foreignObject>
+</g>
+
+<!-- (b) near field -->
+<g transform="translate(390,0)" font-family="Georgia, serif" font-size="13" fill="#1b1b1b">
+<text x="30" y="16" font-weight="bold">(b) Near field</text>
+<g stroke="#8a1c1c" stroke-width="1.6" marker-end="url(#nf1-a)">
+<line x1="70" y1="26" x2="70" y2="176"/><line x1="110" y1="26" x2="110" y2="176"/><line x1="160" y1="26" x2="160" y2="176"/><line x1="210" y1="26" x2="210" y2="176"/><line x1="250" y1="26" x2="250" y2="176"/>
+</g>
+<rect x="40" y="180" width="105" height="10" fill="#1b1b1b"/>
+<rect x="175" y="180" width="105" height="10" fill="#1b1b1b"/>
+<polygon points="145,190 175,190 177,210 143,210" fill="#8a1c1c" fill-opacity="0.12" stroke="#8a1c1c" stroke-dasharray="4 3"/>
+<rect x="30" y="210" width="260" height="14" fill="#f5f4f0" stroke="#6a6a6a"/>
+<rect x="30" y="224" width="260" height="10" fill="#d6d6d6" stroke="#6a6a6a"/>
+<line x1="143" y1="210" x2="177" y2="210" stroke="#8a1c1c" stroke-width="3"/>
+<text x="44" y="174" font-size="12" fill="#6a6a6a">mask</text>
+<text x="296" y="221" font-size="12" fill="#6a6a6a">resist</text>
+<text x="296" y="233" font-size="12" fill="#6a6a6a">substrate</text>
+<line x1="304" y1="192" x2="304" y2="208" stroke="#6a6a6a" marker-start="url(#nf1-d)" marker-end="url(#nf1-d)"/>
+<foreignObject x="312" y="188" width="66" height="26"><div style="font-size:15px;color:#1b1b1b;line-height:1.2;">\(d \ll \lambda\)</div></foreignObject>
+<foreignObject x="50" y="238" width="220" height="22"><div style="font-size:14px;color:#8a1c1c;text-align:center;line-height:1.2;">exposed width \(\approx w\)</div></foreignObject>
+</g>
+</svg>
+
+<p>Here \(w\) is the width of the slit (opening) in the mask. In (a) the gap is large, so diffraction blurs the spot. In (b) the gap is tiny, so the exposed width stays close to \(w\).</p>
+
+<h4>EVANESCENT WAVES</h4>
+
+<p>Light passing through a sub-wavelength feature contains spatial frequencies \(k_x\) larger than the free-space wavenumber \(k_0 = 2\pi/\lambda\). For these components the propagation constant along \(z\) becomes imaginary:</p>
+
+\[
+k_z = \sqrt{k_0^2 - k_x^2} = i\kappa, \qquad \kappa = \sqrt{k_x^2 - k_0^2}
+\]
+
+<ul>
+<li>These components do not propagate. They are <strong>evanescent</strong> and exist only close to the mask.</li>
+<li>For a periodic pattern of period \(p\), \(k_x = 2\pi/p\), so \(\kappa = \dfrac{2\pi}{\lambda}\sqrt{\left(\dfrac{\lambda}{p}\right)^2 - 1}\).</li>
+<li>Smaller features have larger \(\kappa\) and therefore decay faster.</li>
+</ul>
+
+<p>The intensity falls off exponentially with distance from the mask:</p>
+
+\[
+I(z) = I_0\, e^{-2\kappa z}
+\]
+
+<svg viewBox="0 0 420 260" width="100%" style="max-width:30rem;display:block;margin:1.2rem auto;" role="img" aria-label="Exponential decay of near-field intensity with distance z from the mask">
+<defs>
+<marker id="nf2-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1b1b1b"/></marker>
+</defs>
+<rect width="420" height="260" fill="#ffffff" stroke="#d6d6d6"/>
+<line x1="60" y1="210" x2="398" y2="210" stroke="#1b1b1b" stroke-width="1.5" marker-end="url(#nf2-a)"/>
+<line x1="60" y1="210" x2="60" y2="20" stroke="#1b1b1b" stroke-width="1.5" marker-end="url(#nf2-a)"/>
+<polyline fill="none" stroke="#8a1c1c" stroke-width="2.2" points="60,30 80,69.8 100,100.8 120,125 140,143.8 160,158.4 180,169.8 200,178.7 220,185.6 260,195.2 300,201 340,204.6 380,206.7"/>
+<line x1="60" y1="143.8" x2="140" y2="143.8" stroke="#6a6a6a" stroke-dasharray="4 3"/>
+<line x1="140" y1="143.8" x2="140" y2="210" stroke="#6a6a6a" stroke-dasharray="4 3"/>
+<circle cx="140" cy="143.8" r="3.5" fill="#8a1c1c"/>
+<foreignObject x="30" y="19" width="26" height="22"><div style="font-size:14px;color:#1b1b1b;text-align:right;line-height:1.2;">\(1\)</div></foreignObject>
+<foreignObject x="8" y="132" width="48" height="24"><div style="font-size:14px;color:#1b1b1b;text-align:right;line-height:1.2;">\(1/e\)</div></foreignObject>
+<foreignObject x="66" y="4" width="80" height="24"><div style="font-size:14px;color:#1b1b1b;line-height:1.2;">\(I/I_0\)</div></foreignObject>
+<foreignObject x="40" y="213" width="20" height="22"><div style="font-size:14px;color:#1b1b1b;text-align:right;line-height:1.2;">\(0\)</div></foreignObject>
+<foreignObject x="92" y="214" width="96" height="24"><div style="font-size:14px;color:#1b1b1b;text-align:center;line-height:1.2;">\(L = 1/2\kappa\)</div></foreignObject>
+<foreignObject x="392" y="214" width="24" height="22"><div style="font-size:14px;color:#1b1b1b;line-height:1.2;">\(z\)</div></foreignObject>
+<foreignObject x="190" y="62" width="200" height="28"><div style="font-size:15px;color:#8a1c1c;line-height:1.2;">\(I(z)=I_0\,e^{-2\kappa z}\)</div></foreignObject>
+<text x="210" y="252" font-family="Georgia, serif" font-size="12" fill="#6a6a6a" text-anchor="middle">distance from the mask</text>
+</svg>
+
+<p>The intensity drops to \(1/e\) at \(z = L = 1/(2\kappa)\), which is only tens of nanometres for sub-100 nm features. The resist must therefore sit almost in contact with the mask, and it must be thin.</p>
+
+<h4>TECHNIQUES</h4>
+
+<ul>
+<li><strong>Contact / proximity exposure with a phase mask:</strong> an elastomeric mask (usually <strong>PDMS</strong>) with a relief pattern is pressed against the resist. It conforms to the surface, so the gap is effectively zero.</li>
+<li><strong>NSOM (SNOM) probe lithography:</strong> a tapered optical fibre with a sub-wavelength aperture (about 50–100 nm) is scanned just above the resist. The line width is about the aperture size, and the pattern is written point by point.</li>
+<li><strong>Plasmonic near-field lithography:</strong> metal nanostructures or thin films (compare SPR and the Kretschmann configuration) concentrate the field into nanometre-scale hot spots that expose the resist.</li>
+</ul>
+
+<h4>PHASE-SHIFT (PDMS) MASK</h4>
+
+<p>The relief on the mask has depth \(d\). Light passing through a raised region travels through PDMS (index \(n\)), while light through a recessed region travels through air, so the two acquire a phase difference:</p>
+
+\[
+\Delta\varphi = \frac{2\pi}{\lambda}(n-1)\,d
+\]
+
+<p>Choosing \(\Delta\varphi = \pi\) gives destructive interference at every relief edge, so the intensity there is almost zero:</p>
+
+\[
+d = \frac{\lambda}{2(n-1)}
+\]
+
+<svg viewBox="0 0 480 250" width="100%" style="max-width:34rem;display:block;margin:1.2rem auto;" role="img" aria-label="PDMS phase mask in contact with photoresist, with intensity nulls under the relief edges">
+<defs>
+<marker id="nf3-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8a1c1c"/></marker>
+<marker id="nf3-d" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6a6a6a"/></marker>
+<marker id="nf3-x" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1b1b1b"/></marker>
+</defs>
+<rect width="480" height="250" fill="#ffffff" stroke="#d6d6d6"/>
+<g stroke="#8a1c1c" stroke-width="1.6" marker-end="url(#nf3-a)">
+<line x1="130" y1="12" x2="130" y2="38"/><line x1="190" y1="12" x2="190" y2="38"/><line x1="250" y1="12" x2="250" y2="38"/><line x1="310" y1="12" x2="310" y2="38"/><line x1="370" y1="12" x2="370" y2="38"/>
+</g>
+<foreignObject x="6" y="8" width="112" height="24"><div style="font-size:14px;color:#1b1b1b;line-height:1.2;">UV light, \(\lambda\)</div></foreignObject>
+
+<rect x="60" y="40" width="360" height="30" fill="#f5f4f0" stroke="#6a6a6a"/>
+<g fill="#f5f4f0" stroke="#6a6a6a">
+<rect x="100" y="70" width="60" height="40"/><rect x="220" y="70" width="60" height="40"/><rect x="340" y="70" width="60" height="40"/>
+</g>
+<text x="66" y="60" font-family="Georgia, serif" font-size="12" fill="#6a6a6a">PDMS</text>
+<g style="font-size:13px;color:#1b1b1b;line-height:1.2;text-align:center;">
+<foreignObject x="100" y="80" width="60" height="22"><div style="font-size:13px;color:#1b1b1b;text-align:center;line-height:1.2;">\(\pi\)</div></foreignObject>
+<foreignObject x="220" y="80" width="60" height="22"><div style="font-size:13px;color:#1b1b1b;text-align:center;line-height:1.2;">\(\pi\)</div></foreignObject>
+<foreignObject x="340" y="80" width="60" height="22"><div style="font-size:13px;color:#1b1b1b;text-align:center;line-height:1.2;">\(\pi\)</div></foreignObject>
+<foreignObject x="160" y="80" width="60" height="22"><div style="font-size:13px;color:#1b1b1b;text-align:center;line-height:1.2;">\(0\)</div></foreignObject>
+<foreignObject x="280" y="80" width="60" height="22"><div style="font-size:13px;color:#1b1b1b;text-align:center;line-height:1.2;">\(0\)</div></foreignObject>
+</g>
+<line x1="436" y1="72" x2="436" y2="110" stroke="#6a6a6a" marker-start="url(#nf3-d)" marker-end="url(#nf3-d)"/>
+<foreignObject x="444" y="80" width="30" height="22"><div style="font-size:14px;color:#1b1b1b;line-height:1.2;">\(d\)</div></foreignObject>
+
+<rect x="60" y="110" width="360" height="20" fill="#f5f4f0" stroke="#6a6a6a"/>
+<rect x="60" y="130" width="360" height="12" fill="#d6d6d6" stroke="#6a6a6a"/>
+<text x="424" y="124" font-family="Georgia, serif" font-size="12" fill="#6a6a6a">resist</text>
+
+<g stroke="#d6d6d6" stroke-dasharray="3 3">
+<line x1="100" y1="142" x2="100" y2="206"/><line x1="160" y1="142" x2="160" y2="206"/><line x1="220" y1="142" x2="220" y2="206"/><line x1="280" y1="142" x2="280" y2="206"/><line x1="340" y1="142" x2="340" y2="206"/><line x1="400" y1="142" x2="400" y2="206"/>
+</g>
+<line x1="60" y1="210" x2="440" y2="210" stroke="#1b1b1b" stroke-width="1.5" marker-end="url(#nf3-x)"/>
+<line x1="60" y1="210" x2="60" y2="152" stroke="#1b1b1b" stroke-width="1.5" marker-end="url(#nf3-x)"/>
+<polyline fill="none" stroke="#8a1c1c" stroke-width="2" points="60,170 90,170 100,206 110,170 150,170 160,206 170,170 210,170 220,206 230,170 270,170 280,206 290,170 330,170 340,206 350,170 390,170 400,206 410,170 430,170"/>
+<foreignObject x="34" y="152" width="22" height="22"><div style="font-size:14px;color:#1b1b1b;text-align:right;line-height:1.2;">\(I\)</div></foreignObject>
+<foreignObject x="444" y="198" width="24" height="22"><div style="font-size:14px;color:#1b1b1b;line-height:1.2;">\(x\)</div></foreignObject>
+<text x="240" y="238" font-family="Georgia, serif" font-size="12" fill="#6a6a6a" text-anchor="middle">intensity nulls under the relief edges (phase steps of π)</text>
+</svg>
+
+<p>The numbers on the relief are the phase of the transmitted light relative to the recessed (air) regions. Where the phase jumps by \(\pi\) the fields cancel, which gives very narrow dark lines in the resist. With a positive resist these become narrow lines of unexposed material.</p>
+
+<h4>ADVANTAGES AND LIMITS</h4>
+
+<ul>
+<li>Features of about 100 nm or smaller are possible with ordinary UV light and no expensive projection optics.</li>
+<li>The mask must be in intimate contact, so it can wear and collect defects and dust.</li>
+<li>The pattern must be matched to the mask relief, and only a thin layer of resist can be exposed.</li>
+<li>Probe-based (NSOM) writing gives very high resolution but is serial and has very low optical throughput, so it is slow.</li>
+</ul>
+
+<div class="problem">
+<p class="problem-tag">Problem 1</p>
+<p>A projection (far-field) system uses \(\lambda = 365\ \text{nm}\), \(NA = 0.9\) and \(k_1 = 0.61\). Find the smallest printable feature, and compare it with the line width written by an NSOM tip with an aperture of \(80\ \text{nm}\).</p>
+
+<details class="solution">
+<summary>Solution</summary>
+<div class="solution-body">
+<p><strong>Idea:</strong> Far-field resolution follows the diffraction limit. An NSOM tip writes lines about as wide as its aperture.</p>
+\[
+R = k_1\frac{\lambda}{NA} = 0.61\times\frac{365}{0.9} \approx 247\ \text{nm}
+\]
+<p>The NSOM line width is about \(80\ \text{nm}\), so:</p>
+\[
+\frac{247}{80} \approx 3.1
+\]
+<p class="answer"><strong>Answer:</strong> \(R \approx 247\ \text{nm}\) in the far field. The near-field tip writes lines about 3 times narrower, with the same wavelength.</p>
+</div>
+</details>
+</div>
+
+<div class="problem">
+<p class="problem-tag">Problem 2</p>
+<p>A PDMS phase mask (\(n = 1.43\)) is used with \(\lambda = 365\ \text{nm}\) light. Find the relief depth \(d\) that gives a \(\pi\) phase shift between raised and recessed regions.</p>
+
+<details class="solution">
+<summary>Solution</summary>
+<div class="solution-body">
+<p><strong>Idea:</strong> A phase shift of \(\pi\) requires an extra optical path of \(\lambda/2\) in the raised region.</p>
+\[
+\frac{2\pi}{\lambda}(n-1)\,d = \pi \quad\Rightarrow\quad d = \frac{\lambda}{2(n-1)}
+\]
+<p>Substituting the values:</p>
+\[
+d = \frac{365}{2\,(1.43-1)} = \frac{365}{0.86} \approx 424\ \text{nm}
+\]
+<p class="answer"><strong>Answer:</strong> \(d \approx 424\ \text{nm}\). At this depth the light cancels at every relief edge, giving narrow intensity nulls.</p>
+</div>
+</details>
+</div>
+
+<div class="problem">
+<p class="problem-tag">Problem 3</p>
+<p>A mask has a grating of period \(p = 200\ \text{nm}\) and is illuminated with \(\lambda = 365\ \text{nm}\) light. Taking the gap between mask and resist to be air, find the decay constant \(\kappa\) of the first diffraction order and the distance over which the intensity falls to \(1/e\). What fraction of the intensity is left at \(z = 50\ \text{nm}\)?</p>
+
+<details class="solution">
+<summary>Solution</summary>
+
        
         <hr>
     </div>

@@ -28,7 +28,226 @@
     </div>
     <div id="chapter">
        
+        <h3>SELF-ASSEMBLY VIA OPTICAL NEAR-FIELD INTERACTIONS</h3>
 
+<p>In <strong>top-down</strong> fabrication (photolithography) a mask or beam writer tells the material what shape to take. In <strong>self-assembly</strong> (bottom-up) the structure builds itself. Here <em>light</em> guides that growth, and it does so through the <strong>optical near field</strong>.</p>
+
+<ul>
+<li>The near field around a nanostructure depends on its <strong>size and shape</strong>, not on \(\lambda\).</li>
+<li>So the structure that is being built changes the light that is building it. This is a <strong>feedback loop</strong>.</li>
+<li>The feedback gives <strong>self-organized</strong> size, position and smoothness, with no mask and only uniform illumination.</li>
+</ul>
+
+<h4>NEAR FIELD AND THE DRESSED PHOTON</h4>
+
+<p>Light that hits a nanoparticle of size \(a\) creates a field that is <strong>localized on its surface</strong> and does not propagate. It can be described as a <strong>dressed photon</strong>, a photon coupled to electron–hole and phonon excitations of the particle. Its range is about the particle size \(a\), and it is often written as a Yukawa-type potential:</p>
+
+\[
+U(r) \propto \frac{e^{-r/a}}{r}
+\]
+
+<svg viewBox="0 0 480 230" width="100%" style="max-width:34rem;display:block;margin:1.2rem auto;" role="img" aria-label="Nanoparticle with a near-field halo and the decay of the Yukawa-type interaction with distance">
+<defs>
+<marker id="sa1-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1b1b1b"/></marker>
+</defs>
+<rect width="480" height="230" fill="#ffffff" stroke="#d6d6d6"/>
+<circle cx="110" cy="115" r="78" fill="#8a1c1c" fill-opacity="0.04" stroke="#8a1c1c" stroke-opacity="0.25" stroke-dasharray="4 3"/>
+<circle cx="110" cy="115" r="60" fill="#8a1c1c" fill-opacity="0.06" stroke="#8a1c1c" stroke-opacity="0.45" stroke-dasharray="4 3"/>
+<circle cx="110" cy="115" r="42" fill="#8a1c1c" fill-opacity="0.08" stroke="#8a1c1c" stroke-opacity="0.7" stroke-dasharray="4 3"/>
+<circle cx="110" cy="115" r="26" fill="#f5f4f0" stroke="#6a6a6a" stroke-width="1.5"/>
+<line x1="110" y1="115" x2="136" y2="115" stroke="#1b1b1b" stroke-width="1.2"/>
+<foreignObject x="114" y="94" width="20" height="20"><div style="font-size:14px;color:#1b1b1b;line-height:1.2;">\(a\)</div></foreignObject>
+<foreignObject x="15" y="202" width="190" height="22"><div style="font-size:14px;color:#1b1b1b;text-align:center;line-height:1.2;">near field extends \(\sim a\)</div></foreignObject>
+
+<line x1="270" y1="190" x2="455" y2="190" stroke="#1b1b1b" stroke-width="1.5" marker-end="url(#sa1-a)"/>
+<line x1="270" y1="190" x2="270" y2="22" stroke="#1b1b1b" stroke-width="1.5" marker-end="url(#sa1-a)"/>
+<line x1="310" y1="40" x2="310" y2="190" stroke="#6a6a6a" stroke-dasharray="4 3"/>
+<polyline fill="none" stroke="#8a1c1c" stroke-width="2.2" points="310,40 320,96.5 330,129.3 340,149.5 350,162.4 370,176.6 390,183.2 410,186.5 430,188.1"/>
+<foreignObject x="298" y="193" width="24" height="20"><div style="font-size:14px;color:#1b1b1b;text-align:center;line-height:1.2;">\(a\)</div></foreignObject>
+<foreignObject x="458" y="177" width="20" height="20"><div style="font-size:14px;color:#1b1b1b;line-height:1.2;">\(r\)</div></foreignObject>
+<foreignObject x="246" y="14" width="22" height="20"><div style="font-size:14px;color:#1b1b1b;text-align:right;line-height:1.2;">\(U\)</div></foreignObject>
+<foreignObject x="338" y="60" width="138" height="26"><div style="font-size:15px;color:#8a1c1c;line-height:1.2;">\(U \propto e^{-r/a}/r\)</div></foreignObject>
+<text x="362" y="222" font-family="Georgia, serif" font-size="12" fill="#6a6a6a" text-anchor="middle">distance from the particle</text>
+</svg>
+
+<ul>
+<li>Two nanoparticles closer than about \(a\) exchange energy through the near field, and the interaction dies out quickly beyond that.</li>
+<li>The field changes very sharply over a very short distance (a large <strong>field gradient</strong>). Because of this it can drive transitions that are <strong>forbidden for propagating light</strong>, for example dipole-forbidden electronic levels or molecular vibrations that far-field light cannot excite.</li>
+</ul>
+
+<h4>SIZE-DEPENDENT RESONANCE</h4>
+
+<p>For a cubic quantum dot of side \(L\), the confined energy levels are</p>
+
+\[
+E_{n_x n_y n_z} = \frac{\pi^2\hbar^2}{2ML^2}\left(n_x^2 + n_y^2 + n_z^2\right)
+\]
+
+<p>Take a small dot of side \(L\) and a large dot of side \(\sqrt{2}\,L\). The level \((1,1,1)\) of the small dot has the same energy as the level \((2,1,1)\) of the large dot, so the two are in <strong>resonance</strong>.</p>
+
+<svg viewBox="0 0 460 270" width="100%" style="max-width:34rem;display:block;margin:1.2rem auto;" role="img" aria-label="Energy levels of a small and a large quantum dot with resonant near-field energy transfer from the small dot level (1,1,1) to the large dot level (2,1,1)">
+<defs>
+<marker id="sa2-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8a1c1c"/></marker>
+<marker id="sa2-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6a6a6a"/></marker>
+<marker id="sa2-k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1b1b1b"/></marker>
+</defs>
+<rect width="460" height="270" fill="#ffffff" stroke="#d6d6d6"/>
+<line x1="14" y1="210" x2="14" y2="14" stroke="#1b1b1b" stroke-width="1.5" marker-end="url(#sa2-k)"/>
+<foreignObject x="18" y="4" width="24" height="20"><div style="font-size:14px;color:#1b1b1b;line-height:1.2;">\(E\)</div></foreignObject>
+
+<!-- small dot -->
+<line x1="75" y1="210" x2="165" y2="210" stroke="#1b1b1b" stroke-width="2"/>
+<line x1="75" y1="120" x2="165" y2="120" stroke="#1b1b1b" stroke-width="2"/>
+<line x1="75" y1="30" x2="165" y2="30" stroke="#1b1b1b" stroke-width="2"/>
+<foreignObject x="18" y="108" width="54" height="22"><div style="font-size:13px;color:#1b1b1b;text-align:right;line-height:1.2;">\((1,1,1)\)</div></foreignObject>
+<foreignObject x="18" y="18" width="54" height="22"><div style="font-size:13px;color:#1b1b1b;text-align:right;line-height:1.2;">\((2,1,1)\)</div></foreignObject>
+<line x1="105" y1="208" x2="105" y2="123" stroke="#8a1c1c" stroke-width="1.8" marker-end="url(#sa2-a)"/>
+<foreignObject x="110" y="160" width="40" height="22"><div style="font-size:14px;color:#8a1c1c;line-height:1.2;">\(h\nu\)</div></foreignObject>
+
+<!-- large dot -->
+<line x1="295" y1="210" x2="385" y2="210" stroke="#1b1b1b" stroke-width="2"/>
+<line x1="295" y1="165" x2="385" y2="165" stroke="#1b1b1b" stroke-width="2"/>
+<line x1="295" y1="120" x2="385" y2="120" stroke="#1b1b1b" stroke-width="2"/>
+<foreignObject x="390" y="154" width="60" height="22"><div style="font-size:13px;color:#1b1b1b;line-height:1.2;">\((1,1,1)\)</div></foreignObject>
+<foreignObject x="390" y="109" width="60" height="22"><div style="font-size:13px;color:#1b1b1b;line-height:1.2;">\((2,1,1)\)</div></foreignObject>
+
+<!-- transfer, relaxation, emission -->
+<line x1="167" y1="120" x2="293" y2="120" stroke="#8a1c1c" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#sa2-a)"/>
+<foreignObject x="170" y="92" width="120" height="24"><div style="font-size:13px;color:#8a1c1c;text-align:center;line-height:1.2;">near-field transfer</div></foreignObject>
+<line x1="320" y1="122" x2="320" y2="162" stroke="#6a6a6a" stroke-width="1.6" marker-end="url(#sa2-g)"/>
+<foreignObject x="326" y="132" width="60" height="22"><div style="font-size:12px;color:#6a6a6a;line-height:1.2;">relaxation</div></foreignObject>
+<line x1="360" y1="167" x2="360" y2="207" stroke="#8a1c1c" stroke-width="1.8" marker-end="url(#sa2-a)"/>
+<foreignObject x="366" y="178" width="40" height="22"><div style="font-size:14px;color:#8a1c1c;line-height:1.2;">\(h\nu'\)</div></foreignObject>
+
+<foreignObject x="30" y="214" width="150" height="24"><div style="font-size:14px;color:#1b1b1b;text-align:center;line-height:1.2;">small dot, size \(L\)</div></foreignObject>
+<foreignObject x="260" y="214" width="160" height="24"><div style="font-size:14px;color:#1b1b1b;text-align:center;line-height:1.2;">large dot, size \(\sqrt{2}\,L\)</div></foreignObject>
+<text x="230" y="256" font-family="Georgia, serif" font-size="12" fill="#6a6a6a" text-anchor="middle">(2,1,1) of the large dot is dipole-forbidden for far-field light, but reachable via the near field</text>
+</svg>
+
+<ul>
+<li>The energy moves from the small dot to the large dot, relaxes to the lower level of the large dot, and cannot easily go back. The flow is <strong>directional</strong>.</li>
+<li>The coupling is strongest between structures whose sizes match, so the near field is <strong>size-selective</strong>. This is what lets light control the size of what it builds.</li>
+</ul>
+
+<h4>SELF-ORGANIZED DEPOSITION (OPTICAL NEAR-FIELD CVD)</h4>
+
+<ul>
+<li>A precursor gas (for example a metal-organic molecule) fills the chamber. The light has photon energy <strong>below the molecule's absorption edge</strong>, so far-field light alone cannot dissociate it.</li>
+<li>A tiny nucleus on the substrate produces a localized near field. Within about \(a\) of it, the strong field gradient dissociates molecules, and the freed atoms deposit on the nucleus, so the dot grows.</li>
+<li>As the dot grows, its near field and its coupling to the light change. Depending on the system, growth slows, or dots that become resonant with the light lose atoms again (<strong>near-field desorption</strong>). Either way the size distribution narrows.</li>
+<li>The illumination is uniform, with no mask. The dots form only where a nucleus already exists, so size and position are <strong>self-organized</strong>.</li>
+</ul>
+
+<svg viewBox="0 0 640 240" width="100%" style="max-width:46rem;display:block;margin:1.2rem auto;" role="img" aria-label="Three stages of near-field deposition: a nucleus, a growing dot, and a dot whose size saturates">
+<defs>
+<marker id="sa3-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8a1c1c"/></marker>
+</defs>
+<rect width="640" height="240" fill="#ffffff" stroke="#d6d6d6"/>
+
+<g font-family="Georgia, serif" font-size="13" fill="#1b1b1b">
+<!-- (a) -->
+<g>
+<text x="10" y="18" font-weight="bold">(a) nucleus</text>
+<g stroke="#8a1c1c" stroke-width="1.5" marker-end="url(#sa3-a)"><line x1="40" y1="30" x2="40" y2="98"/><line x1="75" y1="30" x2="75" y2="98"/><line x1="110" y1="30" x2="110" y2="98"/><line x1="145" y1="30" x2="145" y2="98"/><line x1="180" y1="30" x2="180" y2="98"/></g>
+<circle cx="100" cy="182" r="20" fill="#8a1c1c" fill-opacity="0.08" stroke="#8a1c1c" stroke-dasharray="4 3"/>
+<circle cx="100" cy="182" r="8" fill="#f5f4f0" stroke="#6a6a6a" stroke-width="1.5"/>
+<g fill="#ffffff" stroke="#544eca" stroke-width="1.3"><circle cx="40" cy="140" r="3.5"/><circle cx="155" cy="150" r="3.5"/><circle cx="70" cy="118" r="3.5"/><circle cx="140" cy="122" r="3.5"/><circle cx="50" cy="170" r="3.5"/><circle cx="160" cy="176" r="3.5"/></g>
+<rect x="10" y="190" width="190" height="18" fill="#d6d6d6" stroke="#6a6a6a"/>
+<foreignObject x="60" y="212" width="80" height="22"><div style="font-size:14px;color:#1b1b1b;text-align:center;line-height:1.2;">\(a_1\)</div></foreignObject>
+</g>
+<!-- (b) -->
+<g transform="translate(210,0)">
+<text x="10" y="18" font-weight="bold">(b) growth</text>
+<g stroke="#8a1c1c" stroke-width="1.5" marker-end="url(#sa3-a)"><line x1="40" y1="30" x2="40" y2="98"/><line x1="75" y1="30" x2="75" y2="98"/><line x1="110" y1="30" x2="110" y2="98"/><line x1="145" y1="30" x2="145" y2="98"/><line x1="180" y1="30" x2="180" y2="98"/></g>
+<circle cx="100" cy="174" r="36" fill="#8a1c1c" fill-opacity="0.08" stroke="#8a1c1c" stroke-dasharray="4 3"/>
+<circle cx="100" cy="174" r="16" fill="#f5f4f0" stroke="#6a6a6a" stroke-width="1.5"/>
+<g fill="#ffffff" stroke="#544eca" stroke-width="1.3"><circle cx="40" cy="140" r="3.5"/><circle cx="160" cy="146" r="3.5"/><circle cx="70" cy="118" r="3.5"/><circle cx="140" cy="122" r="3.5"/><circle cx="165" cy="176" r="3.5"/></g>
+<rect x="10" y="190" width="190" height="18" fill="#d6d6d6" stroke="#6a6a6a"/>
+<foreignObject x="60" y="212" width="80" height="22"><div style="font-size:14px;color:#1b1b1b;text-align:center;line-height:1.2;">\(a_2 > a_1\)</div></foreignObject>
+</g>
+<!-- (c) -->
+<g transform="translate(420,0)">
+<text x="10" y="18" font-weight="bold">(c) size saturates</text>
+<g stroke="#8a1c1c" stroke-width="1.5" marker-end="url(#sa3-a)"><line x1="40" y1="30" x2="40" y2="98"/><line x1="75" y1="30" x2="75" y2="98"/><line x1="110" y1="30" x2="110" y2="98"/><line x1="145" y1="30" x2="145" y2="98"/><line x1="180" y1="30" x2="180" y2="98"/></g>
+<circle cx="100" cy="166" r="52" fill="#8a1c1c" fill-opacity="0.08" stroke="#8a1c1c" stroke-dasharray="4 3"/>
+<circle cx="100" cy="166" r="24" fill="#f5f4f0" stroke="#6a6a6a" stroke-width="1.5"/>
+<g fill="#ffffff" stroke="#544eca" stroke-width="1.3"><circle cx="30" cy="140" r="3.5"/><circle cx="172" cy="128" r="3.5"/><circle cx="55" cy="112" r="3.5"/><circle cx="150" cy="112" r="3.5"/><circle cx="178" cy="176" r="3.5"/></g>
+<rect x="10" y="190" width="190" height="18" fill="#d6d6d6" stroke="#6a6a6a"/>
+<foreignObject x="50" y="212" width="100" height="22"><div style="font-size:14px;color:#1b1b1b;text-align:center;line-height:1.2;">\(a_3 \to a_{\max}\)</div></foreignObject>
+</g>
+</g>
+</svg>
+
+<p>The blue circles are precursor molecules, the dashed halo is the near field, and the red arrows are uniform illumination. The halo grows with the dot, which is why the size stops being free to increase.</p>
+
+<h4>SELF-ORGANIZED ETCHING (SURFACE SMOOTHING)</h4>
+
+<ul>
+<li>On a rough surface, <strong>protrusions</strong> have a very small radius of curvature, so the near field is strongest there.</li>
+<li>In an etching gas (for example \(\mathrm{Cl_2}\)), the field dissociates molecules mainly near the protrusions, and the reactive species remove them.</li>
+<li>As the surface flattens, the near field disappears, so the etching <strong>stops by itself</strong>. The result is a very smooth surface, flat to the sub-nanometre level.</li>
+</ul>
+
+<h4>COMPARISON WITH PHOTOLITHOGRAPHY</h4>
+
+<ul>
+<li>Photolithography needs a mask, and its resolution is limited by \(\lambda\). The self-assembly method needs no mask, and its resolution is limited by the size \(a\) of the structure.</li>
+<li>Photolithography stops when the exposure ends. In the self-assembly method the process <strong>terminates itself</strong>, because the near field vanishes or the dots stop coupling to the light.</li>
+</ul>
+
+<div class="problem">
+<p class="problem-tag">Problem 1</p>
+<p>Show that the level \((1,1,1)\) of a cubic quantum dot of side \(L\) is in resonance with the level \((2,1,1)\) of a cubic quantum dot of side \(\sqrt{2}\,L\). Why can the energy transfer between them occur only through the near field?</p>
+
+<details class="solution">
+<summary>Solution</summary>
+<div class="solution-body">
+<p><strong>Idea:</strong> Use \(E = \dfrac{\pi^2\hbar^2}{2ML^2}\left(n_x^2+n_y^2+n_z^2\right)\) for each dot and compare.</p>
+<p>Small dot, side \(L\), level \((1,1,1)\):</p>
+\[
+E_S = \frac{\pi^2\hbar^2}{2ML^2}\,(1+1+1) = 3\,\frac{\pi^2\hbar^2}{2ML^2}
+\]
+<p>Large dot, side \(\sqrt{2}\,L\), level \((2,1,1)\):</p>
+\[
+E_L = \frac{\pi^2\hbar^2}{2M(\sqrt{2}L)^2}\,(4+1+1) = \frac{6}{2}\,\frac{\pi^2\hbar^2}{2ML^2} = 3\,\frac{\pi^2\hbar^2}{2ML^2}
+\]
+<p class="answer"><strong>Answer:</strong> \(E_S = E_L\), so the two levels are resonant. The \((2,1,1)\) level of the large dot is dipole-forbidden for propagating light, but the large field gradient of the near field can excite it, so the transfer is possible only through the near field.</p>
+</div>
+</details>
+</div>
+
+<div class="problem">
+<p class="problem-tag">Problem 2</p>
+<p>A precursor molecule has its absorption edge at \(270\ \text{nm}\). Can far-field light of wavelength \(325\ \text{nm}\) dissociate it? Why can near-field deposition still happen with this light?</p>
+
+<details class="solution">
+<summary>Solution</summary>
+<div class="solution-body">
+<p><strong>Idea:</strong> Compare the photon energy with the energy at the absorption edge, using \(E\,[\text{eV}] \approx 1240/\lambda\,[\text{nm}]\).</p>
+\[
+E_{325} \approx \frac{1240}{325} \approx 3.8\ \text{eV}, \qquad E_{\text{edge}} \approx \frac{1240}{270} \approx 4.6\ \text{eV}
+\]
+<p>Since \(E_{325} < E_{\text{edge}}\), the photon is too weak for one-photon dissociation by propagating light.</p>
+<p class="answer"><strong>Answer:</strong> No, far-field light at \(325\ \text{nm}\) cannot dissociate the molecule (\(3.8\ \text{eV} < 4.6\ \text{eV}\)). Near a nucleus the dressed photon has a large field gradient and can excite transitions that propagating light cannot. The molecule is therefore dissociated only next to the nucleus, which is what makes the deposition self-organized.</p>
+</div>
+</details>
+</div>
+
+<div class="problem">
+<p class="problem-tag">Problem 3</p>
+<p>The near-field interaction of a nanoparticle of size \(a = 10\ \text{nm}\) is \(U(r) \propto e^{-r/a}/r\). By what factor does \(U\) drop between \(r = 10\ \text{nm}\) and \(r = 30\ \text{nm}\)?</p>
+
+<details class="solution">
+<summary>Solution</summary>
+<div class="solution-body">
+<p><strong>Idea:</strong> Take the ratio of \(U\) at the two distances. The proportionality constant cancels.</p>
+\[
+\frac{U(30)}{U(10)} = \frac{e^{-3}/30}{e^{-1}/10} = \frac{e^{-2}}{3} \approx \frac{0.135}{3} \approx 0.045
+\]
+<p class="answer"><strong>Answer:</strong> \(U\) drops to about \(4.5\%\) of its value, a factor of roughly 22. The interaction is negligible beyond a few times \(a\), which is why only particles very close together couple.</p>
+</div>
+</details>
+</div>
 
         <hr>
     </div>  

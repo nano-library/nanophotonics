@@ -25,7 +25,215 @@
         <hr>
     </div>
     <div id="chapter">
-        
+        <h3>ALIGNMENT OF NANOPARTICLES BY SIZE, POSITION AND SEPARATION</h3>
+
+<p>A single nanoparticle is rarely useful on its own. Devices such as nanophotonic wires and switches need <strong>many</strong> particles arranged in a controlled way, for example a chain of quantum dots in which energy hops from one dot to the next through the optical near field. Three things must be controlled:</p>
+
+<ul>
+<li><strong>Size \(a\):</strong> neighbouring dots must be in resonance with each other, and the resonance depends on size.</li>
+<li><strong>Position \(x_i\):</strong> each dot must sit where the device design needs it.</li>
+<li><strong>Separation \(s\):</strong> the gap must be small enough for near-field coupling, but large enough that the dots do not merge.</li>
+</ul>
+
+<svg viewBox="0 0 600 232" width="100%" style="max-width:42rem;display:block;margin:1.2rem auto;" role="img" aria-label="Randomly sized and spaced nanoparticles compared with an aligned chain of equal particles with equal gaps">
+<defs>
+<marker id="ab1-d" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6a6a6a"/></marker>
+</defs>
+<rect width="600" height="232" fill="#ffffff" stroke="#d6d6d6"/>
+<text x="30" y="20" font-family="Georgia, serif" font-size="13" font-weight="bold" fill="#1b1b1b">(a) random size, position and gap</text>
+<rect x="20" y="88" width="560" height="10" fill="#d6d6d6" stroke="#6a6a6a"/>
+<g fill="#f5f4f0" stroke="#6a6a6a" stroke-width="1.5">
+<circle cx="70" cy="70" r="18"/><circle cx="125" cy="78" r="10"/><circle cx="190" cy="64" r="24"/><circle cx="260" cy="80" r="8"/><circle cx="305" cy="74" r="14"/><circle cx="390" cy="68" r="20"/><circle cx="480" cy="76" r="12"/>
+</g>
+
+<foreignObject x="30" y="104" width="540" height="22"><div style="font-size:13px;font-weight:bold;color:#1b1b1b;line-height:1.2;">(b) aligned: equal size \(a\), chosen positions \(x_i\), equal gap \(s\)</div></foreignObject>
+<rect x="20" y="190" width="560" height="10" fill="#d6d6d6" stroke="#6a6a6a"/>
+<g fill="#8a1c1c" fill-opacity="0.12" stroke="#8a1c1c" stroke-width="1.5">
+<circle cx="90" cy="174" r="16"/><circle cx="150" cy="174" r="16"/><circle cx="210" cy="174" r="16"/><circle cx="270" cy="174" r="16"/><circle cx="330" cy="174" r="16"/><circle cx="390" cy="174" r="16"/><circle cx="450" cy="174" r="16"/>
+</g>
+<line x1="74" y1="150" x2="106" y2="150" stroke="#6a6a6a" marker-start="url(#ab1-d)" marker-end="url(#ab1-d)"/>
+<foreignObject x="75" y="128" width="30" height="20"><div style="font-size:14px;color:#1b1b1b;text-align:center;line-height:1.2;">\(a\)</div></foreignObject>
+<line x1="106" y1="174" x2="134" y2="174" stroke="#6a6a6a" marker-start="url(#ab1-d)" marker-end="url(#ab1-d)"/>
+<foreignObject x="106" y="152" width="28" height="20"><div style="font-size:14px;color:#1b1b1b;text-align:center;line-height:1.2;">\(s\)</div></foreignObject>
+<foreignObject x="75" y="204" width="30" height="20"><div style="font-size:14px;color:#1b1b1b;text-align:center;line-height:1.2;">\(x_1\)</div></foreignObject>
+<foreignObject x="135" y="204" width="30" height="20"><div style="font-size:14px;color:#1b1b1b;text-align:center;line-height:1.2;">\(x_2\)</div></foreignObject>
+<foreignObject x="195" y="204" width="30" height="20"><div style="font-size:14px;color:#1b1b1b;text-align:center;line-height:1.2;">\(x_3\)</div></foreignObject>
+<foreignObject x="435" y="204" width="30" height="20"><div style="font-size:14px;color:#1b1b1b;text-align:center;line-height:1.2;">\(x_N\)</div></foreignObject>
+</svg>
+
+<p>In (b) the dots have one size, a prescribed set of positions and one gap. Conventional growth gives something closer to (a). The methods below, all based on the optical near field, push the result towards (b).</p>
+
+<h4>SIZE CONTROL: RESONANCE</h4>
+
+<p>The confined energy levels of a quantum dot of size \(L\) scale as</p>
+
+\[
+E \propto \frac{1}{L^2}
+\]
+
+<ul>
+<li>A given size has a given level spacing, so <strong>size and resonance go together</strong>.</li>
+<li>In near-field CVD, growth is driven only where a dot couples to the light. A dot that has grown to a size that is no longer resonant stops growing, and a dot that is resonant can lose atoms again (<strong>near-field desorption</strong>).</li>
+<li>The result is a <strong>narrow size distribution</strong> with a size fixed by the photon energy and not by the exposure time.</li>
+</ul>
+
+<h4>POSITION CONTROL</h4>
+
+<p><strong>1. Probe-based near-field CVD.</strong> A tapered optical fibre with a small aperture (about the size \(a\) of the dot) is held a few nanometres above the substrate. Light from the aperture creates a localized near field, and a dot is deposited only under it. The tip is then moved to the next position.</p>
+
+<svg viewBox="0 0 520 270" width="100%" style="max-width:36rem;display:block;margin:1.2rem auto;" role="img" aria-label="Fibre probe depositing nanodots one at a time at scanned positions on a substrate">
+<defs>
+<marker id="ab2-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8a1c1c"/></marker>
+<marker id="ab2-d" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6a6a6a"/></marker>
+</defs>
+<rect width="520" height="270" fill="#ffffff" stroke="#d6d6d6"/>
+<circle cx="240" cy="196" r="24" fill="#8a1c1c" fill-opacity="0.1" stroke="#8a1c1c" stroke-dasharray="4 3"/>
+<line x1="200" y1="14" x2="200" y2="60" stroke="#6a6a6a" stroke-width="1.5"/>
+<line x1="280" y1="14" x2="280" y2="60" stroke="#6a6a6a" stroke-width="1.5"/>
+<polygon points="200,60 280,60 250,190 230,190" fill="#f5f4f0" stroke="#6a6a6a" stroke-width="1.5"/>
+<polygon points="222,14 258,14 258,60 246,190 234,190 222,60" fill="#ffffff" stroke="#d6d6d6"/>
+<g stroke="#8a1c1c" stroke-width="1.3" marker-end="url(#ab2-a)">
+<line x1="234" y1="24" x2="234" y2="170"/><line x1="240" y1="24" x2="240" y2="170"/><line x1="246" y1="24" x2="246" y2="170"/>
+</g>
+<line x1="234" y1="190" x2="246" y2="190" stroke="#8a1c1c" stroke-width="3"/>
+<rect x="20" y="220" width="480" height="14" fill="#d6d6d6" stroke="#6a6a6a"/>
+<text x="428" y="231" font-family="Georgia, serif" font-size="12" fill="#6a6a6a">substrate</text>
+<g fill="#8a1c1c" fill-opacity="0.25" stroke="#8a1c1c" stroke-width="1.5">
+<circle cx="100" cy="210" r="10"/><circle cx="170" cy="210" r="10"/><circle cx="240" cy="214" r="6"/>
+</g>
+<line x1="110" y1="210" x2="160" y2="210" stroke="#6a6a6a" marker-start="url(#ab2-d)" marker-end="url(#ab2-d)"/>
+<foreignObject x="120" y="186" width="30" height="20"><div style="font-size:14px;color:#1b1b1b;text-align:center;line-height:1.2;">\(s\)</div></foreignObject>
+<foreignObject x="85" y="238" width="30" height="20"><div style="font-size:14px;color:#1b1b1b;text-align:center;line-height:1.2;">\(x_1\)</div></foreignObject>
+<foreignObject x="155" y="238" width="30" height="20"><div style="font-size:14px;color:#1b1b1b;text-align:center;line-height:1.2;">\(x_2\)</div></foreignObject>
+<foreignObject x="225" y="238" width="30" height="20"><div style="font-size:14px;color:#1b1b1b;text-align:center;line-height:1.2;">\(x_3\)</div></foreignObject>
+<line x1="300" y1="140" x2="390" y2="140" stroke="#8a1c1c" stroke-width="1.8" marker-end="url(#ab2-a)"/>
+<foreignObject x="300" y="144" width="210" height="22"><div style="font-size:14px;color:#1b1b1b;line-height:1.2;">scan, step \(a+s\)</div></foreignObject>
+<foreignObject x="292" y="18" width="220" height="42"><div style="font-size:14px;color:#1b1b1b;line-height:1.3;">optical fibre probe,<br>aperture \(\sim a\)</div></foreignObject>
+<foreignObject x="272" y="184" width="240" height="22"><div style="font-size:14px;color:#8a1c1c;line-height:1.2;">near-field spot, size \(\sim a\)</div></foreignObject>
+</svg>
+
+<p>The dots on the left were deposited first. The third dot is still growing under the tip. The position accuracy is about the aperture size, and the process is <strong>serial</strong>: one dot at a time.</p>
+
+<p><strong>2. Templates.</strong> Step edges or pre-patterned nucleation sites on the substrate fix where the first nuclei form. Near-field growth then happens only at those nuclei, so the dots appear where the template says.</p>
+
+<p><strong>3. Optical gradient force.</strong> A small particle of radius \(a\) in a field acquires an induced dipole through its polarizability</p>
+
+\[
+\alpha = 4\pi\varepsilon_0\varepsilon_m a^3\,\frac{\varepsilon_p-\varepsilon_m}{\varepsilon_p+2\varepsilon_m}
+\]
+
+<p>and in a non-uniform field it feels the time-averaged gradient force</p>
+
+\[
+\langle \mathbf F\rangle = \tfrac{1}{4}\,\mathrm{Re}(\alpha)\,\nabla |E_0|^2
+\qquad\Longleftrightarrow\qquad
+U = -\tfrac{1}{4}\,\mathrm{Re}(\alpha)\,|E_0|^2
+\]
+
+<ul>
+<li>For \(\mathrm{Re}(\alpha) > 0\) the particle is pulled towards the <strong>field maximum</strong>, which is where it ends up sitting.</li>
+<li>In a far field \(|E_0|^2\) varies over a distance of about \(\lambda/2\). In a near field it varies over about \(a\), so the gradient (and the force) can be larger by a factor of about \(\lambda/2a\).</li>
+</ul>
+
+<svg viewBox="0 0 440 250" width="100%" style="max-width:32rem;display:block;margin:1.2rem auto;" role="img" aria-label="Potential well of the near-field gradient force with a nanoparticle at its bottom">
+<defs>
+<marker id="ab3-k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1b1b1b"/></marker>
+<marker id="ab3-d" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6a6a6a"/></marker>
+</defs>
+<rect width="440" height="250" fill="#ffffff" stroke="#d6d6d6"/>
+<line x1="50" y1="235" x2="50" y2="14" stroke="#1b1b1b" stroke-width="1.5" marker-end="url(#ab3-k)"/>
+<line x1="50" y1="70" x2="420" y2="70" stroke="#1b1b1b" stroke-width="1.5" marker-end="url(#ab3-k)"/>
+<polyline fill="none" stroke="#8a1c1c" stroke-width="2.2" points="50,70 90,70.3 110,71.3 130,75.3 150,86.2 170,109 190,142.8 210,175.9 230,190 250,175.9 270,142.8 290,109 310,86.2 330,75.3 350,71.3 370,70.3 410,70"/>
+<line x1="208" y1="178" x2="252" y2="178" stroke="#6a6a6a" stroke-dasharray="4 3"/>
+<circle cx="230" cy="183" r="7" fill="#8a1c1c" fill-opacity="0.3" stroke="#8a1c1c" stroke-width="1.5"/>
+<line x1="392" y1="72" x2="392" y2="188" stroke="#6a6a6a" marker-start="url(#ab3-d)" marker-end="url(#ab3-d)"/>
+<foreignObject x="398" y="119" width="38" height="22"><div style="font-size:14px;color:#1b1b1b;line-height:1.2;">\(U_0\)</div></foreignObject>
+<foreignObject x="258" y="164" width="60" height="22"><div style="font-size:14px;color:#1b1b1b;line-height:1.2;">\(k_BT\)</div></foreignObject>
+<foreignObject x="24" y="60" width="22" height="20"><div style="font-size:14px;color:#1b1b1b;text-align:right;line-height:1.2;">\(0\)</div></foreignObject>
+<foreignObject x="56" y="6" width="30" height="20"><div style="font-size:14px;color:#1b1b1b;line-height:1.2;">\(U\)</div></foreignObject>
+<foreignObject x="422" y="52" width="16" height="20"><div style="font-size:14px;color:#1b1b1b;line-height:1.2;">\(x\)</div></foreignObject>
+<foreignObject x="110" y="204" width="240" height="22"><div style="font-size:14px;color:#1b1b1b;text-align:center;line-height:1.2;">nanoparticle at the field maximum</div></foreignObject>
+<foreignObject x="110" y="224" width="240" height="22"><div style="font-size:14px;color:#6a6a6a;text-align:center;line-height:1.2;">well width \(\sim a\)</div></foreignObject>
+</svg>
+
+<p>The particle stays in the well only if the depth \(U_0\) is large compared with the thermal energy \(k_BT\). Since \(\alpha \propto a^3\), the trap becomes weaker for smaller particles, and that is why the strong near-field gradient is needed.</p>
+
+<h4>SEPARATION CONTROL</h4>
+
+<ul>
+<li><strong>Scan step:</strong> in probe-based writing the centre-to-centre pitch is the step of the stage, so the gap is \(s = \text{step} - a\).</li>
+<li><strong>Interaction range:</strong> the near-field coupling between two dots falls off quickly with the gap, roughly as \(e^{-s/a}/s\). Dots coupled strongly to their nearest neighbours but not to distant ones form a <strong>chain</strong> along which energy hops.</li>
+<li><strong>Choosing \(s\):</strong> if \(s\) is much smaller than \(a\) the dots can merge, and if \(s\) is much larger than \(a\) they decouple. A gap of about \(a\) or less works.</li>
+</ul>
+
+<h4>WHY IT MATTERS</h4>
+
+<ul>
+<li>A chain of equal dots with gaps of about \(a\) works as a <strong>nanophotonic wire</strong> that is not limited by the diffraction limit.</li>
+<li>Different dot sizes in a controlled sequence give directional transfer, since energy flows from small dots to larger resonant ones.</li>
+<li>The main limits are slow serial writing and tip wear for probes, and thermal motion for trapping.</li>
+</ul>
+
+<div class="problem">
+<p class="problem-tag">Problem 1</p>
+<p>Nanodots of size \(a = 20\ \text{nm}\) are written one at a time with a fibre probe so that the gap between neighbouring dots is \(s = 10\ \text{nm}\). Find the scan step, and the number of dots that fit in a chain \(500\ \text{nm}\) long.</p>
+
+<details class="solution">
+<summary>Solution</summary>
+<div class="solution-body">
+<p><strong>Idea:</strong> The centre-to-centre pitch is the dot size plus the gap. A chain of \(N\) dots has \(N\) dot widths and \(N-1\) gaps.</p>
+\[
+\text{step} = a + s = 20 + 10 = 30\ \text{nm}
+\]
+<p>The length of a chain of \(N\) dots is:</p>
+\[
+Na + (N-1)s = 20N + 10(N-1) = 30N - 10 \le 500
+\]
+\[
+N \le 17
+\]
+<p class="answer"><strong>Answer:</strong> the scan step is \(30\ \text{nm}\), and \(N = 17\) dots fit (the chain is exactly \(500\ \text{nm}\) long).</p>
+</div>
+</details>
+</div>
+
+<div class="problem">
+<p class="problem-tag">Problem 2</p>
+<p>The near-field interaction between two dots of size \(a\) varies as \(U(s) \propto e^{-s/a}/s\), where \(s\) is the gap. By what factor is the interaction at \(s = 0.5a\) larger than at \(s = 2a\)?</p>
+
+<details class="solution">
+<summary>Solution</summary>
+<div class="solution-body">
+<p><strong>Idea:</strong> Take the ratio of \(U\) at the two gaps, so that the constant of proportionality cancels.</p>
+\[
+\frac{U(0.5a)}{U(2a)} = \frac{e^{-0.5}/0.5}{e^{-2}/2} = 4\,e^{1.5} \approx 4\times 4.48 \approx 18
+\]
+<p class="answer"><strong>Answer:</strong> the interaction is about \(18\) times stronger at \(s = 0.5a\) than at \(s = 2a\). Even small changes in the gap change the coupling a lot, so the separation has to be controlled precisely.</p>
+</div>
+</details>
+</div>
+
+<div class="problem">
+<p class="problem-tag">Problem 3</p>
+<p>A nanoparticle is held by the near-field gradient force in a potential well of depth \(U_0\). Stable trapping at \(T = 300\ \text{K}\) needs \(U_0 \gtrsim 10\,k_BT\). Find the minimum \(U_0\) in eV, and the Boltzmann factor \(e^{-U_0/k_BT}\) for this depth.</p>
+
+<details class="solution">
+<summary>Solution</summary>
+<div class="solution-body">
+<p><strong>Idea:</strong> Compare the well depth with the thermal energy. The chance of thermally escaping is of the order of \(e^{-U_0/k_BT}\).</p>
+\[
+k_BT = 8.617\times10^{-5}\ \tfrac{\text{eV}}{\text{K}}\times 300\ \text{K} \approx 0.0259\ \text{eV}
+\]
+\[
+U_0 \gtrsim 10\,k_BT \approx 0.26\ \text{eV}
+\]
+\[
+e^{-10} \approx 4.5\times10^{-5}
+\]
+<p class="answer"><strong>Answer:</strong> \(U_0 \gtrsim 0.26\ \text{eV}\). At this depth the Boltzmann factor is about \(4.5\times10^{-5}\), so thermal escape is very unlikely.</p>
+</div>
+</details>
+</div>
 
 
         <hr>
